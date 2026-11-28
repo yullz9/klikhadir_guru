@@ -16,6 +16,14 @@ Versi baru KlikHADIR memakai **Firebase Authentication** (akun login sungguhan) 
 | Admin bisa masuk dengan `admin` / `123` | Hanya `admin@klikhadir.com` lewat Firebase |
 | Database terbuka untuk siapa saja | Hanya Admin & guru terdaftar. Guru hanya bisa baca/tulis jurnal **miliknya sendiri** |
 | Refresh halaman = harus login lagi | Login tetap tersimpan sampai menekan **Keluar** |
+| Setiap login mengunduh **seluruh** jurnal sejak awal (makin lama makin lambat, kuota cepat habis) | Jurnal diambil **sesuai tanggal/periode yang dilihat** saja. Loading tetap cepat walau data bertahun-tahun |
+
+### Cara aplikasi mengambil data sekarang
+- **Dashboard Admin & Isi Jurnal:** hanya jurnal tanggal yang dipilih.
+- **Dashboard Guru:** hanya jurnal **bulan ini**.
+- **Laporan:** otomatis **awal bulan s/d hari ini**. Boleh diganti, maksimal **190 hari (± 1 semester)**.
+  Laporan bulanan paling hemat; laporan satu semester penuh memakai kuota jauh lebih banyak.
+- **Download Backup:** mengambil seluruh data. Lakukan seperlunya, misalnya sebulan sekali.
 
 ---
 
@@ -46,6 +54,19 @@ Unggah / publikasikan `index.html` versi baru dengan cara yang biasa dipakai
 1. **Build → Firestore Database → tab Rules**.
 2. Hapus semua isi lama, lalu salin **seluruh isi file `firestore.rules`** ke sana.
 3. Klik **Publish**. Kalau ada tulisan merah (salah ketik), jangan publish, lalu hubungi pembuat aplikasi.
+
+## Langkah 5b — Buat 1 "index" database (supaya guru bisa membuka jurnalnya)
+Aplikasi kini mengambil jurnal guru **per tanggal**. Untuk itu Firestore butuh satu index:
+1. **Firestore Database → tab Indexes → Composite → Create index** (atau *Add index*).
+2. Isi:
+   - **Collection ID:** `teacherAttendance`
+   - Field 1: `nip` → **Ascending**
+   - Field 2: `date` → **Ascending**
+   - **Query scope:** Collection
+3. Klik **Create**. Tunggu sampai status berubah dari *Building* menjadi *Enabled* (biasanya beberapa menit).
+
+> Isi index ini juga tersimpan di file `firestore.indexes.json`.
+> Kalau langkah ini terlewat, guru akan melihat pesan *"Database perlu index tambahan"*.
 
 ## Langkah 6 — Bagikan ke guru
 Kirim pesan seperti ini:
