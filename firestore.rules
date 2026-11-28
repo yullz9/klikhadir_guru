@@ -1,0 +1,80 @@
+rules_version = '2';
+
+// Aturan keamanan database KlikHADIR.
+// Salin seluruh isi file ini ke Firebase Console > Firestore Database > Rules, lalu klik Publish.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ---- Siapa yang login ----
+    function signedIn() {
+      return request.auth != null && request.auth.token.email != null;
+    }
+
+    // Admin: HARUS sama dengan window.ADMIN_EMAILS di index.html
+    function isAdmin() {
+      return signedIn() && request.auth.token.email.lower() in ['admin@klikhadir.com'];
+    }
+
+    // Akun guru memakai email <NIP>@guru.klikhadirguru.firebaseapp.com
+    function myNip() {
+      return request.auth.token.email.lower().split('@')[0];
+    }
+
+    function akunGuru() {
+      return /databases/$(database)/documents/guruAkun/$(myNip());
+    }
+
+    // Guru sah = akunnya dibuat Admin (ada dokumen guruAkun dengan uid yang sama)
+    function isGuru() {
+      return signedIn()
+        && request.auth.token.email.lower().matches('^[0-9a-z._-]+@guru[.]klikhadirguru[.]firebaseapp[.]com$')
+        && exists(akunGuru())
+        && get(akunGuru()).data.uid == request.auth.uid;
+    }
+
+    // ---- Data master: semua pengguna sah boleh baca, hanya Admin boleh ubah ----
+    match /settings/{doc} {
+      allow read: if isAdmin() || isGuru();
+      allow write: if isAdmin();
+    }
+    match /jpConfig/{doc} {
+      allow read: if isAdmin() || isGuru();
+      allow write: if isAdmin();
+    }
+    match /schedules/{doc} {
+      allow read: if isAdmin() || isGuru();
+      allow write: if isAdmin();
+    }
+    match /calendarEvents/{doc} {
+      allow read: if isAdmin() || isGuru();
+      allow write: if isAdmin();
+    }
+
+    // ---- Jurnal mengajar: guru hanya boleh baca & tulis miliknya sendiri ----
+    match /teacherAttendance/{doc} {
+      allow read: if isAdmin()
+        || (isGuru() && resource.data.nip == myNip());
+      allow create: if isAdmin()
+        || (isGuru() && request.resource.data.nip == myNip());
+      allow update: if isAdmin()
+        || (isGuru() && resource.data.nip == myNip() && request.resource.data.nip == myNip());
+      allow delete: if isAdmin();
+    }
+
+    // ---- Daftar akun guru: dibuat Admin; guru hanya boleh menandai "sudah ganti password" ----
+    match /guruAkun/{nip} {
+      allow read: if isAdmin()
+        || (signedIn() && nip == myNip() && resource.data.uid == request.auth.uid);
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin()
+        || (signedIn() && nip == myNip() && resource.data.uid == request.auth.uid
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['sudahGanti', 'diganti'])
+            && request.resource.data.sudahGanti == true);
+    }
+
+    // Selain yang tertulis di atas: tertutup
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

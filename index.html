@@ -94,8 +94,8 @@
                 <!-- Form Login Admin (Menggunakan type="text" untuk cegah validasi email ketat dari browser) -->
                 <form id="form-login-admin" onsubmit="handleAdminLogin(event)" class="space-y-4 hidden">
                     <div class="clay-input-group">
-                        <span class="clay-input-label">Username / Email</span>
-                        <input type="text" id="login-email" required placeholder="admin" class="w-full px-3.5 py-3 rounded-2xl border-2 border-slate-300 focus:outline-none focus:ring-4 focus:ring-blue-500/10 text-slate-800 font-semibold text-xs sm:text-sm bg-white">
+                        <span class="clay-input-label">Email Admin</span>
+                        <input type="text" id="login-email" required autocomplete="username" placeholder="admin@klikhadir.com" class="w-full px-3.5 py-3 rounded-2xl border-2 border-slate-300 focus:outline-none focus:ring-4 focus:ring-blue-500/10 text-slate-800 font-semibold text-xs sm:text-sm bg-white">
                     </div>
                     <div class="clay-input-group">
                         <span class="clay-input-label">Password</span>
@@ -137,7 +137,10 @@
                     </div>
                 </div>
                 <nav id="desktop-nav-links" class="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-1.5"></nav>
-                <div class="p-4 border-t border-slate-200">
+                <div class="p-4 border-t border-slate-200 space-y-2">
+                    <button onclick="openModalGantiPassword(false)" class="w-full flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all shadow-sm">
+                        <i class="fa-solid fa-key"></i> <span>Ganti Password</span>
+                    </button>
                     <button onclick="handleLogout()" class="w-full flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-600 transition-all shadow-sm">
                         <i class="fa-solid fa-right-from-bracket"></i> <span>Keluar Sistem</span>
                     </button>
@@ -157,6 +160,9 @@
                         </div>
                     </div>
                     <div class="flex items-center space-x-3">
+                        <button onclick="openModalGantiPassword(false)" title="Ganti Password" class="w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200">
+                            <i class="fa-solid fa-key text-xs"></i>
+                        </button>
                         <button onclick="handleLogout()" title="Keluar" class="w-8 h-8 flex items-center justify-center rounded-full bg-rose-50 text-rose-500 hover:bg-rose-100">
                             <i class="fa-solid fa-right-from-bracket text-xs"></i>
                         </button>
@@ -300,6 +306,7 @@
                             <div class="flex flex-wrap gap-2 w-full sm:w-auto" id="master-jadwal-actions">
                                 <button onclick="openModalAddJadwal()" class="flex-1 sm:flex-none px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs flex items-center justify-center shadow-sm"><i class="fa-solid fa-plus mr-1.5"></i> Tambah</button>
                                 <button onclick="openModalBulkJadwal()" class="flex-1 sm:flex-none px-3 py-2 bg-slate-800 hover:bg-black text-white font-bold rounded-xl text-xs flex items-center justify-center shadow-sm"><i class="fa-solid fa-file-import mr-1.5"></i> Import</button>
+                                <button onclick="openModalAkunGuru()" class="flex-1 sm:flex-none px-3 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl text-xs flex items-center justify-center shadow-sm"><i class="fa-solid fa-user-lock mr-1.5"></i> Akun Guru</button>
                                 <button onclick="downloadDataJadwal()" class="flex-1 sm:flex-none px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs flex items-center justify-center shadow-sm"><i class="fa-solid fa-download mr-1.5"></i> Download</button>
                                 <button onclick="resetAllJadwal()" class="flex-1 sm:flex-none px-3 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-xs flex items-center justify-center shadow-sm"><i class="fa-solid fa-trash mr-1.5"></i> Hapus Semua</button>
                             </div>
@@ -539,6 +546,12 @@
     <!-- MODAL 6: Mobile Menu More (Lainnya) -->
     <div id="modal-mobile-more" class="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 backdrop-blur-sm hidden"><div class="bg-white rounded-t-3xl w-full max-w-md shadow-2xl animate-[slideUp_0.3s_ease-out]"><div class="p-4 border-b border-slate-100 flex justify-between items-center"><h3 class="text-sm font-extrabold text-slate-800">Menu Navigasi Tambahan</h3><button onclick="closeModal('modal-mobile-more')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button></div><div id="mobile-more-links" class="p-4 grid gap-2 max-h-[60vh] overflow-y-auto"></div></div></div>
 
+    <!-- MODAL 7: Ganti Password -->
+    <div id="modal-ganti-password" class="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm hidden p-4"><div class="bg-white rounded-2xl p-6 max-w-sm w-full shadow-2xl space-y-4"><div class="flex justify-between items-center pb-3 border-b border-slate-100"><h3 class="text-sm font-extrabold text-slate-800"><i class="fa-solid fa-key text-blue-600 mr-1.5"></i> Ganti Password</h3><button id="btn-close-ganti-password" onclick="closeModal('modal-ganti-password')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button></div><p id="ganti-password-info" class="hidden text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 p-3 rounded-xl leading-relaxed">Ini login pertama Anda. Demi keamanan, ganti dulu password awal dari Admin sebelum melanjutkan.</p><form onsubmit="submitGantiPassword(event)" class="space-y-3"><div><label class="block text-xs font-bold text-slate-700 mb-1">Password Lama</label><input type="password" id="gp-lama" required autocomplete="current-password" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></div><div><label class="block text-xs font-bold text-slate-700 mb-1">Password Baru (min. 8 karakter)</label><input type="password" id="gp-baru" required minlength="8" autocomplete="new-password" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></div><div><label class="block text-xs font-bold text-slate-700 mb-1">Ulangi Password Baru</label><input type="password" id="gp-ulang" required minlength="8" autocomplete="new-password" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></div><div id="ganti-password-alert" class="hidden p-2.5 rounded-xl bg-red-50 text-red-600 text-[11px] font-semibold border border-red-100"></div><div class="flex gap-2 pt-1 justify-end"><button type="button" id="btn-batal-ganti-password" onclick="closeModal('modal-ganti-password')" class="px-4 py-2 bg-slate-100 text-slate-600 font-bold rounded-xl text-xs">Batal</button><button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs shadow-md">Simpan Password</button></div></form></div></div>
+
+    <!-- MODAL 8: Buat Akun Login Guru (Admin) -->
+    <div id="modal-akun-guru" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm hidden p-4"><div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4"><div class="flex justify-between items-center pb-3 border-b border-slate-100"><h3 class="text-sm font-extrabold text-slate-800"><i class="fa-solid fa-user-lock text-amber-500 mr-1.5"></i> Buat Akun Login Guru</h3><button onclick="closeModal('modal-akun-guru')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button></div><p class="text-[11px] text-slate-500 leading-relaxed">Membuat akun untuk setiap NIP di <strong>Data Jadwal</strong> yang belum punya akun. Guru login dengan <strong>NIP + password awal</strong> di bawah, lalu <strong>wajib menggantinya</strong> saat login pertama. Aman diklik berulang kali; guru yang sudah punya akun dilewati.</p><div><label class="block text-xs font-bold text-slate-700 mb-1">Password Awal (min. 8 karakter)</label><input type="text" id="akun-guru-password" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white"></div><div id="akun-guru-progress" class="hidden text-[11px] font-mono bg-slate-50 border border-slate-200 p-3 rounded-xl max-h-48 overflow-y-auto leading-relaxed"></div><div class="flex gap-2 justify-end"><button type="button" onclick="closeModal('modal-akun-guru')" class="px-4 py-2 bg-slate-100 text-slate-600 font-bold rounded-xl text-xs">Tutup</button><button type="button" onclick="submitBuatAkunGuru()" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl text-xs shadow-md">Buat Akun</button></div></div></div>
+
     <script>
         // =========================================================================
         // PENGATURAN FIREBASE (UBAH IS_PREVIEW MENJADI false)
@@ -596,31 +609,93 @@
         window.showLoader = function(msg) { document.getElementById('loader-text').textContent = msg || 'Memproses...'; document.getElementById('global-loader').style.display = 'flex'; };
         window.hideLoader = function() { document.getElementById('global-loader').style.display = 'none'; };
 
+        // =========================================================================
+        // AKUN & PERAN (Firebase Authentication)
+        // =========================================================================
+        // Hanya email di daftar ini yang dianggap Admin. HARUS sama dengan daftar di firestore.rules
+        window.ADMIN_EMAILS = ['admin@klikhadir.com'];
+        // Akun guru memakai email buatan dari NIP, contoh: 198001012005011001@guru.klikhadirguru.firebaseapp.com
+        window.GURU_EMAIL_DOMAIN = 'guru.klikhadirguru.firebaseapp.com';
+        window.NIP_PATTERN = /^[0-9A-Za-z._-]+$/;
+        window.nipToEmail = function(nip) { return `${String(nip).trim().toLowerCase()}@${window.GURU_EMAIL_DOMAIN}`; };
+        window.emailToNip = function(email) { const e = String(email || '').toLowerCase(); return e.endsWith('@' + window.GURU_EMAIL_DOMAIN) ? e.split('@')[0] : null; };
+        window.isAdminEmail = function(email) { return window.ADMIN_EMAILS.includes(String(email || '').toLowerCase()); };
+        window.emptyDbStore = function() { return { schedules: [], calendarEvents: [], settings: {}, jpConfig: {}, teacherAttendance: [] }; };
+
         window.autoSetupDatabase = async function() {
             window.showLoader('Menghubungkan ke sistem...');
+            if (window.IS_PREVIEW) {
+                // Mode uji lokal: data contoh, tidak terhubung Firebase sama sekali
+                window.dbStore = JSON.parse(JSON.stringify(window.defaultDatabase));
+                window.hideLoader();
+                return;
+            }
+            if (typeof firebase === 'undefined') {
+                window.hideLoader();
+                window.showAlert('auth-alert', 'Gagal memuat sistem. Periksa koneksi internet lalu muat ulang halaman.');
+                return;
+            }
+            if (!firebase.apps.length) firebase.initializeApp(window.firebaseConfig);
+            window.db = firebase.firestore(); window.auth = firebase.auth();
+            // Login tetap tersimpan walau halaman di-refresh; semua alur masuk/keluar lewat handleAuthState
+            window.auth.onAuthStateChanged(user => { window.handleAuthState(user); });
+        };
+
+        window.handleAuthState = async function(user) {
+            if (!user) {
+                window.currentUser = null;
+                if (!window.IS_PREVIEW) window.dbStore = window.emptyDbStore();
+                document.getElementById('main-app').classList.add('hidden');
+                document.getElementById('auth-screen').classList.remove('hidden');
+                window.closeModal('modal-ganti-password');
+                window.hideLoader();
+                return;
+            }
+            const email = (user.email || '').toLowerCase();
+            const nip = window.emailToNip(email);
             try {
-                if (!window.IS_PREVIEW && typeof firebase !== 'undefined') {
-                    if (window.firebaseConfig.projectId === 'PROJECT_ID') {
-                        console.warn("Mode LOKAL: Config Firebase kosong.");
-                        window.dbStore = JSON.parse(JSON.stringify(window.defaultDatabase));
-                        window.hideLoader();
-                        window.showAlert('auth-alert', "PERINGATAN: Konfigurasi Firebase belum diisi. Berjalan Offline!");
-                        return;
-                    }
-                    if (!firebase.apps.length) firebase.initializeApp(window.firebaseConfig);
-                    window.db = firebase.firestore(); window.auth = firebase.auth();
-                    
+                if (window.isAdminEmail(email)) {
+                    window.showLoader('Memeriksa status Database...');
                     const settingsDoc = await window.db.collection('settings').doc('master_config').get();
-                    if (!settingsDoc.exists) {
-                        window.showLoader('Membangun Database Awal...');
-                        try { await window.runAutoSetupInjection(); } catch (err) { console.warn("Menunggu Login Admin via Firebase Auth untuk setup awal."); }
-                    }
-                    await window.loadAllDataFromFirebase();
+                    if (!settingsDoc.exists) await window.runAutoSetupInjection();
+                    await window.loadAllDataFromFirebase('admin');
+                    window.enterApp({ role: 'admin', name: email, email: email });
+                } else if (nip) {
+                    window.showLoader('Memuat data guru...');
+                    const akunDoc = await window.db.collection('guruAkun').doc(nip).get();
+                    if (!akunDoc.exists || akunDoc.data().uid !== user.uid) throw new Error('Akun guru ini belum diaktifkan oleh Admin.');
+                    await window.loadAllDataFromFirebase('guru', nip);
+                    const sch = window.dbStore.schedules.find(s => String(s.nip).toLowerCase() === nip);
+                    window.enterApp({ role: 'guru', name: sch ? sch.namaGuru : (akunDoc.data().nama || nip), nip: sch ? sch.nip : nip, email: email });
+                    if (!akunDoc.data().sudahGanti) window.openModalGantiPassword(true);
                 } else {
-                    window.dbStore = JSON.parse(JSON.stringify(window.defaultDatabase));
-                    window.hideLoader();
+                    throw new Error('Akun ini tidak terdaftar sebagai Admin maupun Guru.');
                 }
-            } catch(e) { window.hideLoader(); window.dbStore = JSON.parse(JSON.stringify(window.defaultDatabase)); }
+            } catch (err) {
+                console.error(err);
+                window.hideLoader();
+                const msg = err.code === 'permission-denied' ? 'Akses database ditolak. Hubungi Admin.' : (err.message || String(err));
+                await window.auth.signOut().catch(() => {});
+                window.showAlert('auth-alert', msg);
+            }
+        };
+
+        window.enterApp = function(user) {
+            window.currentUser = user;
+            window.hideLoader();
+            document.getElementById('auth-alert')?.classList.add('hidden');
+            ['login-guru-password', 'login-admin-password'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+            document.getElementById('auth-screen').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('hidden');
+            window.renderAppLayout();
+        };
+
+        // Hanya untuk mode uji lokal (IS_PREVIEW = true): data contoh, tanpa Firebase
+        window.previewLogin = function(role, nip) {
+            if (role === 'admin') return window.enterApp({ role: 'admin', name: 'Admin (Mode Uji Lokal)' });
+            const sch = (window.dbStore.schedules || []).find(s => s.nip === nip);
+            if (!sch) return window.showAlert('auth-alert', 'NIP tidak terdaftar di jadwal.');
+            window.enterApp({ role: 'guru', name: sch.namaGuru, nip: nip });
         };
 
         window.runAutoSetupInjection = async function() {
@@ -632,19 +707,20 @@
             await batch.commit();
         };
 
-        window.loadAllDataFromFirebase = async function() {
+        window.loadAllDataFromFirebase = async function(role, nip) {
             window.showLoader('Mengunduh Data...');
-            try {
-                const [sDoc, jDoc, schs, cals, tAtts] = await Promise.all([
-                    window.db.collection('settings').doc('master_config').get(), window.db.collection('jpConfig').doc('master_jp').get(),
-                    window.db.collection('schedules').get().then(s=>s.docs.map(d=>d.data())),
-                    window.db.collection('calendarEvents').get().then(s=>s.docs.map(d=>d.data())), window.db.collection('teacherAttendance').get().then(s=>s.docs.map(d=>d.data()))
-                ]);
-                if(sDoc.exists) window.dbStore.settings = sDoc.data();
-                if(jDoc.exists) window.dbStore.jpConfig = jDoc.data();
-                window.dbStore.schedules = schs; window.dbStore.calendarEvents = cals; window.dbStore.teacherAttendance = tAtts;
-                window.hideLoader();
-            } catch(e) { window.hideLoader(); console.error(e); }
+            // Guru hanya boleh (dan hanya perlu) mengunduh jurnal miliknya sendiri
+            const attQuery = role === 'guru' ? window.db.collection('teacherAttendance').where('nip', '==', nip) : window.db.collection('teacherAttendance');
+            const [sDoc, jDoc, schs, cals, tAtts] = await Promise.all([
+                window.db.collection('settings').doc('master_config').get(), window.db.collection('jpConfig').doc('master_jp').get(),
+                window.db.collection('schedules').get().then(s=>s.docs.map(d=>d.data())),
+                window.db.collection('calendarEvents').get().then(s=>s.docs.map(d=>d.data())), attQuery.get().then(s=>s.docs.map(d=>d.data()))
+            ]);
+            window.dbStore = window.emptyDbStore();
+            if(sDoc.exists) window.dbStore.settings = sDoc.data();
+            if(jDoc.exists) window.dbStore.jpConfig = jDoc.data();
+            window.dbStore.schedules = schs; window.dbStore.calendarEvents = cals; window.dbStore.teacherAttendance = tAtts;
+            window.hideLoader();
         };
 
         window.showAlert = function(elementId, message) { const el = document.getElementById(elementId); if (el) { el.textContent = message; el.classList.remove('hidden'); } };
@@ -670,68 +746,130 @@
             document.getElementById('auth-alert')?.classList.add('hidden');
         };
 
+        window.authErrorText = function(err) {
+            const c = (err && err.code) || '';
+            if (['auth/invalid-credential', 'auth/invalid-login-credentials', 'auth/wrong-password', 'auth/user-not-found', 'auth/invalid-email'].includes(c)) return 'NIP/Email atau password salah.';
+            if (c === 'auth/user-disabled') return 'Akun ini dinonaktifkan. Hubungi Admin.';
+            if (c === 'auth/too-many-requests') return 'Terlalu banyak percobaan gagal. Tunggu beberapa menit lalu coba lagi.';
+            if (c === 'auth/network-request-failed') return 'Tidak ada koneksi internet.';
+            return 'Login gagal: ' + ((err && err.message) || err);
+        };
+
         window.handleTeacherLogin = function(e) {
             if (e) e.preventDefault();
+            document.getElementById('auth-alert')?.classList.add('hidden');
             const nip = document.getElementById('login-nip').value.trim();
-            const pass = document.getElementById('login-guru-password').value.trim();
-            const teacherInSchedule = (window.dbStore.schedules || []).find(s => s.nip === nip);
-            const expectedPass = `${nip}smk`;
-            
-            if (teacherInSchedule && (pass === expectedPass || pass === '123456')) {
-                window.currentUser = { role: 'guru', name: teacherInSchedule.namaGuru, nip: nip };
-                sessionStorage.setItem('presensi_user', JSON.stringify(window.currentUser));
-                document.getElementById('auth-screen').classList.add('hidden');
-                document.getElementById('main-app').classList.remove('hidden');
-                window.renderAppLayout();
-            } else {
-                window.showAlert('auth-alert', 'NIP tidak terdaftar atau Password salah!');
-            }
+            const pass = document.getElementById('login-guru-password').value;
+            if (!window.NIP_PATTERN.test(nip)) return window.showAlert('auth-alert', 'NIP tidak valid.');
+            if (window.IS_PREVIEW) return window.previewLogin('guru', nip);
+            if (!window.auth) return window.showAlert('auth-alert', 'Sistem belum terhubung. Muat ulang halaman.');
+            window.showLoader('Memeriksa akun guru...');
+            window.auth.signInWithEmailAndPassword(window.nipToEmail(nip), pass).catch(err => { window.hideLoader(); window.showAlert('auth-alert', window.authErrorText(err)); });
         };
 
         window.handleAdminLogin = function(e) {
             if (e) e.preventDefault();
-            const alertBox = document.getElementById('auth-alert');
-            if(alertBox) alertBox.classList.add('hidden');
-
-            const emailInput = document.getElementById('login-email').value.trim().toLowerCase();
-            const passInput = document.getElementById('login-admin-password').value.trim();
-
-            if (!window.IS_PREVIEW && window.auth && window.firebaseConfig.projectId !== 'PROJECT_ID' && emailInput.includes('@')) {
-                window.showLoader('Autentikasi Admin Firebase...');
-                window.auth.signInWithEmailAndPassword(emailInput, passInput).then(async (userCredential) => {
-                    window.showLoader('Memeriksa status Database...');
-                    try {
-                        const settingsDoc = await window.db.collection('settings').doc('master_config').get();
-                        if (!settingsDoc.exists) { await window.runAutoSetupInjection(); await window.loadAllDataFromFirebase(); }
-                    } catch (err) { console.warn("Gagal setup database: ", err); }
-                    window.hideLoader();
-                    window.currentUser = { role: 'admin', name: userCredential.user.email || 'Administrator' };
-                    sessionStorage.setItem('presensi_user', JSON.stringify(window.currentUser));
-                    document.getElementById('auth-screen').classList.add('hidden');
-                    document.getElementById('main-app').classList.remove('hidden');
-                    window.renderAppLayout();
-                }).catch((error) => { window.hideLoader(); window.showAlert('auth-alert', 'Login Gagal: ' + error.message); });
-            } else {
-                if ((emailInput === 'admin' && passInput === '123') || (emailInput === 'admin@smkn1pinrang.sch.id' && passInput === '123')) {
-                    window.currentUser = { role: 'admin', name: 'Administrator (Mode Offline)' };
-                    sessionStorage.setItem('presensi_user', JSON.stringify(window.currentUser));
-                    document.getElementById('auth-screen').classList.add('hidden');
-                    document.getElementById('main-app').classList.remove('hidden');
-                    window.renderAppLayout();
-                    if(!window.IS_PREVIEW) setTimeout(() => alert("Mode Offline Aktif. Harap login menggunakan Email jika terhubung ke Firebase!"), 1000);
-                } else {
-                    window.showAlert('auth-alert', 'Username/Password Admin salah!');
-                }
-            }
+            document.getElementById('auth-alert')?.classList.add('hidden');
+            const email = document.getElementById('login-email').value.trim().toLowerCase();
+            const pass = document.getElementById('login-admin-password').value;
+            if (window.IS_PREVIEW) return window.previewLogin('admin');
+            if (!email.includes('@')) return window.showAlert('auth-alert', `Masukkan email admin lengkap, contoh: ${window.ADMIN_EMAILS[0]}`);
+            if (!window.isAdminEmail(email)) return window.showAlert('auth-alert', 'Email ini bukan akun Admin.');
+            if (!window.auth) return window.showAlert('auth-alert', 'Sistem belum terhubung. Muat ulang halaman.');
+            window.showLoader('Autentikasi Admin...');
+            window.auth.signInWithEmailAndPassword(email, pass).catch(err => { window.hideLoader(); window.showAlert('auth-alert', window.authErrorText(err)); });
         };
 
         window.handleLogout = function() {
             window.showConfirmModal("Keluar", "Yakin ingin keluar?", () => {
-                sessionStorage.removeItem('presensi_user'); window.currentUser = null;
                 if (window.auth && window.auth.currentUser) window.auth.signOut().catch(() => {});
-                document.getElementById('main-app').classList.add('hidden');
-                document.getElementById('auth-screen').classList.remove('hidden');
+                else window.handleAuthState(null);
             });
+        };
+
+        // ---------- Ganti password (guru & admin) ----------
+        window.openModalGantiPassword = function(wajib) {
+            ['gp-lama', 'gp-baru', 'gp-ulang'].forEach(id => { document.getElementById(id).value = ''; });
+            document.getElementById('ganti-password-alert').classList.add('hidden');
+            document.getElementById('ganti-password-info').classList.toggle('hidden', !wajib);
+            document.getElementById('btn-close-ganti-password').classList.toggle('hidden', !!wajib);
+            document.getElementById('btn-batal-ganti-password').classList.toggle('hidden', !!wajib);
+            document.getElementById('modal-ganti-password').classList.remove('hidden');
+        };
+
+        window.submitGantiPassword = async function(e) {
+            if (e) e.preventDefault();
+            const oldP = document.getElementById('gp-lama').value, newP = document.getElementById('gp-baru').value, conf = document.getElementById('gp-ulang').value;
+            const fail = msg => window.showAlert('ganti-password-alert', msg);
+            document.getElementById('ganti-password-alert').classList.add('hidden');
+            if (newP.length < 8) return fail('Password baru minimal 8 karakter.');
+            if (newP !== conf) return fail('Ulangi password baru: isinya tidak sama.');
+            if (newP === oldP) return fail('Password baru harus berbeda dari password lama.');
+            if (window.currentUser && window.currentUser.nip && newP.includes(window.currentUser.nip)) return fail('Password tidak boleh memuat NIP.');
+            if (window.IS_PREVIEW) { window.closeModal('modal-ganti-password'); return window.showSuccessModal('Mode Uji', 'Di mode uji lokal password tidak benar-benar diganti.'); }
+            const user = window.auth && window.auth.currentUser;
+            if (!user) return fail('Sesi berakhir. Silakan login ulang.');
+            window.showLoader('Mengganti password...');
+            try {
+                await user.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(user.email, oldP));
+                await user.updatePassword(newP);
+                if (window.currentUser && window.currentUser.role === 'guru') await window.db.collection('guruAkun').doc(window.emailToNip(user.email)).update({ sudahGanti: true, diganti: new Date().toISOString() });
+                window.hideLoader(); window.closeModal('modal-ganti-password');
+                window.showSuccessModal('Berhasil', 'Password berhasil diganti. Gunakan password baru saat login berikutnya.');
+            } catch (err) {
+                window.hideLoader();
+                const c = err.code || '';
+                fail(['auth/invalid-credential', 'auth/wrong-password', 'auth/invalid-login-credentials'].includes(c) ? 'Password lama salah.' : c === 'auth/weak-password' ? 'Password baru terlalu lemah.' : c === 'auth/too-many-requests' ? 'Terlalu banyak percobaan. Tunggu beberapa menit.' : 'Gagal: ' + err.message);
+            }
+        };
+
+        // ---------- Buat akun login guru (admin) ----------
+        window.openModalAkunGuru = function() {
+            document.getElementById('akun-guru-password').value = '';
+            const log = document.getElementById('akun-guru-progress'); log.innerHTML = ''; log.classList.add('hidden');
+            document.getElementById('modal-akun-guru').classList.remove('hidden');
+        };
+
+        window.submitBuatAkunGuru = async function() {
+            const pass = document.getElementById('akun-guru-password').value.trim();
+            const log = document.getElementById('akun-guru-progress');
+            const write = t => { log.classList.remove('hidden'); log.innerHTML += window.esc(t) + '<br>'; log.scrollTop = log.scrollHeight; };
+            if (pass.length < 8) return alert('Password awal minimal 8 karakter.');
+            if (window.IS_PREVIEW || !window.db) return alert('Fitur ini hanya berjalan saat terhubung ke Firebase.');
+            if (window.isSavingData) return; window.isSavingData = true;
+            log.innerHTML = '';
+            try {
+                const guruMap = new Map();
+                (window.dbStore.schedules || []).forEach(s => { if (s.nip && !guruMap.has(s.nip)) guruMap.set(s.nip, s.namaGuru || ''); });
+                const akunSnap = await window.db.collection('guruAkun').get();
+                const sudahAda = new Set(akunSnap.docs.map(d => d.id));
+                const target = Array.from(guruMap).filter(([nip]) => !sudahAda.has(String(nip).toLowerCase()));
+                write(`${sudahAda.size} guru sudah punya akun, ${target.length} akan dibuat.`);
+                if (!target.length) return;
+                // Akun dibuat lewat aplikasi Firebase kedua supaya login Admin tidak tergantikan
+                const helper = firebase.apps.find(a => a.name === 'pembuat-akun') || firebase.initializeApp(window.firebaseConfig, 'pembuat-akun');
+                const helperAuth = helper.auth();
+                await helperAuth.setPersistence(firebase.auth.Auth.Persistence.NONE);
+                let ok = 0, gagal = 0;
+                for (const [nipAsli, nama] of target) {
+                    const nip = String(nipAsli).toLowerCase();
+                    if (!window.NIP_PATTERN.test(nip)) { write(`✗ ${nipAsli}: NIP mengandung karakter tidak valid`); gagal++; continue; }
+                    try {
+                        const cred = await helperAuth.createUserWithEmailAndPassword(window.nipToEmail(nip), pass);
+                        await window.db.collection('guruAkun').doc(nip).set({ nip: nip, nama: nama, uid: cred.user.uid, sudahGanti: false, dibuat: new Date().toISOString() });
+                        await helperAuth.signOut();
+                        write(`✓ ${nipAsli} ${nama}`); ok++;
+                    } catch (err) {
+                        gagal++;
+                        if (err.code === 'auth/email-already-in-use') write(`! ${nipAsli} ${nama}: akun login sudah ada tapi belum tercatat. Hapus pengguna ${window.nipToEmail(nip)} di Firebase Console > Authentication, lalu klik lagi.`);
+                        else if (err.code === 'auth/too-many-requests' || err.code === 'auth/quota-exceeded') { write('✗ Dibatasi Firebase karena terlalu banyak akun dibuat sekaligus. Tunggu ±1 jam, lalu klik lagi untuk melanjutkan sisanya.'); break; }
+                        else write(`✗ ${nipAsli} ${nama}: ${err.message}`);
+                    }
+                }
+                write(`Selesai: ${ok} akun dibuat, ${gagal} gagal.`);
+            } catch (err) {
+                write('Gagal: ' + err.message);
+            } finally { window.isSavingData = false; }
         };
 
         window.switchRekapTab = function(tab) {
