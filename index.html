@@ -531,7 +531,7 @@
     <div id="modal-add-jadwal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm hidden p-4"><div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4"><div class="flex justify-between items-center pb-3 border-b border-slate-100"><h3 id="modal-jadwal-title" class="text-sm font-extrabold text-slate-800">Tambah Data Guru / Jadwal</h3><button onclick="closeModal('modal-add-jadwal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button></div><form onsubmit="submitAddJadwal(event)" class="space-y-3"><input type="hidden" id="add-jadwal-id"><div class="grid grid-cols-2 gap-2"><div><label class="block text-xs font-bold text-slate-700 mb-1">NIP Guru</label><input type="text" id="add-jadwal-nip" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></div><div><label class="block text-xs font-bold text-slate-700 mb-1">Nama Guru</label><input type="text" id="add-jadwal-nama" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></div></div><div><label class="block text-xs font-bold text-slate-700 mb-1">Mata Pelajaran</label><input type="text" id="add-jadwal-mapel" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></div><div class="grid grid-cols-2 gap-2"><div><label class="block text-xs font-bold text-slate-700 mb-1">Kelas</label><input type="text" id="add-jadwal-kelas" required placeholder="XII RPL 1" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></div><div><label class="block text-xs font-bold text-slate-700 mb-1">Hari</label><select id="add-jadwal-hari" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"><option value="Senin">Senin</option><option value="Selasa">Selasa</option><option value="Rabu">Rabu</option><option value="Kamis">Kamis</option><option value="Jumat">Jumat</option><option value="Sabtu">Sabtu</option></select></div></div><div class="grid grid-cols-2 gap-2"><div><label class="block text-xs font-bold text-slate-700 mb-1">Jam Ke (Mulai JP)</label><input type="number" id="add-jadwal-start" min="1" max="15" value="1" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></div><div><label class="block text-xs font-bold text-slate-700 mb-1">Jam Ke (Selesai JP)</label><input type="number" id="add-jadwal-end" min="1" max="15" value="4" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></div></div><div class="flex gap-2 pt-2 justify-end"><button type="button" onclick="closeModal('modal-add-jadwal')" class="px-4 py-2 bg-slate-100 text-slate-600 font-bold rounded-xl text-xs">Batal</button><button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs shadow-md">Simpan Jadwal</button></div></form></div></div>
 
     <!-- MODAL 4: Bulk Import Jadwal -->
-    <div id="modal-bulk-jadwal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm hidden p-4"><div class="bg-white rounded-2xl p-6 max-w-lg w-full shadow-2xl space-y-4"><div class="flex justify-between items-center pb-3 border-b border-slate-100"><h3 class="text-sm font-extrabold text-slate-800">Import Bulk Data Jadwal Guru</h3><button onclick="closeModal('modal-bulk-jadwal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button></div><div class="space-y-2"><p class="text-[11px] text-slate-500">Format Tab-separated: <strong>NIP [Tab] Nama Guru [Tab] Mapel [Tab] Kelas [Tab] Hari [Tab] StartJP [Tab] EndJP</strong></p><textarea id="bulk-jadwal-textarea" rows="8" placeholder="19800101&#t;Drs. Ahmad&#t;Pemrograman Web&#t;XII RPL 1&#t;Senin&#t;1&#t;4" class="w-full p-3 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></textarea></div><div class="flex gap-2 justify-end"><button type="button" onclick="closeModal('modal-bulk-jadwal')" class="px-4 py-2 bg-slate-100 text-slate-600 font-bold rounded-xl text-xs">Batal</button><button type="button" onclick="submitBulkJadwal()" class="px-4 py-2 bg-slate-800 hover:bg-black text-white font-bold rounded-xl text-xs shadow-md">Import Sekarang</button></div></div></div>
+    <div id="modal-bulk-jadwal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm hidden p-4"><div class="bg-white rounded-2xl p-6 max-w-lg w-full shadow-2xl space-y-4"><div class="flex justify-between items-center pb-3 border-b border-slate-100"><h3 class="text-sm font-extrabold text-slate-800">Import Bulk Data Jadwal Guru</h3><button onclick="closeModal('modal-bulk-jadwal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button></div><div class="space-y-2"><p class="text-[11px] text-slate-500">Format Tab-separated: <strong>NIP [Tab] Nama Guru [Tab] Mapel [Tab] Kelas [Tab] Hari [Tab] StartJP [Tab] EndJP</strong></p><textarea id="bulk-jadwal-textarea" rows="8" placeholder="19800101&#9;Drs. Ahmad&#9;Pemrograman Web&#9;XII RPL 1&#9;Senin&#9;1&#9;4" class="w-full p-3 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></textarea></div><div class="flex gap-2 justify-end"><button type="button" onclick="closeModal('modal-bulk-jadwal')" class="px-4 py-2 bg-slate-100 text-slate-600 font-bold rounded-xl text-xs">Batal</button><button type="button" onclick="submitBulkJadwal()" class="px-4 py-2 bg-slate-800 hover:bg-black text-white font-bold rounded-xl text-xs shadow-md">Import Sekarang</button></div></div></div>
 
     <!-- MODAL 5: Add Calendar Event -->
     <div id="modal-add-calendar" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm hidden p-4"><div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4"><div class="flex justify-between items-center pb-3 border-b border-slate-100"><h3 class="text-sm font-extrabold text-slate-800">Tambah Tanggal Libur</h3><button onclick="closeModal('modal-add-calendar')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button></div><form onsubmit="submitAddCalendar(event)" class="space-y-3"><div><label class="block text-xs font-bold text-slate-700 mb-1">Tanggal</label><input type="date" id="add-calendar-date" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></div><div><label class="block text-xs font-bold text-slate-700 mb-1">Keterangan Libur / Acara</label><input type="text" id="add-calendar-ket" placeholder="Contoh: HUT Kemerdekaan RI" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></div><div class="flex gap-2 pt-2 justify-end"><button type="button" onclick="closeModal('modal-add-calendar')" class="px-4 py-2 bg-slate-100 text-slate-600 font-bold rounded-xl text-xs">Batal</button><button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs shadow-md">Simpan Libur</button></div></form></div></div>
@@ -576,6 +576,21 @@
             },
             jpConfig: { Senin: 10, Selasa: 10, Rabu: 10, Kamis: 10, Jumat: 8, Sabtu: 10, Minggu: 0 },
             teacherAttendance: []
+        };
+
+        // Tanggal hari ini menurut jam perangkat (WITA), bukan UTC
+        window.todayStr = function() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+        window.dayNameOf = function(dateStr) { const p = String(dateStr).split('-').map(Number); return ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'][new Date(p[0], p[1] - 1, p[2]).getDay()]; };
+        // Amankan teks sebelum dimasukkan ke HTML (tanda kutip, <, >, &)
+        window.esc = function(v) { return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); };
+
+        // Firestore membatasi 500 operasi per batch, jadi kirim per 400
+        window.commitInChunks = async function(items, applyFn) {
+            for (let i = 0; i < items.length; i += 400) {
+                const b = window.db.batch();
+                items.slice(i, i + 400).forEach(item => applyFn(b, item));
+                await b.commit();
+            }
         };
 
         window.showLoader = function(msg) { document.getElementById('loader-text').textContent = msg || 'Memproses...'; document.getElementById('global-loader').style.display = 'flex'; };
@@ -713,6 +728,7 @@
         window.handleLogout = function() {
             window.showConfirmModal("Keluar", "Yakin ingin keluar?", () => {
                 sessionStorage.removeItem('presensi_user'); window.currentUser = null;
+                if (window.auth && window.auth.currentUser) window.auth.signOut().catch(() => {});
                 document.getElementById('main-app').classList.add('hidden');
                 document.getElementById('auth-screen').classList.remove('hidden');
             });
@@ -793,6 +809,7 @@
                 menus.push({ id: 'pengaturan', label: 'Pengaturan', icon: 'fa-gears', group: 'Sistem Pengaturan' });
             }
             if (isGuru) {
+                menus.push({ id: 'absensi-guru', label: 'Isi Jurnal', icon: 'fa-chalkboard-user', mainMobile: true });
                 menus.push({ id: 'rekap-laporan', label: 'Laporan Saya', icon: 'fa-file-invoice', mainMobile: true });
             }
 
@@ -837,6 +854,17 @@
                 }
             }
 
+            // Kembalikan tampilan sesuai peran (agar tidak terbawa dari sesi login sebelumnya)
+            document.getElementById('teacher-class-picker')?.classList.toggle('hidden', isGuru);
+            document.getElementById('container-filter-guru')?.classList.toggle('hidden', isGuru);
+            document.getElementById('container-filter-catatan-guru')?.classList.toggle('hidden', isGuru);
+            if (!isGuru) {
+                document.getElementById('rekap-guru-view-title').textContent = 'Rekap Presensi Guru';
+                document.getElementById('rekap-guru-header-subtitle').textContent = 'Seluruh Guru | Laporan Lengkap';
+                document.getElementById('rekap-catatan-view-title').textContent = 'Rekap Catatan Guru';
+            }
+            ['teacher-date-picker', 'dashboard-date-picker'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+
             window.populateClassPickers();
             window.navigateTo('dashboard');
         };
@@ -875,13 +903,13 @@
 
         window.setDashboardToday = function() {
             const datePicker = document.getElementById('dashboard-date-picker');
-            if (datePicker) { datePicker.value = new Date().toISOString().split('T')[0]; window.renderDashboardView(); }
+            if (datePicker) { datePicker.value = window.todayStr(); window.renderDashboardView(); }
         };
 
         window.renderDashboardView = function() {
             const datePicker = document.getElementById('dashboard-date-picker');
             if (!datePicker) return;
-            if (!datePicker.value) datePicker.value = new Date().toISOString().split('T')[0];
+            if (!datePicker.value) datePicker.value = window.todayStr();
             const selectedDate = datePicker.value;
             const dateObj = new Date(selectedDate);
             const dateFormatted = isNaN(dateObj.getTime()) ? selectedDate : dateObj.toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
@@ -914,8 +942,11 @@
 
                 // Status Jurnal Guru
                 document.getElementById('status-widget-date').textContent = dateFormatted;
+                // Hanya guru yang punya jadwal pada hari tsb (dan bukan hari libur) yang wajib isi jurnal
+                const selDayName = window.dayNameOf(selectedDate);
+                const isLibur = window.isNonEffectiveDay(selectedDate) || window.getJpForDay(selDayName) === 0;
                 const teacherMap = new Map();
-                (window.dbStore.schedules || []).forEach(s => { if (s.nip && s.namaGuru) teacherMap.set(s.nip, { nip: s.nip, nama: s.namaGuru }); });
+                if (!isLibur) (window.dbStore.schedules || []).forEach(s => { if (s.nip && s.namaGuru && s.hari === selDayName) teacherMap.set(s.nip, { nip: s.nip, nama: s.namaGuru }); });
                 const checkedNips = new Set();
                 tAttToday.forEach(t => { if (t.nip) checkedNips.add(t.nip); });
 
@@ -926,8 +957,8 @@
                 document.getElementById('count-guru-checked').textContent = gSudah.length;
                 document.getElementById('count-guru-unchecked').textContent = gBelum.length;
                 
-                document.getElementById('list-guru-checked').innerHTML = gSudah.length > 0 ? gSudah.map(g => `<div class="p-2.5 bg-emerald-50 border border-emerald-100 rounded-xl text-emerald-900 font-bold text-xs flex justify-between items-center shadow-sm"><span>${g.nama}</span><span class="font-mono text-[10px] text-emerald-700 bg-emerald-100/50 px-2 py-0.5 rounded-md">${g.nip}</span></div>`).join('') : `<span class="text-xs text-slate-400 font-medium italic">Belum ada guru yang mengisi.</span>`;
-                document.getElementById('list-guru-unchecked').innerHTML = gBelum.length > 0 ? gBelum.map(g => `<div class="p-2.5 bg-rose-50 border border-rose-100 rounded-xl text-rose-900 font-bold text-xs flex justify-between items-center shadow-sm"><span>${g.nama}</span><span class="font-mono text-[10px] text-rose-700 bg-rose-100/50 px-2 py-0.5 rounded-md">${g.nip}</span></div>`).join('') : `<span class="text-xs text-slate-400 font-medium italic">Semua guru telah mengisi jurnal.</span>`;
+                document.getElementById('list-guru-checked').innerHTML = gSudah.length > 0 ? gSudah.map(g => `<div class="p-2.5 bg-emerald-50 border border-emerald-100 rounded-xl text-emerald-900 font-bold text-xs flex justify-between items-center shadow-sm"><span>${esc(g.nama)}</span><span class="font-mono text-[10px] text-emerald-700 bg-emerald-100/50 px-2 py-0.5 rounded-md">${esc(g.nip)}</span></div>`).join('') : `<span class="text-xs text-slate-400 font-medium italic">Belum ada guru yang mengisi.</span>`;
+                document.getElementById('list-guru-unchecked').innerHTML = gBelum.length > 0 ? gBelum.map(g => `<div class="p-2.5 bg-rose-50 border border-rose-100 rounded-xl text-rose-900 font-bold text-xs flex justify-between items-center shadow-sm"><span>${esc(g.nama)}</span><span class="font-mono text-[10px] text-rose-700 bg-rose-100/50 px-2 py-0.5 rounded-md">${esc(g.nip)}</span></div>`).join('') : `<span class="text-xs text-slate-400 font-medium italic">${isLibur ? 'Hari libur / tidak efektif.' : teacherMap.size === 0 ? 'Tidak ada jadwal mengajar pada hari ini.' : 'Semua guru telah mengisi jurnal.'}</span>`;
                 
             } else if (role === 'guru') {
                 document.getElementById('admin-dashboard-stats').classList.add('hidden');
@@ -986,12 +1017,12 @@
             const container = document.getElementById('teacher-attendance-content');
             if (!container) return;
 
-            if (datePicker && !datePicker.value) datePicker.value = new Date().toISOString().split('T')[0];
-            const dateStr = datePicker ? datePicker.value : new Date().toISOString().split('T')[0];
+            if (datePicker && !datePicker.value) datePicker.value = window.todayStr();
+            const dateStr = datePicker ? datePicker.value : window.todayStr();
             const selectedClass = classPicker ? classPicker.value : '';
             const searchVal = searchInput ? searchInput.value.toLowerCase() : '';
 
-            const dt = new Date(dateStr); const dayName = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'][dt.getDay()];
+            const dayName = window.dayNameOf(dateStr);
             const maxJP = window.getJpForDay(dayName);
 
             let filteredSchedules = (window.dbStore.schedules || []).filter(s => s.hari === dayName);
@@ -1040,10 +1071,10 @@
                 let btnClass = isSavedInDB ? "bg-emerald-500 text-white hover:bg-emerald-600" : "bg-slate-200 text-slate-500 hover:bg-slate-300";
                 
                 return `<tr class="hover:bg-slate-50/80 transition-colors">
-                    <td class="p-3 border-b border-slate-100"><p class="font-extrabold text-slate-800 text-xs whitespace-nowrap">${sch.namaGuru}</p><p class="text-[10px] font-mono text-slate-400 font-medium">NIP: ${sch.nip}</p></td>
-                    <td class="p-3 border-b border-slate-100"><p class="font-bold text-slate-800 text-xs mb-1 whitespace-nowrap">${sch.namaMapel}</p><div class="flex items-center gap-1.5"><span class="px-2 py-0.5 bg-blue-100 text-blue-800 rounded-md font-bold text-[10px]">${sch.kelas}</span><span class="px-2 py-0.5 bg-slate-100 text-slate-600 rounded-md font-bold text-[10px]">${sch.jamKeDisplay}</span></div></td>
+                    <td class="p-3 border-b border-slate-100"><p class="font-extrabold text-slate-800 text-xs whitespace-nowrap">${esc(sch.namaGuru)}</p><p class="text-[10px] font-mono text-slate-400 font-medium">NIP: ${esc(sch.nip)}</p></td>
+                    <td class="p-3 border-b border-slate-100"><p class="font-bold text-slate-800 text-xs mb-1 whitespace-nowrap">${esc(sch.namaMapel)}</p><div class="flex items-center gap-1.5"><span class="px-2 py-0.5 bg-blue-100 text-blue-800 rounded-md font-bold text-[10px]">${esc(sch.kelas)}</span><span class="px-2 py-0.5 bg-slate-100 text-slate-600 rounded-md font-bold text-[10px]">${esc(sch.jamKeDisplay)}</span></div></td>
                     ${jpCells}
-                    <td class="p-3 border-b border-slate-100 min-w-[200px]"><input type="text" id="t-catatan-${sch.scheduleId}" value="${currentCatatan}" oninput="document.getElementById('t-action-btn-${sch.scheduleId}').className='w-8 h-8 rounded-full bg-blue-500 hover:bg-blue-600 text-white font-bold flex items-center justify-center shadow-md transition-all mx-auto active:scale-95'" placeholder="Materi / Catatan Mengajar..." class="w-full px-3.5 py-2 text-xs rounded-full border border-slate-200 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/20 bg-white"></td>
+                    <td class="p-3 border-b border-slate-100 min-w-[200px]"><input type="text" id="t-catatan-${sch.scheduleId}" value="${esc(currentCatatan)}" oninput="document.getElementById('t-action-btn-${sch.scheduleId}').className='w-8 h-8 rounded-full bg-blue-500 hover:bg-blue-600 text-white font-bold flex items-center justify-center shadow-md transition-all mx-auto active:scale-95'" placeholder="Materi / Catatan Mengajar..." class="w-full px-3.5 py-2 text-xs rounded-full border border-slate-200 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/20 bg-white"></td>
                     <td class="p-3 border-b border-slate-100 text-center align-middle"><button type="button" id="t-action-btn-${sch.scheduleId}" onclick="window.saveTeacherAttendanceRow('${dateStr}', '${sch.scheduleId}')" class="w-8 h-8 rounded-full ${btnClass} font-bold flex items-center justify-center shadow-sm transition-all mx-auto active:scale-95"><i class="fa-solid fa-check text-xs"></i></button></td>
                 </tr>`;
             }).join('');
@@ -1074,7 +1105,7 @@
             const sch = (window.dbStore.schedules || []).find(s => s.scheduleId === scheduleId);
             if (!sch) { if (!silent) window.isSavingData = false; return; }
 
-            const dt = new Date(dateStr); const dayName = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'][dt.getDay()];
+            const dayName = window.dayNameOf(dateStr);
             const maxJP = window.getJpForDay(dayName);
             const startJP = sch.startPeriod || 1; const endJP = sch.endPeriod || 4; const jpStatuses = {};
             const docId = `TATT_${dateStr.replace(/-/g, '')}_${scheduleId}`;
@@ -1108,7 +1139,7 @@
 
         window.saveAllTeacherAttendance = async function(dateStr) {
             if (window.isSavingData) return; window.isSavingData = true;
-            const dt = new Date(dateStr); const dayName = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'][dt.getDay()];
+            const dayName = window.dayNameOf(dateStr);
             const classPicker = document.getElementById('teacher-class-picker'); const searchInput = document.getElementById('teacher-search-input');
             const selectedClass = classPicker ? classPicker.value : ''; const searchVal = searchInput ? searchInput.value.toLowerCase() : '';
 
@@ -1146,7 +1177,7 @@
             if (searchVal) list = list.filter(s => s.namaMapel.toLowerCase().includes(searchVal) || (s.namaGuru||'').toLowerCase().includes(searchVal) || (s.nip||'').toLowerCase().includes(searchVal));
 
             if (list.length === 0) { tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400 font-medium">Data jadwal tidak ditemukan.</td></tr>`; return; }
-            tbody.innerHTML = list.map(sch => `<tr class="hover:bg-slate-50/80 transition-colors"><td class="p-3 font-mono font-bold text-slate-700">${sch.nip}</td><td class="p-3 font-bold text-slate-800">${sch.namaGuru}</td><td class="p-3 font-semibold text-blue-600">${sch.namaMapel}</td><td class="p-3"><span class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded-lg font-bold">${sch.kelas}</span></td><td class="p-3 font-bold text-emerald-700">${sch.hari}</td><td class="p-3 text-center font-bold text-slate-600">${sch.jamKeDisplay}</td>${!isGuru ? `<td class="p-3 text-center space-x-2"><button onclick="editJadwal('${sch.scheduleId}')" class="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg"><i class="fa-solid fa-pen-to-square"></i></button><button onclick="deleteJadwal('${sch.scheduleId}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg"><i class="fa-solid fa-trash"></i></button></td>` : ''}</tr>`).join('');
+            tbody.innerHTML = list.map(sch => `<tr class="hover:bg-slate-50/80 transition-colors"><td class="p-3 font-mono font-bold text-slate-700">${esc(sch.nip)}</td><td class="p-3 font-bold text-slate-800">${esc(sch.namaGuru)}</td><td class="p-3 font-semibold text-blue-600">${esc(sch.namaMapel)}</td><td class="p-3"><span class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded-lg font-bold">${esc(sch.kelas)}</span></td><td class="p-3 font-bold text-emerald-700">${esc(sch.hari)}</td><td class="p-3 text-center font-bold text-slate-600">${esc(sch.jamKeDisplay)}</td>${!isGuru ? `<td class="p-3 text-center space-x-2"><button onclick="editJadwal('${sch.scheduleId}')" class="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg"><i class="fa-solid fa-pen-to-square"></i></button><button onclick="deleteJadwal('${sch.scheduleId}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg"><i class="fa-solid fa-trash"></i></button></td>` : ''}</tr>`).join('');
         };
         window.openModalAddJadwal = function() { document.getElementById('add-jadwal-id').value = ''; document.getElementById('add-jadwal-nip').value = ''; document.getElementById('add-jadwal-nama').value = ''; document.getElementById('add-jadwal-mapel').value = ''; document.getElementById('add-jadwal-kelas').value = ''; document.getElementById('add-jadwal-start').value = '1'; document.getElementById('add-jadwal-end').value = '4'; document.getElementById('modal-jadwal-title').textContent = 'Tambah Jadwal'; document.getElementById('modal-add-jadwal').classList.remove('hidden'); };
         window.submitAddJadwal = async function(e) {
@@ -1169,9 +1200,9 @@
         window.openModalBulkJadwal = function() { document.getElementById('bulk-jadwal-textarea').value = ''; document.getElementById('modal-bulk-jadwal').classList.remove('hidden'); };
         window.submitBulkJadwal = async function() {
             const text = document.getElementById('bulk-jadwal-textarea').value.trim(); if (!text) return; if (window.isSavingData) return; window.isSavingData = true; window.showLoader('Mengimpor...');
-            const newSchedules = []; text.split('\n').forEach(line => { const parts = line.split('\t'); if (parts.length >= 7) { const start = parseInt(parts[5].trim()); const end = parseInt(parts[6].trim()); newSchedules.push({ scheduleId: 'SCH_' + new Date().getTime() + Math.floor(Math.random()*1000), nip: parts[0].trim(), namaGuru: parts[1].trim(), namaMapel: parts[2].trim(), kelas: parts[3].trim(), hari: parts[4].trim(), startPeriod: start, endPeriod: end, jamKeDisplay: `JP ${start} - ${end}` }); } });
+            const importStamp = new Date().getTime(); const newSchedules = []; text.split('\n').forEach((line, lineIdx) => { const parts = line.split('\t'); if (parts.length >= 7) { const start = parseInt(parts[5].trim()); const end = parseInt(parts[6].trim()); newSchedules.push({ scheduleId: `SCH_${importStamp}_${lineIdx}`, nip: parts[0].trim(), namaGuru: parts[1].trim(), namaMapel: parts[2].trim(), kelas: parts[3].trim(), hari: parts[4].trim(), startPeriod: start, endPeriod: end, jamKeDisplay: `JP ${start} - ${end}` }); } });
             try {
-                if (!navigator.onLine) throw new Error("Offline."); if (window.db && !window.IS_PREVIEW) { const batch = window.db.batch(); newSchedules.forEach(s => batch.set(window.db.collection('schedules').doc(s.scheduleId), s)); await batch.commit(); }
+                if (!navigator.onLine) throw new Error("Offline."); if (window.db && !window.IS_PREVIEW) { await window.commitInChunks(newSchedules, (b, s) => b.set(window.db.collection('schedules').doc(s.scheduleId), s)); }
                 window.dbStore.schedules = window.dbStore.schedules.concat(newSchedules); window.hideLoader(); window.closeModal('modal-bulk-jadwal'); window.populateClassPickers(); window.renderJadwalTable(); window.showSuccessModal("Berhasil", `${newSchedules.length} jadwal diimpor.`);
             } catch (err) { window.hideLoader(); alert("Gagal: " + err.message); } finally { window.isSavingData = false; }
         };
@@ -1208,7 +1239,7 @@
             const url = URL.createObjectURL(blob);
             const link = document.createElement("a");
             link.setAttribute("href", url);
-            link.setAttribute("download", `Data_Jadwal_Guru_${new Date().toISOString().split('T')[0]}.csv`);
+            link.setAttribute("download", `Data_Jadwal_Guru_${window.todayStr()}.csv`);
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
@@ -1220,9 +1251,7 @@
                 try {
                     if (!navigator.onLine) throw new Error("Offline.");
                     if (window.db && !window.IS_PREVIEW) {
-                        const batch = window.db.batch();
-                        window.dbStore.schedules.forEach(s => batch.delete(window.db.collection('schedules').doc(s.scheduleId)));
-                        await batch.commit();
+                        await window.commitInChunks(window.dbStore.schedules, (b, s) => b.delete(window.db.collection('schedules').doc(s.scheduleId)));
                     }
                     window.dbStore.schedules = [];
                     window.hideLoader();
@@ -1255,7 +1284,7 @@
             const tbody = document.getElementById('calendar-table-body'); if (!tbody) return;
             let list = window.dbStore.calendarEvents ? [...window.dbStore.calendarEvents].sort((a, b) => new Date(a.tanggal) - new Date(b.tanggal)) : [];
             if (list.length === 0) { tbody.innerHTML = `<tr><td colspan="4" class="p-6 text-center text-slate-400 font-medium">Belum ada hari libur.</td></tr>`; return; }
-            tbody.innerHTML = list.map(ev => `<tr class="hover:bg-slate-50/80"><td class="p-3 font-mono font-bold text-slate-800">${ev.tanggal}</td><td class="p-3 font-bold text-slate-700">${ev.namaKeterangan}</td><td class="p-3 text-center"><span class="px-2 py-1 bg-rose-100 text-rose-800 rounded-md font-bold text-[10px]">Libur</span></td><td class="p-3 text-center"><button onclick="deleteCalendar('${ev.eventId}')" class="text-rose-600 p-1 hover:bg-rose-50 rounded"><i class="fa-solid fa-trash"></i></button></td></tr>`).join('');
+            tbody.innerHTML = list.map(ev => `<tr class="hover:bg-slate-50/80"><td class="p-3 font-mono font-bold text-slate-800">${esc(ev.tanggal)}</td><td class="p-3 font-bold text-slate-700">${esc(ev.namaKeterangan)}</td><td class="p-3 text-center"><span class="px-2 py-1 bg-rose-100 text-rose-800 rounded-md font-bold text-[10px]">Libur</span></td><td class="p-3 text-center"><button onclick="deleteCalendar('${ev.eventId}')" class="text-rose-600 p-1 hover:bg-rose-50 rounded"><i class="fa-solid fa-trash"></i></button></td></tr>`).join('');
         };
         window.openModalAddCalendar = function() { document.getElementById('add-calendar-date').value = ''; document.getElementById('add-calendar-ket').value = ''; document.getElementById('modal-add-calendar').classList.remove('hidden'); };
         window.submitAddCalendar = async function(e) {
@@ -1312,8 +1341,8 @@
                     const pctH = totalJP > 0 ? Math.round((h / totalJP) * 100) : 0; const pctI = totalJP > 0 ? Math.round((i / totalJP) * 100) : 0; const pctS = totalJP > 0 ? Math.round((s / totalJP) * 100) : 0; const pctA = totalJP > 0 ? Math.round((a / totalJP) * 100) : 0;
 
                     let firstColHtml = '';
-                    if (idx === 0) firstColHtml = `<td rowspan="${rowCount}" class="p-3 font-extrabold text-slate-800 border-r border-slate-100 align-top bg-white"><p class="text-xs whitespace-nowrap">${t.nama}</p><p class="text-[10px] font-mono text-blue-600 font-semibold mt-0.5">${t.nip}</p></td>`;
-                    html += `<tr class="hover:bg-slate-50/80 transition-colors">${firstColHtml}<td class="p-2.5"><p class="font-bold text-slate-800 text-xs whitespace-nowrap">${clsData.mapel}</p><p class="text-[10px] font-bold text-blue-600 whitespace-nowrap">${clsData.kelas}</p></td><td class="p-2.5 text-center font-bold text-slate-800">${totalJP}</td><td class="p-2.5 text-center font-bold text-emerald-600">${h}</td><td class="p-2.5 text-center font-bold text-amber-600">${i}</td><td class="p-2.5 text-center font-bold text-sky-600">${s}</td><td class="p-2.5 text-center font-bold text-rose-600">${a}</td><td class="p-2.5 text-center font-bold text-emerald-700">${pctH}%</td><td class="p-2.5 text-center font-bold text-amber-700">${pctI}%</td><td class="p-2.5 text-center font-bold text-sky-700">${pctS}%</td><td class="p-2.5 text-center font-bold text-rose-700">${pctA}%</td>${idx === 0 ? `<td rowspan="${rowCount}" id="rerata-cell-${t.nip.replace(/\s+/g, '')}" class="p-2.5 text-center align-middle bg-rose-50/30 border-l border-slate-100 font-black text-rose-800"><span class="rerata-badge inline-block px-3 py-1 rounded-full text-white text-xs font-black shadow-sm bg-rose-600">0%</span></td>` : ''}</tr>`;
+                    if (idx === 0) firstColHtml = `<td rowspan="${rowCount}" class="p-3 font-extrabold text-slate-800 border-r border-slate-100 align-top bg-white"><p class="text-xs whitespace-nowrap">${esc(t.nama)}</p><p class="text-[10px] font-mono text-blue-600 font-semibold mt-0.5">${esc(t.nip)}</p></td>`;
+                    html += `<tr class="hover:bg-slate-50/80 transition-colors">${firstColHtml}<td class="p-2.5"><p class="font-bold text-slate-800 text-xs whitespace-nowrap">${esc(clsData.mapel)}</p><p class="text-[10px] font-bold text-blue-600 whitespace-nowrap">${esc(clsData.kelas)}</p></td><td class="p-2.5 text-center font-bold text-slate-800">${totalJP}</td><td class="p-2.5 text-center font-bold text-emerald-600">${h}</td><td class="p-2.5 text-center font-bold text-amber-600">${i}</td><td class="p-2.5 text-center font-bold text-sky-600">${s}</td><td class="p-2.5 text-center font-bold text-rose-600">${a}</td><td class="p-2.5 text-center font-bold text-emerald-700">${pctH}%</td><td class="p-2.5 text-center font-bold text-amber-700">${pctI}%</td><td class="p-2.5 text-center font-bold text-sky-700">${pctS}%</td><td class="p-2.5 text-center font-bold text-rose-700">${pctA}%</td>${idx === 0 ? `<td rowspan="${rowCount}" id="rerata-cell-${t.nip.replace(/\s+/g, '')}" class="p-2.5 text-center align-middle bg-rose-50/30 border-l border-slate-100 font-black text-rose-800"><span class="rerata-badge inline-block px-3 py-1 rounded-full text-white text-xs font-black shadow-sm bg-rose-600">0%</span></td>` : ''}</tr>`;
                 });
                 setTimeout(() => { const avgPct = totalTeacherJP > 0 ? Math.round((totalTeacherHadir / totalTeacherJP) * 100) : 0; const cell = document.getElementById(`rerata-cell-${t.nip.replace(/\s+/g, '')}`); if (cell) cell.innerHTML = `<span class="inline-block px-3 py-1 bg-${avgPct>75?'emerald':avgPct>50?'blue':avgPct>25?'amber':'rose'}-600 font-extrabold text-xs text-white rounded-full shadow-sm">${avgPct}%</span>`; }, 50);
             });
@@ -1354,8 +1383,8 @@
                 if (startDate) myNotes = myNotes.filter(a => a.date >= startDate);
                 if (endDate) myNotes = myNotes.filter(a => a.date <= endDate);
                 
-                const notesListHtml = myNotes.map(n => `<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1 my-1"><div class="flex flex-col sm:flex-row sm:justify-between items-start sm:items-center text-[10px] font-bold text-slate-500 mb-1"><span class="text-blue-600">${n.mapel} (${n.kelas})</span><span class="mt-0.5 sm:mt-0 bg-slate-200 px-1.5 py-0.5 rounded">${n.date}</span></div><p class="text-slate-800 font-medium">${n.catatan}</p></div>`).join('');
-                return `<tr class="hover:bg-slate-50/80 transition-colors"><td class="p-3 font-mono font-bold text-slate-700 align-top">${t.nip}</td><td class="p-3 font-bold text-slate-800 align-top">${t.nama}</td><td class="p-3 min-w-[250px]">${notesListHtml}</td></tr>`;
+                const notesListHtml = myNotes.map(n => `<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1 my-1"><div class="flex flex-col sm:flex-row sm:justify-between items-start sm:items-center text-[10px] font-bold text-slate-500 mb-1"><span class="text-blue-600">${esc(n.mapel)} (${esc(n.kelas)})</span><span class="mt-0.5 sm:mt-0 bg-slate-200 px-1.5 py-0.5 rounded">${esc(n.date)}</span></div><p class="text-slate-800 font-medium">${esc(n.catatan)}</p></div>`).join('');
+                return `<tr class="hover:bg-slate-50/80 transition-colors"><td class="p-3 font-mono font-bold text-slate-700 align-top">${esc(t.nip)}</td><td class="p-3 font-bold text-slate-800 align-top">${esc(t.nama)}</td><td class="p-3 min-w-[250px]">${notesListHtml}</td></tr>`;
             }).join('');
         };
 
@@ -1390,7 +1419,7 @@
                 let totalClassJP = 0; let totalClassHadir = 0;
 
                 if (mapelList.length === 0) {
-                    html += `<tr class="hover:bg-slate-50/80 transition-colors"><td class="p-3 text-center font-bold text-slate-600 border-r border-slate-200">${no++}</td><td class="p-3 text-center font-extrabold text-slate-800 border-r border-slate-200">${cls}</td><td class="p-3 border-r border-slate-200 text-slate-400 italic">Belum ada jadwal</td><td class="p-3 text-center border-r border-slate-200 font-bold">0 JP</td><td class="p-3 text-center border-r border-slate-200 font-bold text-emerald-600">0 JP</td><td class="p-3 text-center border-r border-slate-200 font-bold text-slate-400">0%</td><td class="p-3 text-center bg-blue-50/30 align-middle"><span class="inline-block px-3 py-1 bg-rose-600 text-white font-extrabold text-xs rounded-full shadow-sm">0%</span></td></tr>`;
+                    html += `<tr class="hover:bg-slate-50/80 transition-colors"><td class="p-3 text-center font-bold text-slate-600 border-r border-slate-200">${no++}</td><td class="p-3 text-center font-extrabold text-slate-800 border-r border-slate-200">${esc(cls)}</td><td class="p-3 border-r border-slate-200 text-slate-400 italic">Belum ada jadwal</td><td class="p-3 text-center border-r border-slate-200 font-bold">0 JP</td><td class="p-3 text-center border-r border-slate-200 font-bold text-emerald-600">0 JP</td><td class="p-3 text-center border-r border-slate-200 font-bold text-slate-400">0%</td><td class="p-3 text-center bg-blue-50/30 align-middle"><span class="inline-block px-3 py-1 bg-rose-600 text-white font-extrabold text-xs rounded-full shadow-sm">0%</span></td></tr>`;
                     return;
                 }
 
@@ -1402,9 +1431,9 @@
                     const pct = total > 0 ? Math.round((h / total) * 100) : 0;
                     
                     let firstColsHtml = '';
-                    if (idx === 0) firstColsHtml = `<td rowspan="${rowCount}" class="p-3 text-center font-bold text-slate-600 border-r border-slate-200 align-top bg-white">${no++}</td><td rowspan="${rowCount}" class="p-3 text-center font-extrabold text-slate-800 border-r border-slate-200 align-top bg-white whitespace-nowrap">${cls}</td>`;
+                    if (idx === 0) firstColsHtml = `<td rowspan="${rowCount}" class="p-3 text-center font-bold text-slate-600 border-r border-slate-200 align-top bg-white">${no++}</td><td rowspan="${rowCount}" class="p-3 text-center font-extrabold text-slate-800 border-r border-slate-200 align-top bg-white whitespace-nowrap">${esc(cls)}</td>`;
                     const pctColor = pct>75?'emerald':pct>50?'blue':pct>25?'amber':'rose';
-                    html += `<tr class="hover:bg-slate-50/80 transition-colors">${firstColsHtml}<td class="p-3 border-r border-slate-200"><p class="font-extrabold text-slate-800 text-xs whitespace-nowrap">${mObj.namaGuru}</p><p class="text-[10px] font-bold text-blue-600 whitespace-nowrap">${mObj.namaMapel}</p></td><td class="p-3 text-center border-r border-slate-200 font-bold text-slate-800">${total} JP</td><td class="p-3 text-center border-r border-slate-200 font-bold text-emerald-600">${h} JP</td><td class="p-3 text-center border-r border-slate-200 font-extrabold text-${pctColor}-600">${pct}%</td>${idx === 0 ? `<td rowspan="${rowCount}" id="kbm-cell-${cls.replace(/[^a-zA-Z0-9]/g, '')}" class="p-3 text-center align-middle bg-blue-50/30 border-l border-slate-200"><span class="inline-block px-3 py-1 bg-rose-600 text-white font-extrabold text-xs rounded-full shadow-sm">0%</span></td>` : ''}</tr>`;
+                    html += `<tr class="hover:bg-slate-50/80 transition-colors">${firstColsHtml}<td class="p-3 border-r border-slate-200"><p class="font-extrabold text-slate-800 text-xs whitespace-nowrap">${esc(mObj.namaGuru)}</p><p class="text-[10px] font-bold text-blue-600 whitespace-nowrap">${esc(mObj.namaMapel)}</p></td><td class="p-3 text-center border-r border-slate-200 font-bold text-slate-800">${total} JP</td><td class="p-3 text-center border-r border-slate-200 font-bold text-emerald-600">${h} JP</td><td class="p-3 text-center border-r border-slate-200 font-extrabold text-${pctColor}-600">${pct}%</td>${idx === 0 ? `<td rowspan="${rowCount}" id="kbm-cell-${cls.replace(/[^a-zA-Z0-9]/g, '')}" class="p-3 text-center align-middle bg-blue-50/30 border-l border-slate-200"><span class="inline-block px-3 py-1 bg-rose-600 text-white font-extrabold text-xs rounded-full shadow-sm">0%</span></td>` : ''}</tr>`;
                 });
 
                 setTimeout(() => { const avgClassPct = totalClassJP > 0 ? Math.round((totalClassHadir / totalClassJP) * 100) : 0; const cell = document.getElementById(`kbm-cell-${cls.replace(/[^a-zA-Z0-9]/g, '')}`); if (cell) cell.innerHTML = `<span class="inline-block px-3 py-1 bg-${avgClassPct>75?'emerald':avgClassPct>50?'blue':avgClassPct>25?'amber':'rose'}-600 font-extrabold text-xs text-white rounded-full shadow-sm">${avgClassPct}%</span>`; }, 50);
@@ -1429,17 +1458,17 @@
 
         window.updateLivePrintPreview = function() {
             const p = document.getElementById('print-preview-container'); if(!p) return;
-            const v = (id, def) => document.getElementById(id)?.value || def;
+            const v = (id, def) => esc(document.getElementById(id)?.value || def);
             p.innerHTML = `<div class="p-6 bg-white border border-slate-200 rounded-xl space-y-6"><div class="flex items-center gap-4 pb-4 border-b-2 border-slate-900"><div class="w-16 h-16 bg-blue-600 text-white font-black text-xs flex items-center justify-center rounded-lg overflow-hidden shrink-0">${v('setting-logo','')?`<img src="${v('setting-logo','')}" class="w-full h-full object-contain">`:'LOGO'}</div><div class="text-center flex-1 space-y-0.5"><h4 class="font-extrabold text-slate-800 text-xs uppercase">${v('setting-provinsi','PROVINSI')}</h4><h4 class="font-extrabold text-slate-800 text-xs uppercase">${v('setting-dinas','DINAS')}</h4><h3 class="font-black text-slate-900 text-sm uppercase">${v('setting-sekolah','SEKOLAH')}</h3><p class="text-[10px] text-slate-600 italic">${v('setting-alamat','Alamat')}</p></div></div><div class="text-center"><h4 class="font-black text-slate-900 underline text-xs">LAPORAN REKAPITULASI JURNAL GURU</h4></div><div class="grid grid-cols-2 gap-8 text-xs pt-4"><div class="text-center space-y-8"></div><div class="text-center space-y-8"><p>Mengetahui,<br><strong>KEPALA SEKOLAH</strong></p><div><p class="font-bold underline">${v('setting-kepsek-nama','Nama')}</p><p class="text-[10px]">NIP. ${v('setting-kepsek-nip','NIP')}</p></div></div></div></div>`;
         };
 
         window.downloadBackupData = function() {
             const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(window.dbStore, null, 2)], { type: 'application/json' }));
-            a.download = `backup_jurnalguru_${new Date().toISOString().split('T')[0]}.json`; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+            a.download = `backup_jurnalguru_${window.todayStr()}.json`; document.body.appendChild(a); a.click(); document.body.removeChild(a);
         };
 
         window.importBackupData = async function() {
-            const file = document.getElementById('input-import-backup')?.files[0]; if(!file) return window.showAlert('auth-alert', 'Pilih file backup json!');
+            const file = document.getElementById('input-import-backup')?.files[0]; if(!file) return alert('Pilih file backup (.json) terlebih dahulu!');
             window.showConfirmModal("Restore Data", "Yakin menimpa database dengan file ini?", () => {
                 const r = new FileReader(); r.onload = async (e) => {
                     if(window.isSavingData) return; window.isSavingData=true; window.showLoader('Merestore Data...');
@@ -1480,7 +1509,7 @@
         window.getPeriodText = function(startId, endId) { const s = document.getElementById(startId)?.value; const e = document.getElementById(endId)?.value; return (s&&e)?`Periode: ${window.formatDateId(s)} s/d ${window.formatDateId(e)}`:(s?`Sejak ${window.formatDateId(s)}`:e?`Hingga ${window.formatDateId(e)}`:`Semua Waktu`); };
 
         window.generatePrintLayout = function(reportTitle, tableInnerHtml, periodText = '') {
-            const set = window.dbStore.settings || {}; const td = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+            const set = {}; Object.entries(window.dbStore.settings || {}).forEach(([k, val]) => set[k] = esc(val)); const td = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
             return `<div style="font-family: 'Plus Jakarta Sans', sans-serif; padding: 10px; color: #000; width: 100%; box-sizing: border-box;"><div style="display: flex; align-items: center; justify-content: center; position: relative; margin-bottom: 8px;"><div style="position: absolute; left: 10px; top: 0; width: 60px; height: 60px;"><img src="${set.logoUrl||''}" style="width: 100%; height: 100%; object-fit: contain;" onerror="this.style.display='none'"></div><div style="text-align: center;"><h4 style="font-size: 11px; font-weight: 800; margin: 0; text-transform: uppercase; letter-spacing: 1px;">${set.provinsi||'PROVINSI'}</h4><h4 style="font-size: 11px; font-weight: 800; margin: 2px 0 0 0; text-transform: uppercase;">${set.dinas||'DINAS'}</h4><h3 style="font-size: 14px; font-weight: 900; margin: 2px 0 0 0; text-transform: uppercase;">${set.sekolah||'SEKOLAH'}</h3><p style="font-size: 9px; font-style: italic; margin: 2px 0 0 0; color: #333;">${set.alamat||''}</p></div></div><div style="border-bottom: 2.5px solid #000; margin-bottom: 12px;"></div><div style="text-align: center; margin-bottom: 14px;"><h4 style="font-size: 12px; font-weight: 900; text-decoration: underline; text-transform: uppercase; margin: 0;">${reportTitle}</h4>${periodText ? `<p style="font-size: 10px; font-weight: 600; margin: 4px 0 0 0; color: #333;">${periodText}</p>` : ''}</div><table class="print-table" style="width: 100%; border-collapse: collapse; border: 1.5px solid #000; font-size: 10px; margin-bottom: 20px;">${tableInnerHtml}</table><div style="display: flex; justify-content: flex-end; font-size: 10px; font-weight: 700; margin-top: 25px; page-break-inside: avoid;"><div style="text-align: center; width: 40%;"><p style="margin: 0;">Pinrang, ${td}</p><p style="margin: 2px 0 0 0;">Mengetahui,<br>Kepala Sekolah</p><div style="height: 55px;"></div><p style="margin: 0; font-weight: 800; text-decoration: underline;">${set.kepsekNama||'Nama'}</p><p style="margin: 2px 0 0 0; font-weight: 500; font-family: monospace;">NIP. ${set.kepsekNip||'-'}</p></div></div></div>`;
         };
 
