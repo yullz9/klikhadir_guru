@@ -94,8 +94,8 @@
                 <!-- Form Login Admin (Menggunakan type="text" untuk cegah validasi email ketat dari browser) -->
                 <form id="form-login-admin" onsubmit="handleAdminLogin(event)" class="space-y-4 hidden">
                     <div class="clay-input-group">
-                        <span class="clay-input-label">Username / Email</span>
-                        <input type="text" id="login-email" required placeholder="admin" class="w-full px-3.5 py-3 rounded-2xl border-2 border-slate-300 focus:outline-none focus:ring-4 focus:ring-blue-500/10 text-slate-800 font-semibold text-xs sm:text-sm bg-white">
+                        <span class="clay-input-label">Email Admin</span>
+                        <input type="text" id="login-email" required autocomplete="username" placeholder="admin@klikhadir.com" class="w-full px-3.5 py-3 rounded-2xl border-2 border-slate-300 focus:outline-none focus:ring-4 focus:ring-blue-500/10 text-slate-800 font-semibold text-xs sm:text-sm bg-white">
                     </div>
                     <div class="clay-input-group">
                         <span class="clay-input-label">Password</span>
@@ -137,7 +137,10 @@
                     </div>
                 </div>
                 <nav id="desktop-nav-links" class="flex-1 overflow-y-auto custom-scrollbar p-4 space-y-1.5"></nav>
-                <div class="p-4 border-t border-slate-200">
+                <div class="p-4 border-t border-slate-200 space-y-2">
+                    <button onclick="openModalGantiPassword(false)" class="w-full flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition-all shadow-sm">
+                        <i class="fa-solid fa-key"></i> <span>Ganti Password</span>
+                    </button>
                     <button onclick="handleLogout()" class="w-full flex items-center justify-center space-x-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-rose-50 hover:bg-rose-100 text-rose-600 transition-all shadow-sm">
                         <i class="fa-solid fa-right-from-bracket"></i> <span>Keluar Sistem</span>
                     </button>
@@ -157,6 +160,9 @@
                         </div>
                     </div>
                     <div class="flex items-center space-x-3">
+                        <button onclick="openModalGantiPassword(false)" title="Ganti Password" class="w-8 h-8 flex items-center justify-center rounded-full bg-slate-100 text-slate-600 hover:bg-slate-200">
+                            <i class="fa-solid fa-key text-xs"></i>
+                        </button>
                         <button onclick="handleLogout()" title="Keluar" class="w-8 h-8 flex items-center justify-center rounded-full bg-rose-50 text-rose-500 hover:bg-rose-100">
                             <i class="fa-solid fa-right-from-bracket text-xs"></i>
                         </button>
@@ -167,43 +173,115 @@
                     
                     <!-- VIEW 1: DASHBOARD -->
                     <section id="view-dashboard" class="space-y-6">
-                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
+                        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
                             <div>
                                 <h2 class="text-lg sm:text-xl font-extrabold text-slate-800 flex items-center gap-2"><i class="fa-solid fa-chart-pie text-blue-600"></i> Dashboard Overview</h2>
                                 <p id="current-date-display" class="text-xs text-slate-500 font-medium mt-0.5"></p>
                             </div>
-                            <div id="dashboard-date-controls" class="flex items-center gap-2 w-full sm:w-auto">
-                                <div class="flex items-center gap-2 bg-slate-50 p-1.5 rounded-xl border border-slate-200 w-full sm:w-auto">
+                            <div id="dashboard-date-controls" class="flex flex-col gap-2 w-full lg:w-auto">
+                                <div class="flex flex-wrap items-center gap-2 bg-slate-50 p-1.5 rounded-xl border border-slate-200">
                                     <i class="fa-solid fa-calendar-days text-slate-400 text-xs ml-2"></i>
-                                    <input type="date" id="dashboard-date-picker" onchange="renderDashboardView()" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-700 bg-white focus:outline-none cursor-pointer">
-                                    <button onclick="setDashboardToday()" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition-colors shrink-0 flex items-center gap-1 shadow-sm active:scale-95">
-                                        <i class="fa-solid fa-rotate-left text-[10px]"></i> Hari Ini
-                                    </button>
+                                    <input type="date" id="dashboard-date-picker" onchange="onDashboardRangeChange()" title="Dari tanggal" class="flex-1 min-w-[130px] px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-700 bg-white focus:outline-none cursor-pointer">
+                                    <span class="text-[11px] font-bold text-slate-400">s/d</span>
+                                    <input type="date" id="dashboard-date-end" onchange="onDashboardRangeChange()" title="Sampai tanggal" class="flex-1 min-w-[130px] px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-bold text-slate-700 bg-white focus:outline-none cursor-pointer">
+                                </div>
+                                <div id="dashboard-presets" class="grid grid-cols-4 gap-1.5">
+                                    <button type="button" data-preset="hari" onclick="setDashboardPreset('hari')" class="dash-preset px-2 py-1.5 rounded-lg text-[11px] font-bold transition-colors">Hari Ini</button>
+                                    <button type="button" data-preset="minggu" onclick="setDashboardPreset('minggu')" class="dash-preset px-2 py-1.5 rounded-lg text-[11px] font-bold transition-colors">7 Hari</button>
+                                    <button type="button" data-preset="bulan" onclick="setDashboardPreset('bulan')" class="dash-preset px-2 py-1.5 rounded-lg text-[11px] font-bold transition-colors">Bulan Ini</button>
+                                    <button type="button" data-preset="semester" onclick="setDashboardPreset('semester')" class="dash-preset px-2 py-1.5 rounded-lg text-[11px] font-bold transition-colors">Semester</button>
                                 </div>
                             </div>
                         </div>
 
+                        <div id="index-warning" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-semibold"></div>
+                        <div id="dash-range-error"class="hidden p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold"></div>
+
                         <!-- Admin Stats -->
-                        <div id="admin-dashboard-stats" class="hidden">
-                            <div class="grid grid-cols-2 gap-4 sm:gap-6 mb-6">
-                                <div class="clay-emboss-card p-5 text-slate-800 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl flex flex-col justify-between relative overflow-hidden">
-                                    <div class="flex justify-between items-center mb-3">
-                                        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Total Guru Aktif</span>
-                                        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-blue-500 to-sky-600 text-white flex items-center justify-center shadow-md"><i class="fa-solid fa-chalkboard-user text-sm"></i></div>
+                        <div id="admin-dashboard-stats" class="hidden space-y-6">
+                            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+                                <div class="clay-emboss-card p-5 text-slate-800 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl flex flex-col justify-between">
+                                    <div class="flex justify-between items-start gap-2 mb-3">
+                                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 leading-tight">Total Guru Aktif</span>
+                                        <div class="w-10 h-10 shrink-0 rounded-2xl bg-gradient-to-br from-blue-500 to-sky-600 text-white flex items-center justify-center shadow-md"><i class="fa-solid fa-chalkboard-user text-sm"></i></div>
                                     </div>
                                     <div>
                                         <h3 id="stat-total-guru" class="text-3xl font-black text-slate-800 tracking-tight">0</h3>
-                                        <p class="text-[10px] font-bold text-blue-600 mt-1 flex items-center"><i class="fa-solid fa-circle text-[6px] mr-1"></i> Terdaftar di Jadwal</p>
+                                        <p class="text-[10px] font-bold text-slate-500 mt-1">Terdaftar di jadwal</p>
                                     </div>
                                 </div>
-                                <div class="clay-emboss-card p-5 text-slate-800 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl flex flex-col justify-between relative overflow-hidden">
-                                    <div class="flex justify-between items-center mb-3">
-                                        <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Kehadiran Guru Hari Ini</span>
-                                        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-md"><i class="fa-solid fa-chart-line text-sm"></i></div>
+                                <div class="clay-emboss-card p-5 text-slate-800 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl flex flex-col justify-between">
+                                    <div class="flex justify-between items-start gap-2 mb-3">
+                                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 leading-tight">Kehadiran Guru</span>
+                                        <div class="w-10 h-10 shrink-0 rounded-2xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-md"><i class="fa-solid fa-user-check text-sm"></i></div>
                                     </div>
                                     <div>
                                         <h3 id="stat-guru-hadir-pct" class="text-3xl font-black text-slate-800 tracking-tight">0%</h3>
-                                        <p class="text-[10px] font-bold text-emerald-600 mt-1 flex items-center"><i class="fa-solid fa-circle text-[6px] mr-1"></i> Rerata KBM Harian</p>
+                                        <p id="stat-hadir-sub" class="text-[10px] font-bold text-slate-500 mt-1">JP hadir dari JP yang diisi</p>
+                                    </div>
+                                </div>
+                                <div class="clay-emboss-card p-5 text-slate-800 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl flex flex-col justify-between">
+                                    <div class="flex justify-between items-start gap-2 mb-3">
+                                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 leading-tight">Jurnal Terisi</span>
+                                        <div class="w-10 h-10 shrink-0 rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-600 text-white flex items-center justify-center shadow-md"><i class="fa-solid fa-book-open text-sm"></i></div>
+                                    </div>
+                                    <div>
+                                        <h3 id="stat-jurnal-pct" class="text-3xl font-black text-slate-800 tracking-tight">0%</h3>
+                                        <p id="stat-jurnal-sub" class="text-[10px] font-bold text-slate-500 mt-1">0 dari 0 sesi</p>
+                                    </div>
+                                </div>
+                                <div class="clay-emboss-card p-5 text-slate-800 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl flex flex-col justify-between">
+                                    <div class="flex justify-between items-start gap-2 mb-3">
+                                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 leading-tight">JP Terlaksana</span>
+                                        <div class="w-10 h-10 shrink-0 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 text-white flex items-center justify-center shadow-md"><i class="fa-solid fa-clock text-sm"></i></div>
+                                    </div>
+                                    <div>
+                                        <h3 id="stat-jp-hadir" class="text-3xl font-black text-slate-800 tracking-tight">0</h3>
+                                        <p id="stat-jp-sub" class="text-[10px] font-bold text-slate-500 mt-1">dari 0 JP terjadwal</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 xl:grid-cols-5 gap-5">
+                                <!-- Grafik per guru -->
+                                <div class="xl:col-span-3 glass-card rounded-2xl p-5 border border-slate-200 bg-white space-y-4">
+                                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 pb-3 border-b border-slate-100">
+                                        <div>
+                                            <h3 class="text-sm font-bold text-slate-800 flex items-center"><i class="fa-solid fa-chart-bar text-blue-600 mr-2"></i> Grafik Kehadiran per Guru</h3>
+                                            <p id="chart-guru-subtitle" class="text-xs text-slate-500">Komposisi JP terjadwal tiap guru</p>
+                                        </div>
+                                        <select id="chart-guru-sort" onchange="renderGuruChart()" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold bg-white focus:outline-none">
+                                            <option value="rendah">% Hadir terendah dulu</option>
+                                            <option value="tinggi">% Hadir tertinggi dulu</option>
+                                            <option value="nama">Nama (A–Z)</option>
+                                        </select>
+                                    </div>
+                                    <div class="flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] font-semibold text-slate-600">
+                                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-[4px] bg-emerald-500"></span>Hadir</span>
+                                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-[4px] bg-amber-500"></span>Izin</span>
+                                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-[4px] bg-sky-500"></span>Sakit</span>
+                                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-[4px] bg-rose-600"></span>Alpa</span>
+                                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-[4px] bg-slate-200 border border-dashed border-slate-400"></span>Belum diisi</span>
+                                    </div>
+                                    <div id="chart-guru-body" class="space-y-2.5 max-h-[30rem] overflow-y-auto custom-scrollbar pr-1"></div>
+                                </div>
+
+                                <div class="xl:col-span-2 space-y-5">
+                                    <!-- Komposisi keseluruhan -->
+                                    <div class="glass-card rounded-2xl p-5 border border-slate-200 bg-white space-y-4">
+                                        <div class="pb-3 border-b border-slate-100">
+                                            <h3 class="text-sm font-bold text-slate-800 flex items-center"><i class="fa-solid fa-layer-group text-blue-600 mr-2"></i> Komposisi Seluruh JP</h3>
+                                            <p class="text-xs text-slate-500">Gabungan semua guru pada rentang ini</p>
+                                        </div>
+                                        <div id="chart-komposisi" class="space-y-4"></div>
+                                    </div>
+                                    <!-- Tren harian -->
+                                    <div class="glass-card rounded-2xl p-5 border border-slate-200 bg-white space-y-3">
+                                        <div class="pb-3 border-b border-slate-100">
+                                            <h3 class="text-sm font-bold text-slate-800 flex items-center"><i class="fa-solid fa-chart-column text-emerald-600 mr-2"></i> Tren Kehadiran Harian</h3>
+                                            <p class="text-xs text-slate-500">% JP hadir dari JP terjadwal per hari efektif</p>
+                                        </div>
+                                        <div id="chart-tren"></div>
                                     </div>
                                 </div>
                             </div>
@@ -212,21 +290,21 @@
                                 <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center pb-3 border-b border-slate-100 gap-2">
                                     <div>
                                         <h3 class="text-sm font-bold text-slate-800 flex items-center"><i class="fa-solid fa-list-check text-blue-600 mr-2"></i> Status Pengisian Jurnal Guru</h3>
-                                        <p class="text-xs text-slate-500">Monitoring penginputan jurnal guru untuk tanggal: <strong id="status-widget-date" class="text-slate-700"></strong></p>
+                                        <p class="text-xs text-slate-500">Periode: <strong id="status-widget-date" class="text-slate-700"></strong> · klik nama guru untuk membuka jurnalnya</p>
                                     </div>
-                                    <span id="status-widget-summary" class="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-700">0 dari 0 Guru Selesai</span>
+                                    <span id="status-widget-summary" class="px-3 py-1 rounded-full text-xs font-bold bg-blue-100 text-blue-700">0 dari 0 Guru Lengkap</span>
                                 </div>
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                    <div class="bg-emerald-50/60 p-4 rounded-xl border border-emerald-100 space-y-2 flex flex-col max-h-64">
+                                    <div class="bg-emerald-50/60 p-4 rounded-xl border border-emerald-100 space-y-2 flex flex-col max-h-72">
                                         <div class="flex justify-between items-center text-xs font-bold text-emerald-800 shrink-0">
-                                            <span><i class="fa-solid fa-circle-check mr-1"></i> Guru Sudah Isi Jurnal</span>
+                                            <span><i class="fa-solid fa-circle-check mr-1"></i> <span id="label-guru-checked">Guru Sudah Isi Jurnal</span></span>
                                             <span id="count-guru-checked" class="bg-emerald-200 text-emerald-900 px-2 py-0.5 rounded-full text-[10px]">0</span>
                                         </div>
                                         <div id="list-guru-checked" class="flex flex-col gap-1.5 pt-1 overflow-y-auto custom-scrollbar flex-1"></div>
                                     </div>
-                                    <div class="bg-rose-50/60 p-4 rounded-xl border border-rose-100 space-y-2 flex flex-col max-h-64">
+                                    <div class="bg-rose-50/60 p-4 rounded-xl border border-rose-100 space-y-2 flex flex-col max-h-72">
                                         <div class="flex justify-between items-center text-xs font-bold text-rose-800 shrink-0">
-                                            <span><i class="fa-solid fa-circle-exclamation mr-1"></i> Guru Belum Isi Jurnal</span>
+                                            <span><i class="fa-solid fa-circle-exclamation mr-1"></i> <span id="label-guru-unchecked">Guru Belum Isi Jurnal</span></span>
                                             <span id="count-guru-unchecked" class="bg-rose-200 text-rose-900 px-2 py-0.5 rounded-full text-[10px]">0</span>
                                         </div>
                                         <div id="list-guru-unchecked" class="flex flex-col gap-1.5 pt-1 overflow-y-auto custom-scrollbar flex-1"></div>
@@ -235,36 +313,104 @@
                             </div>
                         </div>
 
+                        <!-- Tooltip grafik -->
+                        <div id="chart-tooltip" class="hidden fixed z-[70] pointer-events-none bg-slate-900 text-white text-[11px] leading-relaxed rounded-xl px-3 py-2 shadow-xl max-w-[240px]"></div>
+
                         <!-- Teacher Stats -->
                         <div id="teacher-dashboard-stats" class="hidden space-y-6">
                             <div class="bg-gradient-to-r from-teal-600 via-emerald-600 to-teal-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-                                <div class="space-y-2">
+                                <div class="space-y-2 min-w-0">
                                     <span class="inline-block px-3 py-1 bg-white/20 backdrop-blur-md text-white text-[11px] font-bold rounded-full uppercase tracking-wider">Dashboard Personal Guru</span>
                                     <h2 id="teacher-dash-name" class="text-2xl sm:text-3xl font-black tracking-tight text-white">-</h2>
                                     <p id="teacher-dash-nip" class="text-xs sm:text-sm font-mono text-emerald-100 font-medium">NIP: -</p>
                                 </div>
-                                <div class="w-full md:w-auto bg-white/10 backdrop-blur-md rounded-2xl p-4 text-center border border-white/20 shadow-inner min-w-[200px]">
-                                    <h3 id="teacher-dash-percent" class="text-3xl sm:text-4xl font-black text-white">0%</h3>
-                                    <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-100 mt-1">Keaktifan Mengajar Total</p>
+                                <div class="grid grid-cols-2 gap-3 w-full md:w-auto">
+                                    <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 text-center border border-white/20 shadow-inner md:min-w-[150px]">
+                                        <h3 id="teacher-dash-percent" class="text-3xl sm:text-4xl font-black text-white">0%</h3>
+                                        <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-100 mt-1">Kehadiran</p>
+                                    </div>
+                                    <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 text-center border border-white/20 shadow-inner md:min-w-[150px]">
+                                        <h3 id="g-jurnal-pct" class="text-3xl sm:text-4xl font-black text-white">0%</h3>
+                                        <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-100 mt-1">Jurnal Terisi</p>
+                                    </div>
                                 </div>
                             </div>
+
                             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
                                 <div class="glass-card rounded-2xl p-5 border-2 border-emerald-300/80 bg-emerald-50/30 text-center shadow-sm">
                                     <h3 id="teacher-stat-hadir" class="text-3xl font-black text-emerald-600">0</h3>
                                     <p class="text-xs font-black uppercase tracking-wider text-emerald-800 mt-1">HADIR (JP)</p>
+                                    <p id="teacher-pct-hadir" class="text-[10px] font-bold text-emerald-700/70 mt-0.5">0%</p>
                                 </div>
                                 <div class="glass-card rounded-2xl p-5 border-2 border-amber-300/80 bg-amber-50/30 text-center shadow-sm">
                                     <h3 id="teacher-stat-izin" class="text-3xl font-black text-amber-600">0</h3>
                                     <p class="text-xs font-black uppercase tracking-wider text-amber-800 mt-1">IZIN (JP)</p>
+                                    <p id="teacher-pct-izin" class="text-[10px] font-bold text-amber-700/70 mt-0.5">0%</p>
                                 </div>
                                 <div class="glass-card rounded-2xl p-5 border-2 border-sky-300/80 bg-sky-50/30 text-center shadow-sm">
                                     <h3 id="teacher-stat-sakit" class="text-3xl font-black text-sky-600">0</h3>
                                     <p class="text-xs font-black uppercase tracking-wider text-sky-800 mt-1">SAKIT (JP)</p>
+                                    <p id="teacher-pct-sakit" class="text-[10px] font-bold text-sky-700/70 mt-0.5">0%</p>
                                 </div>
                                 <div class="glass-card rounded-2xl p-5 border-2 border-rose-300/80 bg-rose-50/30 text-center shadow-sm">
                                     <h3 id="teacher-stat-alpa" class="text-3xl font-black text-rose-600">0</h3>
                                     <p class="text-xs font-black uppercase tracking-wider text-rose-800 mt-1">ALPA (JP)</p>
+                                    <p id="teacher-pct-alpa" class="text-[10px] font-bold text-rose-700/70 mt-0.5">0%</p>
                                 </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 xl:grid-cols-5 gap-5">
+                                <!-- Grafik per mapel & kelas -->
+                                <div class="xl:col-span-3 xl:self-start glass-card rounded-2xl p-5 border border-slate-200 bg-white space-y-4">
+                                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 pb-3 border-b border-slate-100">
+                                        <div>
+                                            <h3 class="text-sm font-bold text-slate-800 flex items-center"><i class="fa-solid fa-chart-bar text-emerald-600 mr-2"></i> Kehadiran per Mapel &amp; Kelas</h3>
+                                            <p class="text-xs text-slate-500">Komposisi JP terjadwal · panjang batang = jumlah JP</p>
+                                        </div>
+                                        <select id="g-chart-kelas-sort" onchange="renderKelasChart()" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold bg-white focus:outline-none">
+                                            <option value="rendah">% Hadir terendah dulu</option>
+                                            <option value="tinggi">% Hadir tertinggi dulu</option>
+                                            <option value="nama">Nama (A–Z)</option>
+                                        </select>
+                                    </div>
+                                    <div class="flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] font-semibold text-slate-600">
+                                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-[4px] bg-emerald-500"></span>Hadir</span>
+                                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-[4px] bg-amber-500"></span>Izin</span>
+                                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-[4px] bg-sky-500"></span>Sakit</span>
+                                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-[4px] bg-rose-600"></span>Alpa</span>
+                                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-[4px] bg-slate-200 border border-dashed border-slate-400"></span>Belum diisi</span>
+                                    </div>
+                                    <div id="g-chart-kelas" class="space-y-2.5 max-h-[30rem] overflow-y-auto custom-scrollbar pr-1"></div>
+                                </div>
+
+                                <div class="xl:col-span-2 space-y-5">
+                                    <div class="glass-card rounded-2xl p-5 border border-slate-200 bg-white space-y-4">
+                                        <div class="pb-3 border-b border-slate-100">
+                                            <h3 class="text-sm font-bold text-slate-800 flex items-center"><i class="fa-solid fa-layer-group text-emerald-600 mr-2"></i> Komposisi JP Saya</h3>
+                                            <p class="text-xs text-slate-500">Seluruh JP terjadwal pada rentang ini</p>
+                                        </div>
+                                        <div id="g-chart-komposisi" class="space-y-4"></div>
+                                    </div>
+                                    <div class="glass-card rounded-2xl p-5 border border-slate-200 bg-white space-y-3">
+                                        <div class="pb-3 border-b border-slate-100">
+                                            <h3 class="text-sm font-bold text-slate-800 flex items-center"><i class="fa-solid fa-chart-column text-emerald-600 mr-2"></i> Tren Kehadiran Saya</h3>
+                                            <p class="text-xs text-slate-500">% JP hadir dari JP terjadwal per hari mengajar</p>
+                                        </div>
+                                        <div id="g-chart-tren"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Jurnal yang belum diisi -->
+                            <div class="glass-card rounded-2xl p-5 border border-slate-200 bg-white space-y-4">
+                                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center pb-3 border-b border-slate-100 gap-2">
+                                    <div>
+                                        <h3 class="text-sm font-bold text-slate-800 flex items-center"><i class="fa-solid fa-circle-exclamation text-rose-500 mr-2"></i> Jurnal yang Belum Diisi</h3>
+                                        <p class="text-xs text-slate-500">Klik salah satu untuk langsung mengisinya</p>
+                                    </div>
+                                    <span id="g-belum-count" class="px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700">0 sesi</span>
+                                </div>
+                                <div id="g-belum-list" class="grid grid-cols-1 md:grid-cols-2 gap-2 max-h-80 overflow-y-auto custom-scrollbar pr-1"></div>
                             </div>
                         </div>
                     </section>
@@ -300,6 +446,7 @@
                             <div class="flex flex-wrap gap-2 w-full sm:w-auto" id="master-jadwal-actions">
                                 <button onclick="openModalAddJadwal()" class="flex-1 sm:flex-none px-3 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs flex items-center justify-center shadow-sm"><i class="fa-solid fa-plus mr-1.5"></i> Tambah</button>
                                 <button onclick="openModalBulkJadwal()" class="flex-1 sm:flex-none px-3 py-2 bg-slate-800 hover:bg-black text-white font-bold rounded-xl text-xs flex items-center justify-center shadow-sm"><i class="fa-solid fa-file-import mr-1.5"></i> Import</button>
+                                <button onclick="openModalAkunGuru()" class="flex-1 sm:flex-none px-3 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl text-xs flex items-center justify-center shadow-sm"><i class="fa-solid fa-user-lock mr-1.5"></i> Akun Guru</button>
                                 <button onclick="downloadDataJadwal()" class="flex-1 sm:flex-none px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-xs flex items-center justify-center shadow-sm"><i class="fa-solid fa-download mr-1.5"></i> Download</button>
                                 <button onclick="resetAllJadwal()" class="flex-1 sm:flex-none px-3 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-xs flex items-center justify-center shadow-sm"><i class="fa-solid fa-trash mr-1.5"></i> Hapus Semua</button>
                             </div>
@@ -531,13 +678,19 @@
     <div id="modal-add-jadwal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm hidden p-4"><div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4"><div class="flex justify-between items-center pb-3 border-b border-slate-100"><h3 id="modal-jadwal-title" class="text-sm font-extrabold text-slate-800">Tambah Data Guru / Jadwal</h3><button onclick="closeModal('modal-add-jadwal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button></div><form onsubmit="submitAddJadwal(event)" class="space-y-3"><input type="hidden" id="add-jadwal-id"><div class="grid grid-cols-2 gap-2"><div><label class="block text-xs font-bold text-slate-700 mb-1">NIP Guru</label><input type="text" id="add-jadwal-nip" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></div><div><label class="block text-xs font-bold text-slate-700 mb-1">Nama Guru</label><input type="text" id="add-jadwal-nama" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></div></div><div><label class="block text-xs font-bold text-slate-700 mb-1">Mata Pelajaran</label><input type="text" id="add-jadwal-mapel" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></div><div class="grid grid-cols-2 gap-2"><div><label class="block text-xs font-bold text-slate-700 mb-1">Kelas</label><input type="text" id="add-jadwal-kelas" required placeholder="XII RPL 1" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></div><div><label class="block text-xs font-bold text-slate-700 mb-1">Hari</label><select id="add-jadwal-hari" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"><option value="Senin">Senin</option><option value="Selasa">Selasa</option><option value="Rabu">Rabu</option><option value="Kamis">Kamis</option><option value="Jumat">Jumat</option><option value="Sabtu">Sabtu</option></select></div></div><div class="grid grid-cols-2 gap-2"><div><label class="block text-xs font-bold text-slate-700 mb-1">Jam Ke (Mulai JP)</label><input type="number" id="add-jadwal-start" min="1" max="15" value="1" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></div><div><label class="block text-xs font-bold text-slate-700 mb-1">Jam Ke (Selesai JP)</label><input type="number" id="add-jadwal-end" min="1" max="15" value="4" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></div></div><div class="flex gap-2 pt-2 justify-end"><button type="button" onclick="closeModal('modal-add-jadwal')" class="px-4 py-2 bg-slate-100 text-slate-600 font-bold rounded-xl text-xs">Batal</button><button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs shadow-md">Simpan Jadwal</button></div></form></div></div>
 
     <!-- MODAL 4: Bulk Import Jadwal -->
-    <div id="modal-bulk-jadwal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm hidden p-4"><div class="bg-white rounded-2xl p-6 max-w-lg w-full shadow-2xl space-y-4"><div class="flex justify-between items-center pb-3 border-b border-slate-100"><h3 class="text-sm font-extrabold text-slate-800">Import Bulk Data Jadwal Guru</h3><button onclick="closeModal('modal-bulk-jadwal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button></div><div class="space-y-2"><p class="text-[11px] text-slate-500">Format Tab-separated: <strong>NIP [Tab] Nama Guru [Tab] Mapel [Tab] Kelas [Tab] Hari [Tab] StartJP [Tab] EndJP</strong></p><textarea id="bulk-jadwal-textarea" rows="8" placeholder="19800101&#t;Drs. Ahmad&#t;Pemrograman Web&#t;XII RPL 1&#t;Senin&#t;1&#t;4" class="w-full p-3 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></textarea></div><div class="flex gap-2 justify-end"><button type="button" onclick="closeModal('modal-bulk-jadwal')" class="px-4 py-2 bg-slate-100 text-slate-600 font-bold rounded-xl text-xs">Batal</button><button type="button" onclick="submitBulkJadwal()" class="px-4 py-2 bg-slate-800 hover:bg-black text-white font-bold rounded-xl text-xs shadow-md">Import Sekarang</button></div></div></div>
+    <div id="modal-bulk-jadwal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm hidden p-4"><div class="bg-white rounded-2xl p-6 max-w-lg w-full shadow-2xl space-y-4"><div class="flex justify-between items-center pb-3 border-b border-slate-100"><h3 class="text-sm font-extrabold text-slate-800">Import Bulk Data Jadwal Guru</h3><button onclick="closeModal('modal-bulk-jadwal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button></div><div class="space-y-2"><p class="text-[11px] text-slate-500">Format Tab-separated: <strong>NIP [Tab] Nama Guru [Tab] Mapel [Tab] Kelas [Tab] Hari [Tab] StartJP [Tab] EndJP</strong></p><textarea id="bulk-jadwal-textarea" rows="8" placeholder="19800101&#9;Drs. Ahmad&#9;Pemrograman Web&#9;XII RPL 1&#9;Senin&#9;1&#9;4" class="w-full p-3 rounded-xl border border-slate-200 text-xs font-mono focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></textarea></div><div class="flex gap-2 justify-end"><button type="button" onclick="closeModal('modal-bulk-jadwal')" class="px-4 py-2 bg-slate-100 text-slate-600 font-bold rounded-xl text-xs">Batal</button><button type="button" onclick="submitBulkJadwal()" class="px-4 py-2 bg-slate-800 hover:bg-black text-white font-bold rounded-xl text-xs shadow-md">Import Sekarang</button></div></div></div>
 
     <!-- MODAL 5: Add Calendar Event -->
     <div id="modal-add-calendar" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm hidden p-4"><div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4"><div class="flex justify-between items-center pb-3 border-b border-slate-100"><h3 class="text-sm font-extrabold text-slate-800">Tambah Tanggal Libur</h3><button onclick="closeModal('modal-add-calendar')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button></div><form onsubmit="submitAddCalendar(event)" class="space-y-3"><div><label class="block text-xs font-bold text-slate-700 mb-1">Tanggal</label><input type="date" id="add-calendar-date" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></div><div><label class="block text-xs font-bold text-slate-700 mb-1">Keterangan Libur / Acara</label><input type="text" id="add-calendar-ket" placeholder="Contoh: HUT Kemerdekaan RI" required class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></div><div class="flex gap-2 pt-2 justify-end"><button type="button" onclick="closeModal('modal-add-calendar')" class="px-4 py-2 bg-slate-100 text-slate-600 font-bold rounded-xl text-xs">Batal</button><button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs shadow-md">Simpan Libur</button></div></form></div></div>
 
     <!-- MODAL 6: Mobile Menu More (Lainnya) -->
     <div id="modal-mobile-more" class="fixed inset-0 z-50 flex items-end justify-center bg-slate-900/50 backdrop-blur-sm hidden"><div class="bg-white rounded-t-3xl w-full max-w-md shadow-2xl animate-[slideUp_0.3s_ease-out]"><div class="p-4 border-b border-slate-100 flex justify-between items-center"><h3 class="text-sm font-extrabold text-slate-800">Menu Navigasi Tambahan</h3><button onclick="closeModal('modal-mobile-more')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-600 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button></div><div id="mobile-more-links" class="p-4 grid gap-2 max-h-[60vh] overflow-y-auto"></div></div></div>
+
+    <!-- MODAL 7: Ganti Password -->
+    <div id="modal-ganti-password" class="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm hidden p-4"><div class="bg-white rounded-2xl p-6 max-w-sm w-full shadow-2xl space-y-4"><div class="flex justify-between items-center pb-3 border-b border-slate-100"><h3 class="text-sm font-extrabold text-slate-800"><i class="fa-solid fa-key text-blue-600 mr-1.5"></i> Ganti Password</h3><button id="btn-close-ganti-password" onclick="closeModal('modal-ganti-password')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button></div><p id="ganti-password-info" class="hidden text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 p-3 rounded-xl leading-relaxed">Ini login pertama Anda. Demi keamanan, ganti dulu password awal dari Admin sebelum melanjutkan.</p><form onsubmit="submitGantiPassword(event)" class="space-y-3"><div><label class="block text-xs font-bold text-slate-700 mb-1">Password Lama</label><input type="password" id="gp-lama" required autocomplete="current-password" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></div><div><label class="block text-xs font-bold text-slate-700 mb-1">Password Baru (min. 8 karakter)</label><input type="password" id="gp-baru" required minlength="8" autocomplete="new-password" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></div><div><label class="block text-xs font-bold text-slate-700 mb-1">Ulangi Password Baru</label><input type="password" id="gp-ulang" required minlength="8" autocomplete="new-password" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></div><div id="ganti-password-alert" class="hidden p-2.5 rounded-xl bg-red-50 text-red-600 text-[11px] font-semibold border border-red-100"></div><div class="flex gap-2 pt-1 justify-end"><button type="button" id="btn-batal-ganti-password" onclick="closeModal('modal-ganti-password')" class="px-4 py-2 bg-slate-100 text-slate-600 font-bold rounded-xl text-xs">Batal</button><button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs shadow-md">Simpan Password</button></div></form></div></div>
+
+    <!-- MODAL 8: Buat Akun Login Guru (Admin) -->
+    <div id="modal-akun-guru" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm hidden p-4"><div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4"><div class="flex justify-between items-center pb-3 border-b border-slate-100"><h3 class="text-sm font-extrabold text-slate-800"><i class="fa-solid fa-user-lock text-amber-500 mr-1.5"></i> Akun Login Guru</h3><button onclick="closeModal('modal-akun-guru')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button></div><p class="text-[11px] text-slate-500 leading-relaxed">Membuat akun untuk setiap NIP di <strong>Data Jadwal</strong> yang belum punya akun. Guru login dengan <strong>NIP + password awal</strong> di bawah, lalu <strong>wajib menggantinya</strong> saat login pertama. Aman diklik berulang kali; guru yang sudah punya akun dilewati.</p><div><label class="block text-xs font-bold text-slate-700 mb-1">Password Awal (min. 8 karakter)</label><div class="flex gap-2"><input type="text" id="akun-guru-password" autocomplete="off" placeholder="Password awal untuk guru baru" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white"><button type="button" onclick="submitBuatAkunGuru()" class="shrink-0 px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl text-xs shadow-md">Buat Akun</button></div></div><div class="pt-3 mt-1 border-t border-slate-100 space-y-2"><h4 class="text-xs font-extrabold text-slate-800"><i class="fa-solid fa-key text-rose-500 mr-1"></i> Reset Password Guru yang Lupa</h4><p class="text-[11px] text-slate-500 leading-relaxed">Password lama langsung tidak berlaku. Guru login dengan NIP + password baru ini, lalu wajib menggantinya.</p><select id="reset-guru-nip" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-rose-400 bg-white"></select><div class="flex gap-2"><input type="text" id="reset-guru-password" autocomplete="off" placeholder="Password baru (min. 8 karakter)" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-rose-400 bg-white"><button type="button" onclick="submitResetPasswordGuru()" class="shrink-0 px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-xs shadow-md">Reset</button></div></div><div id="akun-guru-progress" class="hidden text-[11px] font-mono bg-slate-50 border border-slate-200 p-3 rounded-xl max-h-48 overflow-y-auto leading-relaxed"></div><div class="flex gap-2 justify-end"><button type="button" onclick="closeModal('modal-akun-guru')" class="px-4 py-2 bg-slate-100 text-slate-600 font-bold rounded-xl text-xs">Tutup</button></div></div></div>
 
     <script>
         // =========================================================================
@@ -578,34 +731,118 @@
             teacherAttendance: []
         };
 
+        // Tanggal hari ini menurut jam perangkat (WITA), bukan UTC
+        window.todayStr = function() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+        window.dayNameOf = function(dateStr) { const p = String(dateStr).split('-').map(Number); return ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'][new Date(p[0], p[1] - 1, p[2]).getDay()]; };
+        // Amankan teks sebelum dimasukkan ke HTML (tanda kutip, <, >, &)
+        window.esc = function(v) { return String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); };
+
+        // Firestore membatasi 500 operasi per batch, jadi kirim per 400
+        window.commitInChunks = async function(items, applyFn) {
+            for (let i = 0; i < items.length; i += 400) {
+                const b = window.db.batch();
+                items.slice(i, i + 400).forEach(item => applyFn(b, item));
+                await b.commit();
+            }
+        };
+
         window.showLoader = function(msg) { document.getElementById('loader-text').textContent = msg || 'Memproses...'; document.getElementById('global-loader').style.display = 'flex'; };
         window.hideLoader = function() { document.getElementById('global-loader').style.display = 'none'; };
 
+        // =========================================================================
+        // AKUN & PERAN (Firebase Authentication)
+        // =========================================================================
+        // Hanya email di daftar ini yang dianggap Admin. HARUS sama dengan daftar di firestore.rules
+        window.ADMIN_EMAILS = ['admin@klikhadir.com'];
+        // Akun guru memakai email buatan dari NIP, contoh: 198001012005011001@guru.klikhadirguru.firebaseapp.com
+        window.GURU_EMAIL_DOMAIN = 'guru.klikhadirguru.firebaseapp.com';
+        window.NIP_PATTERN = /^[0-9A-Za-z._-]+$/;
+        // Setelah Admin me-reset password, guru mendapat akun versi baru: NIP+r1@..., NIP+r2@..., dst.
+        // Versi aktif tiap NIP disimpan di koleksi akunLogin/{NIP} (hanya berisi angka versi).
+        window.nipToEmail = function(nip, versi) { return `${String(nip).trim().toLowerCase()}${versi ? '+r' + versi : ''}@${window.GURU_EMAIL_DOMAIN}`; };
+        window.emailToNip = function(email) { const e = String(email || '').toLowerCase(); return e.endsWith('@' + window.GURU_EMAIL_DOMAIN) ? e.split('@')[0].split('+')[0] : null; };
+        window.getVersiLogin = async function(nip) {
+            try { const d = await window.db.collection('akunLogin').doc(String(nip).toLowerCase()).get(); return d.exists ? (parseInt(d.data().v) || 0) : 0; }
+            catch (err) { console.warn('akunLogin tidak bisa dibaca, memakai versi 0', err); return 0; }
+        };
+        window.isAdminEmail = function(email) { return window.ADMIN_EMAILS.includes(String(email || '').toLowerCase()); };
+        window.emptyDbStore = function() { return { schedules: [], calendarEvents: [], settings: {}, jpConfig: {}, teacherAttendance: [] }; };
+
         window.autoSetupDatabase = async function() {
             window.showLoader('Menghubungkan ke sistem...');
+            if (window.IS_PREVIEW) {
+                // Mode uji lokal: data contoh, tidak terhubung Firebase sama sekali
+                window.dbStore = JSON.parse(JSON.stringify(window.defaultDatabase));
+                window.hideLoader();
+                return;
+            }
+            if (typeof firebase === 'undefined') {
+                window.hideLoader();
+                window.showAlert('auth-alert', 'Gagal memuat sistem. Periksa koneksi internet lalu muat ulang halaman.');
+                return;
+            }
+            if (!firebase.apps.length) firebase.initializeApp(window.firebaseConfig);
+            window.db = firebase.firestore(); window.auth = firebase.auth();
+            // Login tetap tersimpan walau halaman di-refresh; semua alur masuk/keluar lewat handleAuthState
+            window.auth.onAuthStateChanged(user => { window.handleAuthState(user); });
+        };
+
+        window.handleAuthState = async function(user) {
+            if (!user) {
+                window.currentUser = null;
+                if (!window.IS_PREVIEW) { window.dbStore = window.emptyDbStore(); window.attLoadedRanges = []; }
+                document.getElementById('main-app').classList.add('hidden');
+                document.getElementById('auth-screen').classList.remove('hidden');
+                window.closeModal('modal-ganti-password');
+                window.hideLoader();
+                return;
+            }
+            const email = (user.email || '').toLowerCase();
+            const nip = window.emailToNip(email);
             try {
-                if (!window.IS_PREVIEW && typeof firebase !== 'undefined') {
-                    if (window.firebaseConfig.projectId === 'PROJECT_ID') {
-                        console.warn("Mode LOKAL: Config Firebase kosong.");
-                        window.dbStore = JSON.parse(JSON.stringify(window.defaultDatabase));
-                        window.hideLoader();
-                        window.showAlert('auth-alert', "PERINGATAN: Konfigurasi Firebase belum diisi. Berjalan Offline!");
-                        return;
-                    }
-                    if (!firebase.apps.length) firebase.initializeApp(window.firebaseConfig);
-                    window.db = firebase.firestore(); window.auth = firebase.auth();
-                    
+                if (window.isAdminEmail(email)) {
+                    window.showLoader('Memeriksa status Database...');
                     const settingsDoc = await window.db.collection('settings').doc('master_config').get();
-                    if (!settingsDoc.exists) {
-                        window.showLoader('Membangun Database Awal...');
-                        try { await window.runAutoSetupInjection(); } catch (err) { console.warn("Menunggu Login Admin via Firebase Auth untuk setup awal."); }
-                    }
-                    await window.loadAllDataFromFirebase();
+                    if (!settingsDoc.exists) await window.runAutoSetupInjection();
+                    await window.loadAllDataFromFirebase('admin');
+                    window.enterApp({ role: 'admin', name: email, email: email });
+                    window.checkIndexAdmin();
+                } else if (nip) {
+                    window.showLoader('Memuat data guru...');
+                    const akunDoc = await window.db.collection('guruAkun').doc(nip).get();
+                    if (!akunDoc.exists || akunDoc.data().uid !== user.uid) throw new Error('Akun guru ini belum diaktifkan oleh Admin.');
+                    await window.loadAllDataFromFirebase('guru', nip);
+                    const sch = window.dbStore.schedules.find(s => String(s.nip).toLowerCase() === nip);
+                    window.enterApp({ role: 'guru', name: sch ? sch.namaGuru : (akunDoc.data().nama || nip), nip: sch ? sch.nip : nip, email: email });
+                    if (!akunDoc.data().sudahGanti) window.openModalGantiPassword(true);
                 } else {
-                    window.dbStore = JSON.parse(JSON.stringify(window.defaultDatabase));
-                    window.hideLoader();
+                    throw new Error('Akun ini tidak terdaftar sebagai Admin maupun Guru.');
                 }
-            } catch(e) { window.hideLoader(); window.dbStore = JSON.parse(JSON.stringify(window.defaultDatabase)); }
+            } catch (err) {
+                console.error(err);
+                window.hideLoader();
+                const msg = err.code === 'permission-denied' ? 'Akses database ditolak. Hubungi Admin.' : (err.message || String(err));
+                await window.auth.signOut().catch(() => {});
+                window.showAlert('auth-alert', msg);
+            }
+        };
+
+        window.enterApp = function(user) {
+            window.currentUser = user;
+            window.hideLoader();
+            document.getElementById('auth-alert')?.classList.add('hidden');
+            ['login-guru-password', 'login-admin-password'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+            document.getElementById('auth-screen').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('hidden');
+            window.renderAppLayout();
+        };
+
+        // Hanya untuk mode uji lokal (IS_PREVIEW = true): data contoh, tanpa Firebase
+        window.previewLogin = function(role, nip) {
+            if (role === 'admin') return window.enterApp({ role: 'admin', name: 'Admin (Mode Uji Lokal)' });
+            const sch = (window.dbStore.schedules || []).find(s => s.nip === nip);
+            if (!sch) return window.showAlert('auth-alert', 'NIP tidak terdaftar di jadwal.');
+            window.enterApp({ role: 'guru', name: sch.namaGuru, nip: nip });
         };
 
         window.runAutoSetupInjection = async function() {
@@ -617,19 +854,97 @@
             await batch.commit();
         };
 
-        window.loadAllDataFromFirebase = async function() {
+        // Saat login hanya data kecil yang diunduh (pengaturan, jadwal, libur).
+        // Jurnal TIDAK diunduh semua; diambil per tanggal/periode lewat ensureAttendance().
+        window.loadAllDataFromFirebase = async function(role, nip) {
             window.showLoader('Mengunduh Data...');
+            // Guru hanya perlu jadwal miliknya sendiri
+            const schQuery = role === 'guru' ? window.db.collection('schedules').where('nip', '==', nip) : window.db.collection('schedules');
+            const [sDoc, jDoc, schs, cals] = await Promise.all([
+                window.db.collection('settings').doc('master_config').get(), window.db.collection('jpConfig').doc('master_jp').get(),
+                schQuery.get().then(s=>s.docs.map(d=>d.data())),
+                window.db.collection('calendarEvents').get().then(s=>s.docs.map(d=>d.data()))
+            ]);
+            window.dbStore = window.emptyDbStore();
+            window.attLoadedRanges = [];
+            if(sDoc.exists) window.dbStore.settings = sDoc.data();
+            if(jDoc.exists) window.dbStore.jpConfig = jDoc.data();
+            window.dbStore.schedules = schs; window.dbStore.calendarEvents = cals;
+            window.hideLoader();
+        };
+
+        // ---------- Jurnal diambil per rentang tanggal (hemat kuota, loading tetap cepat) ----------
+        window.attLoadedRanges = [];      // rentang tanggal yang sudah pernah diambil di sesi ini
+        window.MAX_RANGE_DAYS = 190;      // rentang laporan maksimal (± 1 semester)
+        window.fmtDate = function(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+        window.parseDate = function(s) { const p = String(s).split('-').map(Number); return new Date(p[0], p[1] - 1, p[2]); };
+        window.daysBetween = function(a, b) { return Math.round((window.parseDate(b) - window.parseDate(a)) / 86400000) + 1; };
+        window.monthStartStr = function() { return window.todayStr().slice(0, 8) + '01'; };
+
+        window.ensureAttendance = async function(start, end) {
+            if (window.IS_PREVIEW || !window.db || !start || !end) return true;
+            if (start > end) { const t = start; start = end; end = t; }
+            if (window.attLoadedRanges.some(r => r.start <= start && r.end >= end)) return true;
+            window.showLoader('Mengambil data jurnal...');
+            const isGuru = window.currentUser && window.currentUser.role === 'guru';
+            const merge = (snap) => {
+                const map = new Map((window.dbStore.teacherAttendance || []).map(t => [t.tAttId, t]));
+                snap.docs.forEach(d => { const x = d.data(); x.tAttId = x.tAttId || d.id; map.set(x.tAttId, x); });
+                window.dbStore.teacherAttendance = Array.from(map.values());
+            };
             try {
-                const [sDoc, jDoc, schs, cals, tAtts] = await Promise.all([
-                    window.db.collection('settings').doc('master_config').get(), window.db.collection('jpConfig').doc('master_jp').get(),
-                    window.db.collection('schedules').get().then(s=>s.docs.map(d=>d.data())),
-                    window.db.collection('calendarEvents').get().then(s=>s.docs.map(d=>d.data())), window.db.collection('teacherAttendance').get().then(s=>s.docs.map(d=>d.data()))
-                ]);
-                if(sDoc.exists) window.dbStore.settings = sDoc.data();
-                if(jDoc.exists) window.dbStore.jpConfig = jDoc.data();
-                window.dbStore.schedules = schs; window.dbStore.calendarEvents = cals; window.dbStore.teacherAttendance = tAtts;
-                window.hideLoader();
-            } catch(e) { window.hideLoader(); console.error(e); }
+                let q = window.db.collection('teacherAttendance');
+                if (isGuru) q = q.where('nip', '==', window.currentUser.nip);
+                merge(await q.where('date', '>=', start).where('date', '<=', end).get());
+                window.attLoadedRanges.push({ start: start, end: end });
+                return true;
+            } catch (err) {
+                // Index (nip + date) belum dibuat Admin: guru tetap bisa melihat datanya dengan
+                // cara cadangan, yaitu mengambil seluruh jurnal miliknya sekali saja di sesi ini.
+                if (err.code === 'failed-precondition' && isGuru) {
+                    console.warn('Index nip+date belum ada, memakai cara cadangan.', err.message);
+                    try {
+                        merge(await window.db.collection('teacherAttendance').where('nip', '==', window.currentUser.nip).get());
+                        window.attLoadedRanges.push({ start: '0000-00-00', end: '9999-99-99' });
+                        return true;
+                    } catch (err2) { console.error(err2); alert('Gagal mengambil data jurnal: ' + err2.message); return false; }
+                }
+                console.error(err);
+                alert('Gagal mengambil data jurnal: ' + err.message);
+                return false;
+            } finally { window.hideLoader(); }
+        };
+
+        // Admin: cek apakah index (nip + date) untuk jurnal guru sudah dibuat. Kalau belum,
+        // tampilkan pengingat berisi tautan langsung dari Firebase untuk membuatnya.
+        window.checkIndexAdmin = async function() {
+            const box = document.getElementById('index-warning');
+            if (!box || window.IS_PREVIEW || !window.db) return;
+            try {
+                await window.db.collection('teacherAttendance').where('nip', '==', '__cek_index__').where('date', '>=', '9999-12-31').limit(1).get();
+                box.classList.add('hidden');
+            } catch (err) {
+                if (err.code !== 'failed-precondition') return;
+                const m = String(err.message || '').match(/https:\/\/console\.firebase\.google\.com\/[^\s"'<>]+/);
+                const link = m ? m[0].replace(/[.,)]+$/, '') : 'https://console.firebase.google.com/project/' + window.firebaseConfig.projectId + '/firestore/indexes';
+                box.innerHTML = `<div class="flex flex-col sm:flex-row sm:items-center gap-3"><i class="fa-solid fa-triangle-exclamation text-xl text-amber-500"></i><div class="flex-1"><p class="font-extrabold text-sm">Index database untuk jurnal guru belum dibuat</p><p class="font-medium mt-0.5">Tanpa index ini, dashboard guru tetap jalan tetapi lebih lambat dan boros kuota. Klik tombol di samping (login Firebase Console), lalu tekan <strong>Create/Save</strong> dan tunggu ± 5 menit sampai statusnya <strong>Enabled</strong>.</p></div><a href="${window.esc(link)}" target="_blank" rel="noopener" class="shrink-0 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs text-center shadow-sm">Buat Index Sekarang</a></div>`;
+                box.classList.remove('hidden');
+            }
+        };
+
+        // Mencegah hasil lama menimpa hasil baru saat tanggal diganti cepat-cepat
+        window.renderSeq = {};
+        window.nextSeq = function(name) { window.renderSeq[name] = (window.renderSeq[name] || 0) + 1; return window.renderSeq[name]; };
+        window.isLatestSeq = function(name, n) { return window.renderSeq[name] === n; };
+
+        // Isi otomatis rentang laporan (awal bulan s/d hari ini) bila kosong; kembalikan pesan bila tidak valid
+        window.getReportRange = function(startId, endId) {
+            const s = document.getElementById(startId), e = document.getElementById(endId);
+            if (!s.value) s.value = window.monthStartStr();
+            if (!e.value) e.value = window.todayStr();
+            if (s.value > e.value) return { error: 'Tanggal "Dari" tidak boleh setelah tanggal "Sampai".' };
+            if (window.daysBetween(s.value, e.value) > window.MAX_RANGE_DAYS) return { error: `Rentang terlalu panjang. Maksimal ${window.MAX_RANGE_DAYS} hari (± 1 semester) agar loading tetap cepat dan kuota database aman.` };
+            return { start: s.value, end: e.value };
         };
 
         window.showAlert = function(elementId, message) { const el = document.getElementById(elementId); if (el) { el.textContent = message; el.classList.remove('hidden'); } };
@@ -655,67 +970,190 @@
             document.getElementById('auth-alert')?.classList.add('hidden');
         };
 
+        window.authErrorText = function(err) {
+            const c = (err && err.code) || '';
+            if (['auth/invalid-credential', 'auth/invalid-login-credentials', 'auth/wrong-password', 'auth/user-not-found', 'auth/invalid-email'].includes(c)) return 'NIP/Email atau password salah.';
+            if (c === 'auth/user-disabled') return 'Akun ini dinonaktifkan. Hubungi Admin.';
+            if (c === 'auth/too-many-requests') return 'Terlalu banyak percobaan gagal. Tunggu beberapa menit lalu coba lagi.';
+            if (c === 'auth/network-request-failed') return 'Tidak ada koneksi internet.';
+            return 'Login gagal: ' + ((err && err.message) || err);
+        };
+
         window.handleTeacherLogin = function(e) {
             if (e) e.preventDefault();
+            document.getElementById('auth-alert')?.classList.add('hidden');
             const nip = document.getElementById('login-nip').value.trim();
-            const pass = document.getElementById('login-guru-password').value.trim();
-            const teacherInSchedule = (window.dbStore.schedules || []).find(s => s.nip === nip);
-            const expectedPass = `${nip}smk`;
-            
-            if (teacherInSchedule && (pass === expectedPass || pass === '123456')) {
-                window.currentUser = { role: 'guru', name: teacherInSchedule.namaGuru, nip: nip };
-                sessionStorage.setItem('presensi_user', JSON.stringify(window.currentUser));
-                document.getElementById('auth-screen').classList.add('hidden');
-                document.getElementById('main-app').classList.remove('hidden');
-                window.renderAppLayout();
-            } else {
-                window.showAlert('auth-alert', 'NIP tidak terdaftar atau Password salah!');
-            }
+            const pass = document.getElementById('login-guru-password').value;
+            if (!window.NIP_PATTERN.test(nip)) return window.showAlert('auth-alert', 'NIP tidak valid.');
+            if (window.IS_PREVIEW) return window.previewLogin('guru', nip);
+            if (!window.auth) return window.showAlert('auth-alert', 'Sistem belum terhubung. Muat ulang halaman.');
+            window.showLoader('Memeriksa akun guru...');
+            window.getVersiLogin(nip)
+                .then(versi => window.auth.signInWithEmailAndPassword(window.nipToEmail(nip, versi), pass))
+                .catch(err => { window.hideLoader(); window.showAlert('auth-alert', window.authErrorText(err)); });
         };
 
         window.handleAdminLogin = function(e) {
             if (e) e.preventDefault();
-            const alertBox = document.getElementById('auth-alert');
-            if(alertBox) alertBox.classList.add('hidden');
-
-            const emailInput = document.getElementById('login-email').value.trim().toLowerCase();
-            const passInput = document.getElementById('login-admin-password').value.trim();
-
-            if (!window.IS_PREVIEW && window.auth && window.firebaseConfig.projectId !== 'PROJECT_ID' && emailInput.includes('@')) {
-                window.showLoader('Autentikasi Admin Firebase...');
-                window.auth.signInWithEmailAndPassword(emailInput, passInput).then(async (userCredential) => {
-                    window.showLoader('Memeriksa status Database...');
-                    try {
-                        const settingsDoc = await window.db.collection('settings').doc('master_config').get();
-                        if (!settingsDoc.exists) { await window.runAutoSetupInjection(); await window.loadAllDataFromFirebase(); }
-                    } catch (err) { console.warn("Gagal setup database: ", err); }
-                    window.hideLoader();
-                    window.currentUser = { role: 'admin', name: userCredential.user.email || 'Administrator' };
-                    sessionStorage.setItem('presensi_user', JSON.stringify(window.currentUser));
-                    document.getElementById('auth-screen').classList.add('hidden');
-                    document.getElementById('main-app').classList.remove('hidden');
-                    window.renderAppLayout();
-                }).catch((error) => { window.hideLoader(); window.showAlert('auth-alert', 'Login Gagal: ' + error.message); });
-            } else {
-                if ((emailInput === 'admin' && passInput === '123') || (emailInput === 'admin@smkn1pinrang.sch.id' && passInput === '123')) {
-                    window.currentUser = { role: 'admin', name: 'Administrator (Mode Offline)' };
-                    sessionStorage.setItem('presensi_user', JSON.stringify(window.currentUser));
-                    document.getElementById('auth-screen').classList.add('hidden');
-                    document.getElementById('main-app').classList.remove('hidden');
-                    window.renderAppLayout();
-                    if(!window.IS_PREVIEW) setTimeout(() => alert("Mode Offline Aktif. Harap login menggunakan Email jika terhubung ke Firebase!"), 1000);
-                } else {
-                    window.showAlert('auth-alert', 'Username/Password Admin salah!');
-                }
-            }
+            document.getElementById('auth-alert')?.classList.add('hidden');
+            const email = document.getElementById('login-email').value.trim().toLowerCase();
+            const pass = document.getElementById('login-admin-password').value;
+            if (window.IS_PREVIEW) return window.previewLogin('admin');
+            if (!email.includes('@')) return window.showAlert('auth-alert', `Masukkan email admin lengkap, contoh: ${window.ADMIN_EMAILS[0]}`);
+            if (!window.isAdminEmail(email)) return window.showAlert('auth-alert', 'Email ini bukan akun Admin.');
+            if (!window.auth) return window.showAlert('auth-alert', 'Sistem belum terhubung. Muat ulang halaman.');
+            window.showLoader('Autentikasi Admin...');
+            window.auth.signInWithEmailAndPassword(email, pass).catch(err => { window.hideLoader(); window.showAlert('auth-alert', window.authErrorText(err)); });
         };
 
         window.handleLogout = function() {
             window.showConfirmModal("Keluar", "Yakin ingin keluar?", () => {
-                sessionStorage.removeItem('presensi_user'); window.currentUser = null;
-                document.getElementById('main-app').classList.add('hidden');
-                document.getElementById('auth-screen').classList.remove('hidden');
+                if (window.auth && window.auth.currentUser) window.auth.signOut().catch(() => {});
+                else window.handleAuthState(null);
             });
+        };
+
+        // ---------- Ganti password (guru & admin) ----------
+        window.openModalGantiPassword = function(wajib) {
+            ['gp-lama', 'gp-baru', 'gp-ulang'].forEach(id => { document.getElementById(id).value = ''; });
+            document.getElementById('ganti-password-alert').classList.add('hidden');
+            document.getElementById('ganti-password-info').classList.toggle('hidden', !wajib);
+            document.getElementById('btn-close-ganti-password').classList.toggle('hidden', !!wajib);
+            document.getElementById('btn-batal-ganti-password').classList.toggle('hidden', !!wajib);
+            document.getElementById('modal-ganti-password').classList.remove('hidden');
+        };
+
+        window.submitGantiPassword = async function(e) {
+            if (e) e.preventDefault();
+            const oldP = document.getElementById('gp-lama').value, newP = document.getElementById('gp-baru').value, conf = document.getElementById('gp-ulang').value;
+            const fail = msg => window.showAlert('ganti-password-alert', msg);
+            document.getElementById('ganti-password-alert').classList.add('hidden');
+            if (newP.length < 8) return fail('Password baru minimal 8 karakter.');
+            if (newP !== conf) return fail('Ulangi password baru: isinya tidak sama.');
+            if (newP === oldP) return fail('Password baru harus berbeda dari password lama.');
+            if (window.currentUser && window.currentUser.nip && newP.includes(window.currentUser.nip)) return fail('Password tidak boleh memuat NIP.');
+            if (window.IS_PREVIEW) { window.closeModal('modal-ganti-password'); return window.showSuccessModal('Mode Uji', 'Di mode uji lokal password tidak benar-benar diganti.'); }
+            const user = window.auth && window.auth.currentUser;
+            if (!user) return fail('Sesi berakhir. Silakan login ulang.');
+            window.showLoader('Mengganti password...');
+            try {
+                await user.reauthenticateWithCredential(firebase.auth.EmailAuthProvider.credential(user.email, oldP));
+                await user.updatePassword(newP);
+                if (window.currentUser && window.currentUser.role === 'guru') await window.db.collection('guruAkun').doc(window.emailToNip(user.email)).update({ sudahGanti: true, diganti: new Date().toISOString() });
+                window.hideLoader(); window.closeModal('modal-ganti-password');
+                window.showSuccessModal('Berhasil', 'Password berhasil diganti. Gunakan password baru saat login berikutnya.');
+            } catch (err) {
+                window.hideLoader();
+                const c = err.code || '';
+                fail(['auth/invalid-credential', 'auth/wrong-password', 'auth/invalid-login-credentials'].includes(c) ? 'Password lama salah.' : c === 'auth/weak-password' ? 'Password baru terlalu lemah.' : c === 'auth/too-many-requests' ? 'Terlalu banyak percobaan. Tunggu beberapa menit.' : 'Gagal: ' + err.message);
+            }
+        };
+
+        // ---------- Buat akun login guru (admin) ----------
+        window.openModalAkunGuru = function() {
+            document.getElementById('akun-guru-password').value = '';
+            document.getElementById('reset-guru-password').value = '';
+            const log = document.getElementById('akun-guru-progress'); log.innerHTML = ''; log.classList.add('hidden');
+            // Isi pilihan guru untuk reset password
+            const sel = document.getElementById('reset-guru-nip');
+            const guruMap = new Map();
+            (window.dbStore.schedules || []).forEach(s => { if (s.nip && !guruMap.has(s.nip)) guruMap.set(s.nip, s.namaGuru || s.nip); });
+            sel.innerHTML = '<option value="">— Pilih guru —</option>' + Array.from(guruMap).sort((a, b) => a[1].localeCompare(b[1])).map(([nip, nama]) => `<option value="${window.esc(nip)}">${window.esc(nama)} (${window.esc(nip)})</option>`).join('');
+            document.getElementById('modal-akun-guru').classList.remove('hidden');
+        };
+
+        // Akun dibuat lewat aplikasi Firebase kedua supaya login Admin tidak tergantikan
+        window.getHelperAuth = async function() {
+            const helper = firebase.apps.find(a => a.name === 'pembuat-akun') || firebase.initializeApp(window.firebaseConfig, 'pembuat-akun');
+            const helperAuth = helper.auth();
+            await helperAuth.setPersistence(firebase.auth.Auth.Persistence.NONE);
+            return helperAuth;
+        };
+
+        // Buat akun login guru mulai dari versi tertentu. Kalau email versi itu sudah terpakai
+        // (akun lama / sisa reset), otomatis mencoba versi berikutnya. Mengembalikan versi yang dipakai.
+        window.buatAkunVersiBaru = async function(helperAuth, nip, nama, pass, mulaiVersi) {
+            for (let v = mulaiVersi; v < mulaiVersi + 10; v++) {
+                try {
+                    const cred = await helperAuth.createUserWithEmailAndPassword(window.nipToEmail(nip, v), pass);
+                    const batch = window.db.batch();
+                    batch.set(window.db.collection('guruAkun').doc(nip), { nip: nip, nama: nama, uid: cred.user.uid, versi: v, sudahGanti: false, dibuat: new Date().toISOString() });
+                    batch.set(window.db.collection('akunLogin').doc(nip), { v: v });
+                    await batch.commit();
+                    await helperAuth.signOut();
+                    return v;
+                } catch (err) {
+                    if (err.code !== 'auth/email-already-in-use') throw err;
+                }
+            }
+            throw new Error('Terlalu banyak akun lama untuk NIP ini. Hapus beberapa di Firebase Console > Authentication.');
+        };
+
+        window.submitBuatAkunGuru = async function() {
+            const pass = document.getElementById('akun-guru-password').value.trim();
+            const log = document.getElementById('akun-guru-progress');
+            const write = t => { log.classList.remove('hidden'); log.innerHTML += window.esc(t) + '<br>'; log.scrollTop = log.scrollHeight; };
+            if (pass.length < 8) return alert('Password awal minimal 8 karakter.');
+            if (window.IS_PREVIEW || !window.db) return alert('Fitur ini hanya berjalan saat terhubung ke Firebase.');
+            if (window.isSavingData) return; window.isSavingData = true;
+            log.innerHTML = '';
+            try {
+                const guruMap = new Map();
+                (window.dbStore.schedules || []).forEach(s => { if (s.nip && !guruMap.has(s.nip)) guruMap.set(s.nip, s.namaGuru || ''); });
+                const akunSnap = await window.db.collection('guruAkun').get();
+                const sudahAda = new Set(akunSnap.docs.map(d => d.id));
+                const target = Array.from(guruMap).filter(([nip]) => !sudahAda.has(String(nip).toLowerCase()));
+                write(`${sudahAda.size} guru sudah punya akun, ${target.length} akan dibuat.`);
+                if (!target.length) return;
+                const helperAuth = await window.getHelperAuth();
+                let ok = 0, gagal = 0;
+                for (const [nipAsli, nama] of target) {
+                    const nip = String(nipAsli).toLowerCase();
+                    if (!window.NIP_PATTERN.test(nip)) { write(`✗ ${nipAsli}: NIP mengandung karakter tidak valid`); gagal++; continue; }
+                    try {
+                        await window.buatAkunVersiBaru(helperAuth, nip, nama, pass, 0);
+                        write(`✓ ${nipAsli} ${nama}`); ok++;
+                    } catch (err) {
+                        gagal++;
+                        if (err.code === 'auth/too-many-requests' || err.code === 'auth/quota-exceeded') { write('✗ Dibatasi Firebase karena terlalu banyak akun dibuat sekaligus. Tunggu ±1 jam, lalu klik lagi untuk melanjutkan sisanya.'); break; }
+                        write(`✗ ${nipAsli} ${nama}: ${err.message}`);
+                    }
+                }
+                write(`Selesai: ${ok} akun dibuat, ${gagal} gagal.`);
+            } catch (err) {
+                write('Gagal: ' + err.message);
+            } finally { window.isSavingData = false; }
+        };
+
+        // ---------- Reset password guru yang lupa (Admin) ----------
+        // Firebase gratis tidak mengizinkan Admin mengganti password akun orang lain secara langsung,
+        // jadi dibuatkan akun login versi baru untuk NIP tsb. Akun lama otomatis tidak bisa dipakai lagi
+        // (aturan database hanya menerima akun yang uid-nya tercatat di guruAkun).
+        window.submitResetPasswordGuru = async function() {
+            const nipAsli = document.getElementById('reset-guru-nip').value;
+            const pass = document.getElementById('reset-guru-password').value.trim();
+            const log = document.getElementById('akun-guru-progress');
+            const write = t => { log.classList.remove('hidden'); log.innerHTML += window.esc(t) + '<br>'; log.scrollTop = log.scrollHeight; };
+            if (!nipAsli) return alert('Pilih guru yang akan di-reset password-nya.');
+            if (pass.length < 8) return alert('Password baru minimal 8 karakter.');
+            if (window.IS_PREVIEW || !window.db) return alert('Fitur ini hanya berjalan saat terhubung ke Firebase.');
+            const nip = String(nipAsli).toLowerCase();
+            const sch = (window.dbStore.schedules || []).find(s => s.nip === nipAsli);
+            const nama = sch ? sch.namaGuru : nipAsli;
+            if (!confirm(`Reset password ${nama}?\n\nPassword lama tidak bisa dipakai lagi. Guru login dengan NIP + password baru, lalu wajib menggantinya.`)) return;
+            if (window.isSavingData) return; window.isSavingData = true;
+            log.innerHTML = '';
+            window.showLoader('Me-reset password guru...');
+            try {
+                const akunDoc = await window.db.collection('guruAkun').doc(nip).get();
+                const mulai = akunDoc.exists ? (parseInt(akunDoc.data().versi) || 0) + 1 : 0;
+                await window.buatAkunVersiBaru(await window.getHelperAuth(), nip, nama, pass, mulai);
+                write(`✓ Password ${nama} (${nipAsli}) berhasil di-reset.`);
+                write('Sampaikan ke guru: login dengan NIP dan password baru tadi, lalu ganti password saat diminta.');
+                document.getElementById('reset-guru-password').value = '';
+            } catch (err) {
+                write(err.code === 'auth/too-many-requests' ? '✗ Dibatasi Firebase. Tunggu beberapa saat lalu coba lagi.' : '✗ Gagal: ' + err.message);
+            } finally { window.hideLoader(); window.isSavingData = false; }
         };
 
         window.switchRekapTab = function(tab) {
@@ -763,7 +1201,12 @@
             window.closeModal('modal-mobile-more'); 
 
             if (viewId === 'dashboard') window.renderDashboardView();
-            else if (viewId === 'absensi-guru') window.renderTeacherAttendanceTable();
+            else if (viewId === 'absensi-guru') {
+                // Dibuka dari menu: hapus filter NIP sisa klik di dashboard
+                if (!window.keepJurnalFilter) { const si = document.getElementById('teacher-search-input'); if (si) si.value = ''; }
+                window.keepJurnalFilter = false;
+                window.renderTeacherAttendanceTable();
+            }
             else if (viewId === 'master-jadwal') window.renderJadwalTable();
             else if (viewId === 'rekap-laporan') window.switchRekapTab('presensi');
             else if (viewId === 'input-jp') window.renderInputJPView();
@@ -793,6 +1236,7 @@
                 menus.push({ id: 'pengaturan', label: 'Pengaturan', icon: 'fa-gears', group: 'Sistem Pengaturan' });
             }
             if (isGuru) {
+                menus.push({ id: 'absensi-guru', label: 'Isi Jurnal', icon: 'fa-chalkboard-user', mainMobile: true });
                 menus.push({ id: 'rekap-laporan', label: 'Laporan Saya', icon: 'fa-file-invoice', mainMobile: true });
             }
 
@@ -837,6 +1281,17 @@
                 }
             }
 
+            // Kembalikan tampilan sesuai peran (agar tidak terbawa dari sesi login sebelumnya)
+            document.getElementById('teacher-class-picker')?.classList.toggle('hidden', isGuru);
+            document.getElementById('container-filter-guru')?.classList.toggle('hidden', isGuru);
+            document.getElementById('container-filter-catatan-guru')?.classList.toggle('hidden', isGuru);
+            if (!isGuru) {
+                document.getElementById('rekap-guru-view-title').textContent = 'Rekap Presensi Guru';
+                document.getElementById('rekap-guru-header-subtitle').textContent = 'Seluruh Guru | Laporan Lengkap';
+                document.getElementById('rekap-catatan-view-title').textContent = 'Rekap Catatan Guru';
+            }
+            window.dashPreset = isGuru ? 'bulan' : 'hari'; ['teacher-date-picker', 'dashboard-date-picker', 'dashboard-date-end', 'rekap-guru-date-start', 'rekap-guru-date-end', 'rekap-catatan-date-start', 'rekap-catatan-date-end', 'keaktifan-date-start', 'keaktifan-date-end'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+
             window.populateClassPickers();
             window.navigateTo('dashboard');
         };
@@ -873,90 +1328,315 @@
             });
         };
 
-        window.setDashboardToday = function() {
-            const datePicker = document.getElementById('dashboard-date-picker');
-            if (datePicker) { datePicker.value = new Date().toISOString().split('T')[0]; window.renderDashboardView(); }
+        // Dari kartu status jurnal: buka Jurnal Mengajar khusus guru tsb pada tanggal yang dimaksud
+        window.openJurnalGuru = function(nip, tanggal) {
+            document.getElementById('teacher-date-picker').value = tanggal || document.getElementById('dashboard-date-picker')?.value || window.todayStr();
+            document.getElementById('teacher-class-picker').value = '';
+            document.getElementById('teacher-search-input').value = nip;
+            window.keepJurnalFilter = true;
+            window.navigateTo('absensi-guru');
         };
 
-        window.renderDashboardView = function() {
-            const datePicker = document.getElementById('dashboard-date-picker');
-            if (!datePicker) return;
-            if (!datePicker.value) datePicker.value = new Date().toISOString().split('T')[0];
-            const selectedDate = datePicker.value;
-            const dateObj = new Date(selectedDate);
-            const dateFormatted = isNaN(dateObj.getTime()) ? selectedDate : dateObj.toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-            
-            document.getElementById('current-date-display').textContent = `Tanggal: ${dateFormatted}`;
+        // ---------- Rentang tanggal dashboard ----------
+        window.dashPreset = 'hari';
+        window.presetRange = function(p) {
+            const today = window.todayStr(), t = window.parseDate(today);
+            if (p === 'minggu') return { start: window.fmtDate(new Date(t.getFullYear(), t.getMonth(), t.getDate() - 6)), end: today };
+            if (p === 'bulan') return { start: window.monthStartStr(), end: today };
+            if (p === 'semester') return { start: window.fmtDate(new Date(t.getFullYear(), t.getMonth() >= 6 ? 6 : 0, 1)), end: today };
+            return { start: today, end: today };
+        };
+        window.highlightPreset = function() {
+            document.querySelectorAll('.dash-preset').forEach(b => {
+                const on = b.dataset.preset === window.dashPreset;
+                b.className = `dash-preset px-2 py-1.5 rounded-lg text-[11px] font-bold transition-colors ${on ? 'bg-blue-600 text-white shadow-sm' : 'bg-white border border-slate-200 text-slate-600 hover:bg-slate-100'}`;
+            });
+        };
+        window.setDashboardPreset = function(p) {
+            const r = window.presetRange(p);
+            window.dashPreset = p;
+            document.getElementById('dashboard-date-picker').value = r.start;
+            document.getElementById('dashboard-date-end').value = r.end;
+            window.renderDashboardView();
+        };
+        window.setDashboardToday = function() { window.setDashboardPreset('hari'); };
+        window.onDashboardRangeChange = function() {
+            const s = document.getElementById('dashboard-date-picker'), e = document.getElementById('dashboard-date-end');
+            if (s.value && !e.value) e.value = s.value;
+            if (e.value && !s.value) s.value = e.value;
+            window.dashPreset = ['hari', 'minggu', 'bulan', 'semester'].find(p => { const r = window.presetRange(p); return r.start === s.value && r.end === e.value; }) || '';
+            window.renderDashboardView();
+        };
 
-            const role = window.currentUser ? window.currentUser.role : 'admin';
-            if (role === 'admin') {
-                document.getElementById('admin-dashboard-stats').classList.remove('hidden');
-                document.getElementById('teacher-dashboard-stats').classList.add('hidden');
-                
-                // Tampilkan kontrol tanggal untuk Admin
-                document.getElementById('dashboard-date-controls').classList.remove('hidden');
-                document.getElementById('current-date-display').classList.remove('hidden');
-                
-                const teachersNips = new Set((window.dbStore.schedules || []).map(s => s.nip));
-                document.getElementById('stat-total-guru').textContent = teachersNips.size;
-                
-                let gHadir = 0, gTotalJP = 0;
-                const tAttToday = (window.dbStore.teacherAttendance || []).filter(a => a.date === selectedDate);
-                tAttToday.forEach(tAtt => {
-                    if (tAtt.jpStatuses) {
-                        Object.values(tAtt.jpStatuses).forEach(status => {
-                            gTotalJP++; if (status === 'Hadir') gHadir++;
-                        });
+        window.formatTglPanjang = function(ds, withDay) { return window.parseDate(ds).toLocaleDateString('id-ID', withDay ? { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' } : { day: 'numeric', month: 'short', year: 'numeric' }); };
+
+        // ---------- Hitung ringkasan untuk satu rentang ----------
+        // "Sesi" = satu baris jadwal pada satu tanggal efektif (yang wajib diisi jurnalnya).
+        window.computeDashboard = function(start, end) {
+            const today = window.todayStr();
+            const lastDay = end < today ? end : today;          // tanggal mendatang belum wajib diisi
+            // Guru: hanya jadwal & jurnal miliknya sendiri
+            const nipGuru = window.currentUser && window.currentUser.role === 'guru' ? window.currentUser.nip : null;
+            const schedules = (window.dbStore.schedules || []).filter(s => !nipGuru || s.nip === nipGuru);
+            const att = (window.dbStore.teacherAttendance || []).filter(a => a.date >= start && a.date <= end && (!nipGuru || a.nip === nipGuru));
+            const recByKey = new Map();
+            att.forEach(a => { recByKey.set(`${a.date}|${a.scheduleId}`, a); recByKey.set(`${a.date}|${a.nip}|${a.mapel}|${a.kelas}`, a); });
+
+            const teachers = new Map();
+            const guru = nip => teachers.get(nip);
+            schedules.forEach(s => { if (s.nip && !teachers.has(s.nip)) teachers.set(s.nip, { nip: s.nip, nama: s.namaGuru || s.nip, h: 0, i: 0, s: 0, a: 0, belumJP: 0, sesiWajib: 0, sesiIsi: 0, belumTgl: [] }); });
+            // Kelompok per mapel + kelas (dipakai grafik di dashboard guru)
+            const schById = new Map(schedules.map(s => [s.scheduleId, s]));
+            const kelasMap = new Map();
+            const kelasKey = (nip, mapel, kelas) => `${nip}|${mapel}|${kelas}`;
+            schedules.forEach(s => { const k = kelasKey(s.nip, s.namaMapel, s.kelas); if (!kelasMap.has(k)) kelasMap.set(k, { nama: `${s.namaMapel} · ${s.kelas}`, h: 0, i: 0, s: 0, a: 0, belumJP: 0, sesiWajib: 0, sesiIsi: 0, belumTgl: [] }); });
+            const grupOf = rec => { const s = schById.get(rec.scheduleId); return kelasMap.get(s ? kelasKey(s.nip, s.namaMapel, s.kelas) : kelasKey(rec.nip, rec.mapel, rec.kelas)); };
+            const missing = [];   // daftar sesi yang jurnalnya belum diisi
+
+            // JP tercatat (dari jurnal yang sudah diisi)
+            const dayMap = new Map();
+            const tot = { h: 0, i: 0, s: 0, a: 0, belumJP: 0, jadwalJP: 0, sesiWajib: 0, sesiIsi: 0 };
+            att.forEach(rec => {
+                const t = guru(rec.nip), g = grupOf(rec);
+                const d = dayMap.get(rec.date) || { date: rec.date, hadir: 0, jadwal: 0, tercatat: 0 }; dayMap.set(rec.date, d);
+                Object.values(rec.jpStatuses || {}).forEach(st => {
+                    const k = st === 'Hadir' ? 'h' : st === 'Izin' ? 'i' : st === 'Sakit' ? 's' : st === 'Alpa' ? 'a' : null;
+                    if (!k) return;
+                    tot[k]++; d.tercatat++; if (k === 'h') d.hadir++;
+                    if (t) t[k]++;
+                    if (g) g[k]++;
+                });
+            });
+
+            // Sesi wajib & yang belum diisi (hari efektif s/d hari ini)
+            const nextDay = ds => { const p = window.parseDate(ds); return window.fmtDate(new Date(p.getFullYear(), p.getMonth(), p.getDate() + 1)); };
+            for (let ds = start; ds <= lastDay; ds = nextDay(ds)) {
+                const dayName = window.dayNameOf(ds), maxJP = window.getJpForDay(dayName);
+                if (maxJP === 0 || window.isNonEffectiveDay(ds)) continue;
+                const d = dayMap.get(ds) || { date: ds, hadir: 0, jadwal: 0, tercatat: 0 }; dayMap.set(ds, d);
+                d.efektif = true;
+                schedules.filter(s => s.hari === dayName).forEach(s => {
+                    const jp = Math.max(0, Math.min(s.endPeriod || 0, maxJP) - (s.startPeriod || 1) + 1);
+                    const t = guru(s.nip), g = kelasMap.get(kelasKey(s.nip, s.namaMapel, s.kelas));
+                    d.jadwal += jp; tot.jadwalJP += jp; tot.sesiWajib++; if (t) t.sesiWajib++; if (g) g.sesiWajib++;
+                    const filled = recByKey.has(`${ds}|${s.scheduleId}`) || recByKey.has(`${ds}|${s.nip}|${s.namaMapel}|${s.kelas}`);
+                    if (filled) { tot.sesiIsi++; if (t) t.sesiIsi++; if (g) g.sesiIsi++; }
+                    else {
+                        tot.belumJP += jp;
+                        if (t) { t.belumJP += jp; if (!t.belumTgl.includes(ds)) t.belumTgl.push(ds); }
+                        if (g) g.belumJP += jp;
+                        missing.push({ date: ds, hari: dayName, nip: s.nip, mapel: s.namaMapel, kelas: s.kelas, jam: s.jamKeDisplay || '' });
                     }
                 });
-                const gPct = gTotalJP > 0 ? Math.round((gHadir / gTotalJP) * 100) : 0;
-                document.getElementById('stat-guru-hadir-pct').textContent = `${gPct}%`;
-
-                // Status Jurnal Guru
-                document.getElementById('status-widget-date').textContent = dateFormatted;
-                const teacherMap = new Map();
-                (window.dbStore.schedules || []).forEach(s => { if (s.nip && s.namaGuru) teacherMap.set(s.nip, { nip: s.nip, nama: s.namaGuru }); });
-                const checkedNips = new Set();
-                tAttToday.forEach(t => { if (t.nip) checkedNips.add(t.nip); });
-
-                const gSudah = [], gBelum = [];
-                teacherMap.forEach((data, nip) => { if (checkedNips.has(nip)) gSudah.push(data); else gBelum.push(data); });
-                
-                document.getElementById('status-widget-summary').textContent = `${gSudah.length} dari ${teacherMap.size} Guru Selesai`;
-                document.getElementById('count-guru-checked').textContent = gSudah.length;
-                document.getElementById('count-guru-unchecked').textContent = gBelum.length;
-                
-                document.getElementById('list-guru-checked').innerHTML = gSudah.length > 0 ? gSudah.map(g => `<div class="p-2.5 bg-emerald-50 border border-emerald-100 rounded-xl text-emerald-900 font-bold text-xs flex justify-between items-center shadow-sm"><span>${g.nama}</span><span class="font-mono text-[10px] text-emerald-700 bg-emerald-100/50 px-2 py-0.5 rounded-md">${g.nip}</span></div>`).join('') : `<span class="text-xs text-slate-400 font-medium italic">Belum ada guru yang mengisi.</span>`;
-                document.getElementById('list-guru-unchecked').innerHTML = gBelum.length > 0 ? gBelum.map(g => `<div class="p-2.5 bg-rose-50 border border-rose-100 rounded-xl text-rose-900 font-bold text-xs flex justify-between items-center shadow-sm"><span>${g.nama}</span><span class="font-mono text-[10px] text-rose-700 bg-rose-100/50 px-2 py-0.5 rounded-md">${g.nip}</span></div>`).join('') : `<span class="text-xs text-slate-400 font-medium italic">Semua guru telah mengisi jurnal.</span>`;
-                
-            } else if (role === 'guru') {
-                document.getElementById('admin-dashboard-stats').classList.add('hidden');
-                document.getElementById('teacher-dashboard-stats').classList.remove('hidden');
-                
-                // Sembunyikan kontrol tanggal untuk Guru
-                document.getElementById('dashboard-date-controls').classList.add('hidden');
-                document.getElementById('current-date-display').classList.add('hidden');
-                
-                const nip = window.currentUser.nip;
-                document.getElementById('teacher-dash-name').textContent = window.currentUser.name;
-                document.getElementById('teacher-dash-nip').textContent = `NIP: ${nip}`;
-                
-                let h=0, i=0, s=0, a=0;
-                (window.dbStore.teacherAttendance || []).filter(att => att.nip === nip).forEach(rec => {
-                    if (rec.jpStatuses) {
-                        Object.values(rec.jpStatuses).forEach(status => {
-                            if (status === 'Hadir') h++; else if (status === 'Izin') i++; else if (status === 'Sakit') s++; else if (status === 'Alpa') a++;
-                        });
-                    }
-                });
-                const total = h+i+s+a; const pct = total > 0 ? Math.round((h/total)*100) : 0;
-                
-                document.getElementById('teacher-dash-percent').textContent = `${pct}%`;
-                document.getElementById('teacher-stat-hadir').textContent = h;
-                document.getElementById('teacher-stat-izin').textContent = i;
-                document.getElementById('teacher-stat-sakit').textContent = s;
-                document.getElementById('teacher-stat-alpa').textContent = a;
             }
+            const days = Array.from(dayMap.values()).filter(d => d.efektif || d.tercatat > 0).sort((x, y) => x.date < y.date ? -1 : 1);
+            return { teachers: Array.from(teachers.values()), kelas: Array.from(kelasMap.values()), missing, days, tot, lastDay };
+        };
+
+        // ---------- Tooltip grafik (hover di laptop, sentuh di HP) ----------
+        window.showChartTip = function(ev, html) {
+            const tip = document.getElementById('chart-tooltip'); if (!tip) return;
+            tip.innerHTML = html; tip.classList.remove('hidden');
+            const pt = ev.touches ? ev.touches[0] : ev;
+            const w = tip.offsetWidth, h = tip.offsetHeight;
+            let x = pt.clientX + 14, y = pt.clientY + 14;
+            if (x + w > window.innerWidth - 8) x = pt.clientX - w - 14;
+            if (y + h > window.innerHeight - 8) y = pt.clientY - h - 14;
+            tip.style.left = Math.max(8, x) + 'px'; tip.style.top = Math.max(8, y) + 'px';
+        };
+        window.hideChartTip = function() { document.getElementById('chart-tooltip')?.classList.add('hidden'); };
+        document.addEventListener('mousemove', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]'); if (el) window.showChartTip(ev, el.dataset.tip); else window.hideChartTip(); });
+        document.addEventListener('touchstart', ev => { const el = ev.target.closest && ev.target.closest('[data-tip]'); if (el) window.showChartTip(ev, el.dataset.tip); else window.hideChartTip(); }, { passive: true });
+
+        window.STATUS_SERIES = [
+            { k: 'h', label: 'Hadir', cls: 'bg-emerald-500' },
+            { k: 'i', label: 'Izin', cls: 'bg-amber-500' },
+            { k: 's', label: 'Sakit', cls: 'bg-sky-500' },
+            { k: 'a', label: 'Alpa', cls: 'bg-rose-600' },
+            { k: 'belumJP', label: 'Belum diisi', cls: 'bg-slate-200 bg-[repeating-linear-gradient(45deg,transparent,transparent_3px,rgba(100,116,139,.35)_3px,rgba(100,116,139,.35)_5px)]' }
+        ];
+        window.pct = (a, b) => b > 0 ? Math.round(a / b * 100) : 0;
+
+        // Batang bertumpuk horizontal (jarak 2px antar segmen, ujung membulat)
+        window.stackedBar = function(obj, heightCls) {
+            const total = window.STATUS_SERIES.reduce((n, s) => n + obj[s.k], 0);
+            if (total === 0) return `<div class="${heightCls} rounded-md bg-slate-100"></div>`;
+            return `<div class="${heightCls} flex gap-[2px] rounded-md overflow-hidden">${window.STATUS_SERIES.filter(s => obj[s.k] > 0).map(s => `<div class="${s.cls} h-full first:rounded-l-md last:rounded-r-md" style="flex:${obj[s.k]} 1 0%"></div>`).join('')}</div>`;
+        };
+        window.tipRincian = function(judul, obj) {
+            const total = window.STATUS_SERIES.reduce((n, s) => n + obj[s.k], 0);
+            return `<div class="font-bold mb-1">${window.esc(judul)}</div>` + window.STATUS_SERIES.map(s => `<div class="flex justify-between gap-4"><span><span class="inline-block w-2 h-2 rounded-sm mr-1.5 ${s.cls}"></span>${s.label}</span><span class="font-bold">${obj[s.k]} JP · ${window.pct(obj[s.k], total)}%</span></div>`).join('');
+        };
+
+        window.renderGuruChart = function() {
+            if (window.lastDashData) window.renderBarRows('chart-guru-body', 'chart-guru-sort', window.lastDashData.teachers, 'Belum ada data jadwal guru.');
+        };
+        // Dashboard guru: batang per mapel & kelas
+        window.renderKelasChart = function() {
+            if (window.lastDashData) window.renderBarRows('g-chart-kelas', 'g-chart-kelas-sort', window.lastDashData.kelas, 'Belum ada jadwal mengajar.');
+        };
+        // Baris batang bertumpuk (dipakai grafik per guru & per kelas)
+        window.renderBarRows = function(bodyId, sortId, items, kosong) {
+            const body = document.getElementById(bodyId);
+            if (!body) return;
+            const sort = document.getElementById(sortId)?.value || 'rendah';
+            const rows = items.map(t => { const total = t.h + t.i + t.s + t.a + t.belumJP; return Object.assign({}, t, { total, pHadir: window.pct(t.h, total) }); });
+            rows.sort((x, y) => sort === 'nama' ? x.nama.localeCompare(y.nama) : sort === 'tinggi' ? (y.pHadir - x.pHadir || x.nama.localeCompare(y.nama)) : (x.pHadir - y.pHadir || x.nama.localeCompare(y.nama)));
+            if (!rows.length) { body.innerHTML = `<p class="text-xs text-slate-400 italic py-6 text-center">${kosong}</p>`; return; }
+            const maxTotal = Math.max(1, ...rows.map(r => r.total));
+            body.innerHTML = rows.map(r => {
+                const lebar = Math.max(6, Math.round(r.total / maxTotal * 100));   // panjang batang ~ beban JP guru
+                return `<div data-tip="${window.esc(window.tipRincian(r.nama, r) + `<div class="mt-1 pt-1 border-t border-white/20 text-slate-300">Total ${r.total} JP · Jurnal ${r.sesiIsi}/${r.sesiWajib} sesi</div>`)}" class="group grid grid-cols-[minmax(0,1fr)_auto] sm:grid-cols-[minmax(0,12rem)_1fr_3.5rem] items-center gap-x-3 gap-y-1.5 px-2 py-1.5 rounded-xl hover:bg-slate-50 transition-colors cursor-default">
+                    <div class="min-w-0"><p class="text-xs font-bold text-slate-800 truncate">${window.esc(r.nama)}</p><p class="text-[10px] text-slate-400 font-semibold">${r.total} JP</p></div>
+                    <div class="min-w-0 col-span-2 sm:col-span-1 order-3 sm:order-none"><div style="width:${lebar}%">${window.stackedBar(r, 'h-4')}</div></div>
+                    <div class="text-right order-2 sm:order-none"><span class="text-xs font-black text-slate-800">${r.pHadir}%</span><p class="text-[9px] font-bold text-slate-400 uppercase">hadir</p></div>
+                </div>`;
+            }).join('');
+        };
+
+        window.renderKomposisi = function(data, elId, judul) {
+            const el = document.getElementById(elId || 'chart-komposisi'); if (!el) return;
+            const t = data.tot, total = t.h + t.i + t.s + t.a + t.belumJP;
+            el.innerHTML = `<div data-tip="${window.esc(window.tipRincian(judul || 'Semua guru', t))}">${window.stackedBar(t, 'h-7')}</div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-2 2xl:grid-cols-3 gap-2">${window.STATUS_SERIES.map(s => `<div class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-100"><span class="w-2.5 h-8 rounded-full ${s.cls}"></span><div><p class="text-sm font-black text-slate-800 leading-none">${t[s.k]} <span class="text-[10px] font-bold text-slate-400">JP</span></p><p class="text-[10px] font-semibold text-slate-500 mt-0.5">${s.label} · ${window.pct(t[s.k], total)}%</p></div></div>`).join('')}</div>`;
+        };
+
+        window.renderTren = function(data, elId) {
+            const el = document.getElementById(elId || 'chart-tren'); if (!el) return;
+            // Hanya hari efektif yang memang ada jadwal / jurnalnya
+            let days = data.days.filter(d => d.efektif && (d.jadwal > 0 || d.tercatat > 0));
+            // Rentang panjang (> 6 minggu): gabung per minggu (Senin–Minggu) agar tren mudah dibaca
+            const perMinggu = days.length > 30;
+            if (perMinggu) {
+                const wk = new Map();
+                days.forEach(d => {
+                    const p = window.parseDate(d.date), senin = window.fmtDate(new Date(p.getFullYear(), p.getMonth(), p.getDate() - ((p.getDay() + 6) % 7)));
+                    const w = wk.get(senin) || { date: d.date, akhir: d.date, hadir: 0, jadwal: 0, tercatat: 0, hari: 0, efektif: true };   // date = hari pertama dalam rentang
+                    w.hadir += d.hadir; w.jadwal += d.jadwal; w.tercatat += d.tercatat; w.hari++; w.akhir = d.date; wk.set(senin, w);
+                });
+                days = Array.from(wk.values());
+            }
+            const jumlahHari = perMinggu ? days.reduce((n, w) => n + w.hari, 0) : days.length;
+            if (days.length < 2) { el.innerHTML = `<p class="text-xs text-slate-400 italic py-6 text-center">Pilih rentang lebih dari satu hari (mis. "7 Hari" atau "Bulan Ini") untuk melihat tren.</p>`; return; }
+            const bars = days.map(d => {
+                const base = d.jadwal || d.tercatat, p = window.pct(d.hadir, base);
+                const judulTip = perMinggu ? `Minggu ${window.formatTglPanjang(d.date)} – ${window.formatTglPanjang(d.akhir)} (${d.hari} hari)` : window.formatTglPanjang(d.date, true);
+                const tip = `<div class="font-bold">${window.esc(judulTip)}</div><div>Hadir ${d.hadir} dari ${base} JP terjadwal</div><div class="font-black text-emerald-300">${p}%</div>`;
+                return `<div data-tip="${window.esc(tip)}" class="flex-1 min-w-0 max-w-[28px] h-full flex items-end group cursor-default"><div class="w-full rounded-t-[4px] bg-emerald-500 group-hover:bg-emerald-600 transition-colors" style="height:${Math.max(p, 1)}%"></div></div>`;
+            }).join('');
+            const avg = window.pct(days.reduce((n, d) => n + d.hadir, 0), days.reduce((n, d) => n + (d.jadwal || d.tercatat), 0));
+            el.innerHTML = `<div class="flex items-baseline gap-2 mb-2"><span class="text-2xl font-black text-slate-800">${avg}%</span><span class="text-[11px] font-semibold text-slate-500">rata-rata ${jumlahHari} hari efektif${perMinggu ? ` · per minggu (${days.length} minggu)` : ''}</span></div>
+                <div class="relative h-40 pl-8">
+                    ${[100, 50, 0].map(v => `<div class="absolute left-0 right-0 flex items-center gap-1" style="bottom:${v}%;transform:translateY(50%)"><span class="w-7 text-right text-[9px] font-semibold text-slate-400">${v}%</span><div class="flex-1 border-t ${v === 0 ? 'border-slate-300' : 'border-dashed border-slate-200'}"></div></div>`).join('')}
+                    <div class="relative h-full flex items-end ${days.length > 40 ? 'gap-px' : 'gap-[2px]'} pl-1 overflow-hidden">${bars}</div>
+                </div>
+                <div class="flex justify-between pl-9 mt-1 text-[10px] font-semibold text-slate-400"><span>${window.esc(window.formatTglPanjang(days[0].date))}</span><span>${window.esc(window.formatTglPanjang(days[days.length - 1].date))}</span></div>`;
+        };
+
+        window.renderStatusJurnal = function(data, start, end) {
+            const satuHari = start === end;
+            const wajib = data.teachers.filter(t => t.sesiWajib > 0);
+            const lengkap = wajib.filter(t => t.sesiIsi >= t.sesiWajib);
+            const belum = wajib.filter(t => t.sesiIsi < t.sesiWajib).sort((x, y) => (y.sesiWajib - y.sesiIsi) - (x.sesiWajib - x.sesiIsi) || x.nama.localeCompare(y.nama));
+            document.getElementById('label-guru-checked').textContent = satuHari ? 'Guru Sudah Isi Jurnal' : 'Guru Jurnal Lengkap';
+            document.getElementById('label-guru-unchecked').textContent = satuHari ? 'Guru Belum Isi Jurnal' : 'Guru Belum Lengkap';
+            document.getElementById('status-widget-summary').textContent = `${lengkap.length} dari ${wajib.length} Guru ${satuHari ? 'Selesai' : 'Lengkap'}`;
+            document.getElementById('count-guru-checked').textContent = lengkap.length;
+            document.getElementById('count-guru-unchecked').textContent = belum.length;
+            const kosong = data.lastDay < start ? 'Rentang ini belum berjalan.' : wajib.length === 0 ? 'Tidak ada jadwal mengajar (hari libur / tidak efektif).' : '';
+            document.getElementById('list-guru-checked').innerHTML = lengkap.length ? lengkap.map(g => `<div class="p-2.5 bg-emerald-50 border border-emerald-100 rounded-xl text-emerald-900 font-bold text-xs flex justify-between items-center gap-2 shadow-sm"><span>${window.esc(g.nama)}</span><span class="font-mono text-[10px] text-emerald-700 bg-emerald-100/50 px-2 py-0.5 rounded-md shrink-0">${satuHari ? window.esc(g.nip) : `${g.sesiIsi}/${g.sesiWajib} sesi`}</span></div>`).join('') : `<span class="text-xs text-slate-400 font-medium italic">${kosong || 'Belum ada guru yang lengkap.'}</span>`;
+            document.getElementById('list-guru-unchecked').innerHTML = belum.length ? belum.map(g => {
+                const tgl = g.belumTgl[0];
+                const info = satuHari ? window.esc(g.nip) : `${g.sesiWajib - g.sesiIsi} sesi belum`;
+                return `<button type="button" data-nip="${window.esc(g.nip)}" data-tgl="${tgl}" onclick="window.openJurnalGuru(this.dataset.nip, this.dataset.tgl)" title="Buka jurnal ${window.esc(g.nama)} tanggal ${tgl}" class="w-full text-left p-2.5 bg-rose-50 hover:bg-rose-100 border border-rose-100 hover:border-rose-300 rounded-xl text-rose-900 font-bold text-xs flex justify-between items-center gap-2 shadow-sm transition-colors cursor-pointer active:scale-[0.99]"><span class="min-w-0"><span class="block truncate">${window.esc(g.nama)}</span>${satuHari ? '' : `<span class="block text-[10px] font-semibold text-rose-500">Mulai ${window.esc(window.formatTglPanjang(tgl))}</span>`}</span><span class="flex items-center gap-2 shrink-0"><span class="font-mono text-[10px] text-rose-700 bg-rose-100/50 px-2 py-0.5 rounded-md">${info}</span><i class="fa-solid fa-chevron-right text-[10px] text-rose-400"></i></span></button>`;
+            }).join('') : `<span class="text-xs text-slate-400 font-medium italic">${kosong || 'Semua guru telah mengisi jurnal.'}</span>`;
+        };
+
+        // Dashboard guru: daftar sesi yang jurnalnya belum diisi
+        window.renderBelumGuru = function(data) {
+            const el = document.getElementById('g-belum-list'); if (!el) return;
+            const list = data.missing.slice().sort((x, y) => x.date < y.date ? 1 : x.date > y.date ? -1 : 0);   // terbaru dulu
+            document.getElementById('g-belum-count').textContent = `${list.length} sesi`;
+            if (!list.length) {
+                el.innerHTML = `<div class="md:col-span-2 p-6 text-center rounded-xl bg-emerald-50 border border-emerald-100"><i class="fa-solid fa-circle-check text-2xl text-emerald-500 mb-1"></i><p class="text-xs font-bold text-emerald-800">${data.tot.sesiWajib ? 'Semua jurnal pada rentang ini sudah diisi. Terima kasih!' : 'Tidak ada jadwal mengajar pada rentang ini.'}</p></div>`;
+                return;
+            }
+            el.innerHTML = list.map(m => `<button type="button" data-nip="${window.esc(m.nip)}" data-tgl="${m.date}" onclick="window.openJurnalGuru(this.dataset.nip, this.dataset.tgl)" class="w-full text-left p-3 bg-rose-50 hover:bg-rose-100 border border-rose-100 hover:border-rose-300 rounded-xl flex items-center gap-3 transition-colors active:scale-[0.99]">
+                    <div class="w-11 shrink-0 text-center rounded-lg bg-white border border-rose-200 py-1"><p class="text-[9px] font-bold uppercase text-rose-500 leading-none">${window.esc(m.hari.slice(0, 3))}</p><p class="text-base font-black text-rose-700 leading-tight">${window.parseDate(m.date).getDate()}</p></div>
+                    <div class="min-w-0 flex-1"><p class="text-xs font-bold text-slate-800 truncate">${window.esc(m.mapel)} · ${window.esc(m.kelas)}</p><p class="text-[10px] font-semibold text-slate-500">${window.esc(window.formatTglPanjang(m.date))}${m.jam ? ' · ' + window.esc(m.jam) : ''}</p></div>
+                    <span class="shrink-0 text-[10px] font-bold text-rose-600 flex items-center gap-1">Isi <i class="fa-solid fa-chevron-right"></i></span>
+                </button>`).join('');
+        };
+
+        window.renderDashboardView = async function() {
+            const startEl = document.getElementById('dashboard-date-picker'), endEl = document.getElementById('dashboard-date-end');
+            if (!startEl) return;
+            const role = window.currentUser ? window.currentUser.role : 'admin';
+            const isGuru = role === 'guru';
+
+            document.getElementById('admin-dashboard-stats').classList.toggle('hidden', isGuru);
+            document.getElementById('teacher-dashboard-stats').classList.toggle('hidden', !isGuru);
+            document.getElementById('dashboard-date-controls').classList.remove('hidden');
+            document.getElementById('current-date-display').classList.remove('hidden');
+            if (isGuru) {
+                document.getElementById('teacher-dash-name').textContent = window.currentUser.name;
+                document.getElementById('teacher-dash-nip').textContent = `NIP: ${window.currentUser.nip}`;
+            }
+
+            // ---- Rentang tanggal (sama untuk admin & guru) ----
+            if (!startEl.value || !endEl.value) { const r = window.presetRange(window.dashPreset || (isGuru ? 'bulan' : 'hari')); startEl.value = startEl.value || r.start; endEl.value = endEl.value || r.end; }
+            if (startEl.value > endEl.value) { const tmp = startEl.value; startEl.value = endEl.value; endEl.value = tmp; }
+            window.highlightPreset();
+            const start = startEl.value, end = endEl.value;
+            const periode = start === end ? window.formatTglPanjang(start, true) : `${window.formatTglPanjang(start)} – ${window.formatTglPanjang(end)} (${window.daysBetween(start, end)} hari)`;
+            document.getElementById('current-date-display').textContent = `Periode: ${periode}`;
+            document.getElementById('status-widget-date').textContent = periode;
+
+            const errBox = document.getElementById('dash-range-error');
+            if (window.daysBetween(start, end) > window.MAX_RANGE_DAYS) {
+                errBox.textContent = `Rentang terlalu panjang. Maksimal ${window.MAX_RANGE_DAYS} hari (± 1 semester) agar loading tetap cepat dan kuota database aman.`;
+                errBox.classList.remove('hidden'); return;
+            }
+            errBox.classList.add('hidden');
+
+            // Guru hanya mengambil jurnal miliknya (lihat ensureAttendance)
+            const seq = window.nextSeq('dashboard');
+            const loaded = await window.ensureAttendance(start, end);
+            if (!window.isLatestSeq('dashboard', seq)) return;
+            if (!loaded) { errBox.textContent = 'Data jurnal belum bisa diambil. Periksa koneksi internet lalu coba lagi.'; errBox.classList.remove('hidden'); return; }
+
+            const data = window.computeDashboard(start, end);
+            window.lastDashData = data;
+            const t = data.tot, tercatat = t.h + t.i + t.s + t.a;
+
+            if (isGuru) {
+                document.getElementById('teacher-dash-percent').textContent = `${window.pct(t.h, tercatat)}%`;
+                document.getElementById('g-jurnal-pct').textContent = `${window.pct(t.sesiIsi, t.sesiWajib)}%`;
+                [['hadir', 'h'], ['izin', 'i'], ['sakit', 's'], ['alpa', 'a']].forEach(([id, k]) => {
+                    document.getElementById(`teacher-stat-${id}`).textContent = t[k];
+                    document.getElementById(`teacher-pct-${id}`).textContent = `${window.pct(t[k], tercatat)}% dari JP yang diisi`;
+                });
+                window.renderKelasChart();
+                window.renderKomposisi(data, 'g-chart-komposisi', 'JP saya');
+                window.renderTren(data, 'g-chart-tren');
+                window.renderBelumGuru(data);
+                return;
+            }
+
+            // ---- Admin ----
+            document.getElementById('stat-total-guru').textContent = data.teachers.length;
+            document.getElementById('stat-guru-hadir-pct').textContent = `${window.pct(t.h, tercatat)}%`;
+            document.getElementById('stat-hadir-sub').textContent = `${t.h} hadir dari ${tercatat} JP yang diisi`;
+            document.getElementById('stat-jurnal-pct').textContent = `${window.pct(t.sesiIsi, t.sesiWajib)}%`;
+            document.getElementById('stat-jurnal-sub').textContent = `${t.sesiIsi} dari ${t.sesiWajib} sesi terisi`;
+            document.getElementById('stat-jp-hadir').textContent = t.h;
+            document.getElementById('stat-jp-sub').textContent = `dari ${t.jadwalJP} JP terjadwal`;
+            document.getElementById('chart-guru-subtitle').textContent = `Komposisi JP terjadwal tiap guru · panjang batang = beban JP`;
+
+            window.renderGuruChart();
+            window.renderKomposisi(data);
+            window.renderTren(data);
+            window.renderStatusJurnal(data, start, end);
         };
 
         window.getJpForDay = function(dayName) { return parseInt((window.dbStore.jpConfig || {})[dayName]) || 0; };
@@ -979,19 +1659,19 @@
             });
         };
 
-        window.renderTeacherAttendanceTable = function() {
+        window.renderTeacherAttendanceTable = async function() {
             const datePicker = document.getElementById('teacher-date-picker');
             const classPicker = document.getElementById('teacher-class-picker');
             const searchInput = document.getElementById('teacher-search-input');
             const container = document.getElementById('teacher-attendance-content');
             if (!container) return;
 
-            if (datePicker && !datePicker.value) datePicker.value = new Date().toISOString().split('T')[0];
-            const dateStr = datePicker ? datePicker.value : new Date().toISOString().split('T')[0];
+            if (datePicker && !datePicker.value) datePicker.value = window.todayStr();
+            const dateStr = datePicker ? datePicker.value : window.todayStr();
             const selectedClass = classPicker ? classPicker.value : '';
             const searchVal = searchInput ? searchInput.value.toLowerCase() : '';
 
-            const dt = new Date(dateStr); const dayName = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'][dt.getDay()];
+            const dayName = window.dayNameOf(dateStr);
             const maxJP = window.getJpForDay(dayName);
 
             let filteredSchedules = (window.dbStore.schedules || []).filter(s => s.hari === dayName);
@@ -1013,10 +1693,21 @@
                 container.innerHTML = `<div class="p-8 text-center text-slate-500 bg-white rounded-2xl border border-slate-200 shadow-sm"><i class="fa-solid fa-calendar-xmark text-3xl text-slate-300 mb-2"></i><p class="text-xs font-bold">Tidak ada jadwal mengajar pada hari ${dayName} (${dateStr}).</p></div>`; return;
             }
 
+            // Ambil jurnal tanggal ini saja. Kalau gagal, JANGAN tampilkan formulir kosong
+            // (bisa menimpa jurnal yang sudah ada saat disimpan).
+            const seq = window.nextSeq('jurnal');
+            const loaded = await window.ensureAttendance(dateStr, dateStr);
+            if (!window.isLatestSeq('jurnal', seq)) return;
+            if (!loaded) {
+                container.innerHTML = `<div class="p-8 text-center text-amber-700 bg-amber-50 rounded-2xl border border-amber-200 shadow-sm"><i class="fa-solid fa-wifi text-3xl mb-2"></i><h4 class="text-sm font-extrabold">Data jurnal belum bisa diambil</h4><p class="text-xs mt-1">Periksa koneksi internet, lalu pilih ulang tanggalnya.</p></div>`; return;
+            }
+
             const existingTAttMap = new Map();
             (window.dbStore.teacherAttendance || []).forEach(t => { if (t.date === dateStr) existingTAttMap.set(`${t.nip}_${t.scheduleId || t.mapel}`, t); });
 
-            const bannerTitle = window.currentUser?.role === 'guru' ? "Jurnal Mengajar Anda" : (selectedClass ? `Kelas ${selectedClass}` : `Seluruh Kelas`);
+            // Kalau hasil pencarian hanya satu guru (mis. dibuka dari dashboard), tampilkan namanya
+            const satuGuru = searchVal && new Set(filteredSchedules.map(s => s.nip)).size === 1;
+            const bannerTitle = window.currentUser?.role === 'guru' ? "Jurnal Mengajar Anda" : satuGuru ? `Jurnal ${window.esc(filteredSchedules[0].namaGuru)}` : (selectedClass ? `Kelas ${window.esc(selectedClass)}` : `Seluruh Kelas`);
             
             let jpTableHeaders = '';
             for (let jp = 1; jp <= maxJP; jp++) jpTableHeaders += `<th class="p-3 text-center text-[10px] font-bold text-slate-500 uppercase tracking-wider">JP ${jp}</th>`;
@@ -1040,10 +1731,10 @@
                 let btnClass = isSavedInDB ? "bg-emerald-500 text-white hover:bg-emerald-600" : "bg-slate-200 text-slate-500 hover:bg-slate-300";
                 
                 return `<tr class="hover:bg-slate-50/80 transition-colors">
-                    <td class="p-3 border-b border-slate-100"><p class="font-extrabold text-slate-800 text-xs whitespace-nowrap">${sch.namaGuru}</p><p class="text-[10px] font-mono text-slate-400 font-medium">NIP: ${sch.nip}</p></td>
-                    <td class="p-3 border-b border-slate-100"><p class="font-bold text-slate-800 text-xs mb-1 whitespace-nowrap">${sch.namaMapel}</p><div class="flex items-center gap-1.5"><span class="px-2 py-0.5 bg-blue-100 text-blue-800 rounded-md font-bold text-[10px]">${sch.kelas}</span><span class="px-2 py-0.5 bg-slate-100 text-slate-600 rounded-md font-bold text-[10px]">${sch.jamKeDisplay}</span></div></td>
+                    <td class="p-3 border-b border-slate-100"><p class="font-extrabold text-slate-800 text-xs whitespace-nowrap">${esc(sch.namaGuru)}</p><p class="text-[10px] font-mono text-slate-400 font-medium">NIP: ${esc(sch.nip)}</p></td>
+                    <td class="p-3 border-b border-slate-100"><p class="font-bold text-slate-800 text-xs mb-1 whitespace-nowrap">${esc(sch.namaMapel)}</p><div class="flex items-center gap-1.5"><span class="px-2 py-0.5 bg-blue-100 text-blue-800 rounded-md font-bold text-[10px]">${esc(sch.kelas)}</span><span class="px-2 py-0.5 bg-slate-100 text-slate-600 rounded-md font-bold text-[10px]">${esc(sch.jamKeDisplay)}</span></div></td>
                     ${jpCells}
-                    <td class="p-3 border-b border-slate-100 min-w-[200px]"><input type="text" id="t-catatan-${sch.scheduleId}" value="${currentCatatan}" oninput="document.getElementById('t-action-btn-${sch.scheduleId}').className='w-8 h-8 rounded-full bg-blue-500 hover:bg-blue-600 text-white font-bold flex items-center justify-center shadow-md transition-all mx-auto active:scale-95'" placeholder="Materi / Catatan Mengajar..." class="w-full px-3.5 py-2 text-xs rounded-full border border-slate-200 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/20 bg-white"></td>
+                    <td class="p-3 border-b border-slate-100 min-w-[200px]"><input type="text" id="t-catatan-${sch.scheduleId}" value="${esc(currentCatatan)}" oninput="document.getElementById('t-action-btn-${sch.scheduleId}').className='w-8 h-8 rounded-full bg-blue-500 hover:bg-blue-600 text-white font-bold flex items-center justify-center shadow-md transition-all mx-auto active:scale-95'" placeholder="Materi / Catatan Mengajar..." class="w-full px-3.5 py-2 text-xs rounded-full border border-slate-200 font-medium focus:outline-none focus:ring-2 focus:ring-blue-500/20 bg-white"></td>
                     <td class="p-3 border-b border-slate-100 text-center align-middle"><button type="button" id="t-action-btn-${sch.scheduleId}" onclick="window.saveTeacherAttendanceRow('${dateStr}', '${sch.scheduleId}')" class="w-8 h-8 rounded-full ${btnClass} font-bold flex items-center justify-center shadow-sm transition-all mx-auto active:scale-95"><i class="fa-solid fa-check text-xs"></i></button></td>
                 </tr>`;
             }).join('');
@@ -1074,7 +1765,7 @@
             const sch = (window.dbStore.schedules || []).find(s => s.scheduleId === scheduleId);
             if (!sch) { if (!silent) window.isSavingData = false; return; }
 
-            const dt = new Date(dateStr); const dayName = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'][dt.getDay()];
+            const dayName = window.dayNameOf(dateStr);
             const maxJP = window.getJpForDay(dayName);
             const startJP = sch.startPeriod || 1; const endJP = sch.endPeriod || 4; const jpStatuses = {};
             const docId = `TATT_${dateStr.replace(/-/g, '')}_${scheduleId}`;
@@ -1108,7 +1799,7 @@
 
         window.saveAllTeacherAttendance = async function(dateStr) {
             if (window.isSavingData) return; window.isSavingData = true;
-            const dt = new Date(dateStr); const dayName = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'][dt.getDay()];
+            const dayName = window.dayNameOf(dateStr);
             const classPicker = document.getElementById('teacher-class-picker'); const searchInput = document.getElementById('teacher-search-input');
             const selectedClass = classPicker ? classPicker.value : ''; const searchVal = searchInput ? searchInput.value.toLowerCase() : '';
 
@@ -1146,7 +1837,7 @@
             if (searchVal) list = list.filter(s => s.namaMapel.toLowerCase().includes(searchVal) || (s.namaGuru||'').toLowerCase().includes(searchVal) || (s.nip||'').toLowerCase().includes(searchVal));
 
             if (list.length === 0) { tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400 font-medium">Data jadwal tidak ditemukan.</td></tr>`; return; }
-            tbody.innerHTML = list.map(sch => `<tr class="hover:bg-slate-50/80 transition-colors"><td class="p-3 font-mono font-bold text-slate-700">${sch.nip}</td><td class="p-3 font-bold text-slate-800">${sch.namaGuru}</td><td class="p-3 font-semibold text-blue-600">${sch.namaMapel}</td><td class="p-3"><span class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded-lg font-bold">${sch.kelas}</span></td><td class="p-3 font-bold text-emerald-700">${sch.hari}</td><td class="p-3 text-center font-bold text-slate-600">${sch.jamKeDisplay}</td>${!isGuru ? `<td class="p-3 text-center space-x-2"><button onclick="editJadwal('${sch.scheduleId}')" class="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg"><i class="fa-solid fa-pen-to-square"></i></button><button onclick="deleteJadwal('${sch.scheduleId}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg"><i class="fa-solid fa-trash"></i></button></td>` : ''}</tr>`).join('');
+            tbody.innerHTML = list.map(sch => `<tr class="hover:bg-slate-50/80 transition-colors"><td class="p-3 font-mono font-bold text-slate-700">${esc(sch.nip)}</td><td class="p-3 font-bold text-slate-800">${esc(sch.namaGuru)}</td><td class="p-3 font-semibold text-blue-600">${esc(sch.namaMapel)}</td><td class="p-3"><span class="px-2.5 py-1 bg-slate-100 text-slate-700 rounded-lg font-bold">${esc(sch.kelas)}</span></td><td class="p-3 font-bold text-emerald-700">${esc(sch.hari)}</td><td class="p-3 text-center font-bold text-slate-600">${esc(sch.jamKeDisplay)}</td>${!isGuru ? `<td class="p-3 text-center space-x-2"><button onclick="editJadwal('${sch.scheduleId}')" class="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg"><i class="fa-solid fa-pen-to-square"></i></button><button onclick="deleteJadwal('${sch.scheduleId}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg"><i class="fa-solid fa-trash"></i></button></td>` : ''}</tr>`).join('');
         };
         window.openModalAddJadwal = function() { document.getElementById('add-jadwal-id').value = ''; document.getElementById('add-jadwal-nip').value = ''; document.getElementById('add-jadwal-nama').value = ''; document.getElementById('add-jadwal-mapel').value = ''; document.getElementById('add-jadwal-kelas').value = ''; document.getElementById('add-jadwal-start').value = '1'; document.getElementById('add-jadwal-end').value = '4'; document.getElementById('modal-jadwal-title').textContent = 'Tambah Jadwal'; document.getElementById('modal-add-jadwal').classList.remove('hidden'); };
         window.submitAddJadwal = async function(e) {
@@ -1169,9 +1860,9 @@
         window.openModalBulkJadwal = function() { document.getElementById('bulk-jadwal-textarea').value = ''; document.getElementById('modal-bulk-jadwal').classList.remove('hidden'); };
         window.submitBulkJadwal = async function() {
             const text = document.getElementById('bulk-jadwal-textarea').value.trim(); if (!text) return; if (window.isSavingData) return; window.isSavingData = true; window.showLoader('Mengimpor...');
-            const newSchedules = []; text.split('\n').forEach(line => { const parts = line.split('\t'); if (parts.length >= 7) { const start = parseInt(parts[5].trim()); const end = parseInt(parts[6].trim()); newSchedules.push({ scheduleId: 'SCH_' + new Date().getTime() + Math.floor(Math.random()*1000), nip: parts[0].trim(), namaGuru: parts[1].trim(), namaMapel: parts[2].trim(), kelas: parts[3].trim(), hari: parts[4].trim(), startPeriod: start, endPeriod: end, jamKeDisplay: `JP ${start} - ${end}` }); } });
+            const importStamp = new Date().getTime(); const newSchedules = []; text.split('\n').forEach((line, lineIdx) => { const parts = line.split('\t'); if (parts.length >= 7) { const start = parseInt(parts[5].trim()); const end = parseInt(parts[6].trim()); newSchedules.push({ scheduleId: `SCH_${importStamp}_${lineIdx}`, nip: parts[0].trim(), namaGuru: parts[1].trim(), namaMapel: parts[2].trim(), kelas: parts[3].trim(), hari: parts[4].trim(), startPeriod: start, endPeriod: end, jamKeDisplay: `JP ${start} - ${end}` }); } });
             try {
-                if (!navigator.onLine) throw new Error("Offline."); if (window.db && !window.IS_PREVIEW) { const batch = window.db.batch(); newSchedules.forEach(s => batch.set(window.db.collection('schedules').doc(s.scheduleId), s)); await batch.commit(); }
+                if (!navigator.onLine) throw new Error("Offline."); if (window.db && !window.IS_PREVIEW) { await window.commitInChunks(newSchedules, (b, s) => b.set(window.db.collection('schedules').doc(s.scheduleId), s)); }
                 window.dbStore.schedules = window.dbStore.schedules.concat(newSchedules); window.hideLoader(); window.closeModal('modal-bulk-jadwal'); window.populateClassPickers(); window.renderJadwalTable(); window.showSuccessModal("Berhasil", `${newSchedules.length} jadwal diimpor.`);
             } catch (err) { window.hideLoader(); alert("Gagal: " + err.message); } finally { window.isSavingData = false; }
         };
@@ -1208,7 +1899,7 @@
             const url = URL.createObjectURL(blob);
             const link = document.createElement("a");
             link.setAttribute("href", url);
-            link.setAttribute("download", `Data_Jadwal_Guru_${new Date().toISOString().split('T')[0]}.csv`);
+            link.setAttribute("download", `Data_Jadwal_Guru_${window.todayStr()}.csv`);
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
@@ -1220,9 +1911,7 @@
                 try {
                     if (!navigator.onLine) throw new Error("Offline.");
                     if (window.db && !window.IS_PREVIEW) {
-                        const batch = window.db.batch();
-                        window.dbStore.schedules.forEach(s => batch.delete(window.db.collection('schedules').doc(s.scheduleId)));
-                        await batch.commit();
+                        await window.commitInChunks(window.dbStore.schedules, (b, s) => b.delete(window.db.collection('schedules').doc(s.scheduleId)));
                     }
                     window.dbStore.schedules = [];
                     window.hideLoader();
@@ -1255,7 +1944,7 @@
             const tbody = document.getElementById('calendar-table-body'); if (!tbody) return;
             let list = window.dbStore.calendarEvents ? [...window.dbStore.calendarEvents].sort((a, b) => new Date(a.tanggal) - new Date(b.tanggal)) : [];
             if (list.length === 0) { tbody.innerHTML = `<tr><td colspan="4" class="p-6 text-center text-slate-400 font-medium">Belum ada hari libur.</td></tr>`; return; }
-            tbody.innerHTML = list.map(ev => `<tr class="hover:bg-slate-50/80"><td class="p-3 font-mono font-bold text-slate-800">${ev.tanggal}</td><td class="p-3 font-bold text-slate-700">${ev.namaKeterangan}</td><td class="p-3 text-center"><span class="px-2 py-1 bg-rose-100 text-rose-800 rounded-md font-bold text-[10px]">Libur</span></td><td class="p-3 text-center"><button onclick="deleteCalendar('${ev.eventId}')" class="text-rose-600 p-1 hover:bg-rose-50 rounded"><i class="fa-solid fa-trash"></i></button></td></tr>`).join('');
+            tbody.innerHTML = list.map(ev => `<tr class="hover:bg-slate-50/80"><td class="p-3 font-mono font-bold text-slate-800">${esc(ev.tanggal)}</td><td class="p-3 font-bold text-slate-700">${esc(ev.namaKeterangan)}</td><td class="p-3 text-center"><span class="px-2 py-1 bg-rose-100 text-rose-800 rounded-md font-bold text-[10px]">Libur</span></td><td class="p-3 text-center"><button onclick="deleteCalendar('${ev.eventId}')" class="text-rose-600 p-1 hover:bg-rose-50 rounded"><i class="fa-solid fa-trash"></i></button></td></tr>`).join('');
         };
         window.openModalAddCalendar = function() { document.getElementById('add-calendar-date').value = ''; document.getElementById('add-calendar-ket').value = ''; document.getElementById('modal-add-calendar').classList.remove('hidden'); };
         window.submitAddCalendar = async function(e) {
@@ -1266,12 +1955,18 @@
         };
         window.deleteCalendar = function(id) { window.showConfirmModal("Hapus", "Yakin hapus libur ini?", async () => { if(window.isSavingData) return; window.isSavingData=true; window.showLoader('Mengahpus...'); try { if(window.db && !window.IS_PREVIEW) await window.db.collection('calendarEvents').doc(id).delete(); window.dbStore.calendarEvents = window.dbStore.calendarEvents.filter(c => c.eventId !== id); window.hideLoader(); window.renderCalendarTable(); } catch(err) { window.hideLoader(); alert("Gagal: "+err.message); } finally { window.isSavingData=false; } }); };
 
-        window.renderRekapGuru = function() {
+        window.renderRekapGuru = async function() {
             const tbody = document.getElementById('rekap-guru-table-body'); if (!tbody) return;
             const isGuru = window.currentUser && window.currentUser.role === 'guru';
             const filterGuru = document.getElementById('rekap-guru-filter-guru')?.value || '';
-            const startDate = document.getElementById('rekap-guru-date-start')?.value || '';
-            const endDate = document.getElementById('rekap-guru-date-end')?.value || '';
+            // Ambil jurnal sesuai rentang tanggal (default: awal bulan s/d hari ini)
+            const range = window.getReportRange('rekap-guru-date-start', 'rekap-guru-date-end');
+            if (range.error) { tbody.innerHTML = `<tr><td colspan="12" class="p-6 text-center text-rose-600 font-semibold">${range.error}</td></tr>`; return; }
+            const seq = window.nextSeq('rekapGuru');
+            const loaded = await window.ensureAttendance(range.start, range.end);
+            if (!window.isLatestSeq('rekapGuru', seq)) return;
+            if (!loaded) { tbody.innerHTML = `<tr><td colspan="12" class="p-6 text-center text-amber-700 font-semibold">Data belum bisa diambil. Periksa koneksi internet lalu coba lagi.</td></tr>`; return; }
+            const startDate = range.start, endDate = range.end;
 
             if (isGuru) {
                 document.getElementById('container-filter-guru')?.classList.add('hidden');
@@ -1312,20 +2007,26 @@
                     const pctH = totalJP > 0 ? Math.round((h / totalJP) * 100) : 0; const pctI = totalJP > 0 ? Math.round((i / totalJP) * 100) : 0; const pctS = totalJP > 0 ? Math.round((s / totalJP) * 100) : 0; const pctA = totalJP > 0 ? Math.round((a / totalJP) * 100) : 0;
 
                     let firstColHtml = '';
-                    if (idx === 0) firstColHtml = `<td rowspan="${rowCount}" class="p-3 font-extrabold text-slate-800 border-r border-slate-100 align-top bg-white"><p class="text-xs whitespace-nowrap">${t.nama}</p><p class="text-[10px] font-mono text-blue-600 font-semibold mt-0.5">${t.nip}</p></td>`;
-                    html += `<tr class="hover:bg-slate-50/80 transition-colors">${firstColHtml}<td class="p-2.5"><p class="font-bold text-slate-800 text-xs whitespace-nowrap">${clsData.mapel}</p><p class="text-[10px] font-bold text-blue-600 whitespace-nowrap">${clsData.kelas}</p></td><td class="p-2.5 text-center font-bold text-slate-800">${totalJP}</td><td class="p-2.5 text-center font-bold text-emerald-600">${h}</td><td class="p-2.5 text-center font-bold text-amber-600">${i}</td><td class="p-2.5 text-center font-bold text-sky-600">${s}</td><td class="p-2.5 text-center font-bold text-rose-600">${a}</td><td class="p-2.5 text-center font-bold text-emerald-700">${pctH}%</td><td class="p-2.5 text-center font-bold text-amber-700">${pctI}%</td><td class="p-2.5 text-center font-bold text-sky-700">${pctS}%</td><td class="p-2.5 text-center font-bold text-rose-700">${pctA}%</td>${idx === 0 ? `<td rowspan="${rowCount}" id="rerata-cell-${t.nip.replace(/\s+/g, '')}" class="p-2.5 text-center align-middle bg-rose-50/30 border-l border-slate-100 font-black text-rose-800"><span class="rerata-badge inline-block px-3 py-1 rounded-full text-white text-xs font-black shadow-sm bg-rose-600">0%</span></td>` : ''}</tr>`;
+                    if (idx === 0) firstColHtml = `<td rowspan="${rowCount}" class="p-3 font-extrabold text-slate-800 border-r border-slate-100 align-top bg-white"><p class="text-xs whitespace-nowrap">${esc(t.nama)}</p><p class="text-[10px] font-mono text-blue-600 font-semibold mt-0.5">${esc(t.nip)}</p></td>`;
+                    html += `<tr class="hover:bg-slate-50/80 transition-colors">${firstColHtml}<td class="p-2.5"><p class="font-bold text-slate-800 text-xs whitespace-nowrap">${esc(clsData.mapel)}</p><p class="text-[10px] font-bold text-blue-600 whitespace-nowrap">${esc(clsData.kelas)}</p></td><td class="p-2.5 text-center font-bold text-slate-800">${totalJP}</td><td class="p-2.5 text-center font-bold text-emerald-600">${h}</td><td class="p-2.5 text-center font-bold text-amber-600">${i}</td><td class="p-2.5 text-center font-bold text-sky-600">${s}</td><td class="p-2.5 text-center font-bold text-rose-600">${a}</td><td class="p-2.5 text-center font-bold text-emerald-700">${pctH}%</td><td class="p-2.5 text-center font-bold text-amber-700">${pctI}%</td><td class="p-2.5 text-center font-bold text-sky-700">${pctS}%</td><td class="p-2.5 text-center font-bold text-rose-700">${pctA}%</td>${idx === 0 ? `<td rowspan="${rowCount}" id="rerata-cell-${t.nip.replace(/\s+/g, '')}" class="p-2.5 text-center align-middle bg-rose-50/30 border-l border-slate-100 font-black text-rose-800"><span class="rerata-badge inline-block px-3 py-1 rounded-full text-white text-xs font-black shadow-sm bg-rose-600">0%</span></td>` : ''}</tr>`;
                 });
                 setTimeout(() => { const avgPct = totalTeacherJP > 0 ? Math.round((totalTeacherHadir / totalTeacherJP) * 100) : 0; const cell = document.getElementById(`rerata-cell-${t.nip.replace(/\s+/g, '')}`); if (cell) cell.innerHTML = `<span class="inline-block px-3 py-1 bg-${avgPct>75?'emerald':avgPct>50?'blue':avgPct>25?'amber':'rose'}-600 font-extrabold text-xs text-white rounded-full shadow-sm">${avgPct}%</span>`; }, 50);
             });
             tbody.innerHTML = html;
         };
 
-        window.renderRekapCatatanGuru = function() {
+        window.renderRekapCatatanGuru = async function() {
             const tbody = document.getElementById('rekap-catatan-table-body'); if (!tbody) return;
             const isGuru = window.currentUser && window.currentUser.role === 'guru';
             const filterGuru = document.getElementById('rekap-catatan-filter-guru')?.value || '';
-            const startDate = document.getElementById('rekap-catatan-date-start')?.value || '';
-            const endDate = document.getElementById('rekap-catatan-date-end')?.value || '';
+            // Ambil jurnal sesuai rentang tanggal (default: awal bulan s/d hari ini)
+            const range = window.getReportRange('rekap-catatan-date-start', 'rekap-catatan-date-end');
+            if (range.error) { tbody.innerHTML = `<tr><td colspan="3" class="p-6 text-center text-rose-600 font-semibold">${range.error}</td></tr>`; return; }
+            const seq = window.nextSeq('rekapCatatan');
+            const loaded = await window.ensureAttendance(range.start, range.end);
+            if (!window.isLatestSeq('rekapCatatan', seq)) return;
+            if (!loaded) { tbody.innerHTML = `<tr><td colspan="3" class="p-6 text-center text-amber-700 font-semibold">Data belum bisa diambil. Periksa koneksi internet lalu coba lagi.</td></tr>`; return; }
+            const startDate = range.start, endDate = range.end;
 
             if (isGuru) {
                 document.getElementById('container-filter-catatan-guru')?.classList.add('hidden');
@@ -1354,16 +2055,22 @@
                 if (startDate) myNotes = myNotes.filter(a => a.date >= startDate);
                 if (endDate) myNotes = myNotes.filter(a => a.date <= endDate);
                 
-                const notesListHtml = myNotes.map(n => `<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1 my-1"><div class="flex flex-col sm:flex-row sm:justify-between items-start sm:items-center text-[10px] font-bold text-slate-500 mb-1"><span class="text-blue-600">${n.mapel} (${n.kelas})</span><span class="mt-0.5 sm:mt-0 bg-slate-200 px-1.5 py-0.5 rounded">${n.date}</span></div><p class="text-slate-800 font-medium">${n.catatan}</p></div>`).join('');
-                return `<tr class="hover:bg-slate-50/80 transition-colors"><td class="p-3 font-mono font-bold text-slate-700 align-top">${t.nip}</td><td class="p-3 font-bold text-slate-800 align-top">${t.nama}</td><td class="p-3 min-w-[250px]">${notesListHtml}</td></tr>`;
+                const notesListHtml = myNotes.map(n => `<div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1 my-1"><div class="flex flex-col sm:flex-row sm:justify-between items-start sm:items-center text-[10px] font-bold text-slate-500 mb-1"><span class="text-blue-600">${esc(n.mapel)} (${esc(n.kelas)})</span><span class="mt-0.5 sm:mt-0 bg-slate-200 px-1.5 py-0.5 rounded">${esc(n.date)}</span></div><p class="text-slate-800 font-medium">${esc(n.catatan)}</p></div>`).join('');
+                return `<tr class="hover:bg-slate-50/80 transition-colors"><td class="p-3 font-mono font-bold text-slate-700 align-top">${esc(t.nip)}</td><td class="p-3 font-bold text-slate-800 align-top">${esc(t.nama)}</td><td class="p-3 min-w-[250px]">${notesListHtml}</td></tr>`;
             }).join('');
         };
 
-        window.renderKeaktifanKBMTable = function() {
+        window.renderKeaktifanKBMTable = async function() {
             const tbody = document.getElementById('keaktifan-table-body'); if (!tbody) return;
             const filterClass = document.getElementById('keaktifan-filter-kelas')?.value || '';
-            const startDate = document.getElementById('keaktifan-date-start')?.value || '';
-            const endDate = document.getElementById('keaktifan-date-end')?.value || '';
+            // Ambil jurnal sesuai rentang tanggal (default: awal bulan s/d hari ini)
+            const range = window.getReportRange('keaktifan-date-start', 'keaktifan-date-end');
+            if (range.error) { tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-rose-600 font-semibold">${range.error}</td></tr>`; return; }
+            const seq = window.nextSeq('keaktifan');
+            const loaded = await window.ensureAttendance(range.start, range.end);
+            if (!window.isLatestSeq('keaktifan', seq)) return;
+            if (!loaded) { tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-amber-700 font-semibold">Data belum bisa diambil. Periksa koneksi internet lalu coba lagi.</td></tr>`; return; }
+            const startDate = range.start, endDate = range.end;
 
             const classesSet = new Set((window.dbStore.schedules || []).map(s => s.kelas));
             let classesList = Array.from(classesSet).filter(Boolean).sort();
@@ -1390,7 +2097,7 @@
                 let totalClassJP = 0; let totalClassHadir = 0;
 
                 if (mapelList.length === 0) {
-                    html += `<tr class="hover:bg-slate-50/80 transition-colors"><td class="p-3 text-center font-bold text-slate-600 border-r border-slate-200">${no++}</td><td class="p-3 text-center font-extrabold text-slate-800 border-r border-slate-200">${cls}</td><td class="p-3 border-r border-slate-200 text-slate-400 italic">Belum ada jadwal</td><td class="p-3 text-center border-r border-slate-200 font-bold">0 JP</td><td class="p-3 text-center border-r border-slate-200 font-bold text-emerald-600">0 JP</td><td class="p-3 text-center border-r border-slate-200 font-bold text-slate-400">0%</td><td class="p-3 text-center bg-blue-50/30 align-middle"><span class="inline-block px-3 py-1 bg-rose-600 text-white font-extrabold text-xs rounded-full shadow-sm">0%</span></td></tr>`;
+                    html += `<tr class="hover:bg-slate-50/80 transition-colors"><td class="p-3 text-center font-bold text-slate-600 border-r border-slate-200">${no++}</td><td class="p-3 text-center font-extrabold text-slate-800 border-r border-slate-200">${esc(cls)}</td><td class="p-3 border-r border-slate-200 text-slate-400 italic">Belum ada jadwal</td><td class="p-3 text-center border-r border-slate-200 font-bold">0 JP</td><td class="p-3 text-center border-r border-slate-200 font-bold text-emerald-600">0 JP</td><td class="p-3 text-center border-r border-slate-200 font-bold text-slate-400">0%</td><td class="p-3 text-center bg-blue-50/30 align-middle"><span class="inline-block px-3 py-1 bg-rose-600 text-white font-extrabold text-xs rounded-full shadow-sm">0%</span></td></tr>`;
                     return;
                 }
 
@@ -1402,9 +2109,9 @@
                     const pct = total > 0 ? Math.round((h / total) * 100) : 0;
                     
                     let firstColsHtml = '';
-                    if (idx === 0) firstColsHtml = `<td rowspan="${rowCount}" class="p-3 text-center font-bold text-slate-600 border-r border-slate-200 align-top bg-white">${no++}</td><td rowspan="${rowCount}" class="p-3 text-center font-extrabold text-slate-800 border-r border-slate-200 align-top bg-white whitespace-nowrap">${cls}</td>`;
+                    if (idx === 0) firstColsHtml = `<td rowspan="${rowCount}" class="p-3 text-center font-bold text-slate-600 border-r border-slate-200 align-top bg-white">${no++}</td><td rowspan="${rowCount}" class="p-3 text-center font-extrabold text-slate-800 border-r border-slate-200 align-top bg-white whitespace-nowrap">${esc(cls)}</td>`;
                     const pctColor = pct>75?'emerald':pct>50?'blue':pct>25?'amber':'rose';
-                    html += `<tr class="hover:bg-slate-50/80 transition-colors">${firstColsHtml}<td class="p-3 border-r border-slate-200"><p class="font-extrabold text-slate-800 text-xs whitespace-nowrap">${mObj.namaGuru}</p><p class="text-[10px] font-bold text-blue-600 whitespace-nowrap">${mObj.namaMapel}</p></td><td class="p-3 text-center border-r border-slate-200 font-bold text-slate-800">${total} JP</td><td class="p-3 text-center border-r border-slate-200 font-bold text-emerald-600">${h} JP</td><td class="p-3 text-center border-r border-slate-200 font-extrabold text-${pctColor}-600">${pct}%</td>${idx === 0 ? `<td rowspan="${rowCount}" id="kbm-cell-${cls.replace(/[^a-zA-Z0-9]/g, '')}" class="p-3 text-center align-middle bg-blue-50/30 border-l border-slate-200"><span class="inline-block px-3 py-1 bg-rose-600 text-white font-extrabold text-xs rounded-full shadow-sm">0%</span></td>` : ''}</tr>`;
+                    html += `<tr class="hover:bg-slate-50/80 transition-colors">${firstColsHtml}<td class="p-3 border-r border-slate-200"><p class="font-extrabold text-slate-800 text-xs whitespace-nowrap">${esc(mObj.namaGuru)}</p><p class="text-[10px] font-bold text-blue-600 whitespace-nowrap">${esc(mObj.namaMapel)}</p></td><td class="p-3 text-center border-r border-slate-200 font-bold text-slate-800">${total} JP</td><td class="p-3 text-center border-r border-slate-200 font-bold text-emerald-600">${h} JP</td><td class="p-3 text-center border-r border-slate-200 font-extrabold text-${pctColor}-600">${pct}%</td>${idx === 0 ? `<td rowspan="${rowCount}" id="kbm-cell-${cls.replace(/[^a-zA-Z0-9]/g, '')}" class="p-3 text-center align-middle bg-blue-50/30 border-l border-slate-200"><span class="inline-block px-3 py-1 bg-rose-600 text-white font-extrabold text-xs rounded-full shadow-sm">0%</span></td>` : ''}</tr>`;
                 });
 
                 setTimeout(() => { const avgClassPct = totalClassJP > 0 ? Math.round((totalClassHadir / totalClassJP) * 100) : 0; const cell = document.getElementById(`kbm-cell-${cls.replace(/[^a-zA-Z0-9]/g, '')}`); if (cell) cell.innerHTML = `<span class="inline-block px-3 py-1 bg-${avgClassPct>75?'emerald':avgClassPct>50?'blue':avgClassPct>25?'amber':'rose'}-600 font-extrabold text-xs text-white rounded-full shadow-sm">${avgClassPct}%</span>`; }, 50);
@@ -1429,17 +2136,32 @@
 
         window.updateLivePrintPreview = function() {
             const p = document.getElementById('print-preview-container'); if(!p) return;
-            const v = (id, def) => document.getElementById(id)?.value || def;
+            const v = (id, def) => esc(document.getElementById(id)?.value || def);
             p.innerHTML = `<div class="p-6 bg-white border border-slate-200 rounded-xl space-y-6"><div class="flex items-center gap-4 pb-4 border-b-2 border-slate-900"><div class="w-16 h-16 bg-blue-600 text-white font-black text-xs flex items-center justify-center rounded-lg overflow-hidden shrink-0">${v('setting-logo','')?`<img src="${v('setting-logo','')}" class="w-full h-full object-contain">`:'LOGO'}</div><div class="text-center flex-1 space-y-0.5"><h4 class="font-extrabold text-slate-800 text-xs uppercase">${v('setting-provinsi','PROVINSI')}</h4><h4 class="font-extrabold text-slate-800 text-xs uppercase">${v('setting-dinas','DINAS')}</h4><h3 class="font-black text-slate-900 text-sm uppercase">${v('setting-sekolah','SEKOLAH')}</h3><p class="text-[10px] text-slate-600 italic">${v('setting-alamat','Alamat')}</p></div></div><div class="text-center"><h4 class="font-black text-slate-900 underline text-xs">LAPORAN REKAPITULASI JURNAL GURU</h4></div><div class="grid grid-cols-2 gap-8 text-xs pt-4"><div class="text-center space-y-8"></div><div class="text-center space-y-8"><p>Mengetahui,<br><strong>KEPALA SEKOLAH</strong></p><div><p class="font-bold underline">${v('setting-kepsek-nama','Nama')}</p><p class="text-[10px]">NIP. ${v('setting-kepsek-nip','NIP')}</p></div></div></div></div>`;
         };
 
+        // Backup mengambil SELURUH jurnal dari database (aplikasi biasanya hanya memegang sebagian)
         window.downloadBackupData = function() {
-            const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(window.dbStore, null, 2)], { type: 'application/json' }));
-            a.download = `backup_jurnalguru_${new Date().toISOString().split('T')[0]}.json`; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+            const doDownload = (data) => {
+                const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+                a.download = `backup_jurnalguru_${window.todayStr()}.json`; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+            };
+            if (window.IS_PREVIEW || !window.db) return doDownload(window.dbStore);
+            window.showConfirmModal("Download Backup", "Backup akan mengambil SELURUH data jurnal dari database. Ini memakai banyak kuota baca, jadi lakukan seperlunya (misalnya sebulan sekali). Lanjutkan?", async () => {
+                window.showLoader('Mengambil seluruh data untuk backup...');
+                try {
+                    const [schs, tAtts] = await Promise.all([
+                        window.db.collection('schedules').get().then(s => s.docs.map(d => d.data())),
+                        window.db.collection('teacherAttendance').get().then(s => s.docs.map(d => d.data()))
+                    ]);
+                    doDownload({ schedules: schs, calendarEvents: window.dbStore.calendarEvents, settings: window.dbStore.settings, jpConfig: window.dbStore.jpConfig, teacherAttendance: tAtts });
+                    window.hideLoader();
+                } catch (err) { window.hideLoader(); alert("Gagal backup: " + err.message); }
+            });
         };
 
         window.importBackupData = async function() {
-            const file = document.getElementById('input-import-backup')?.files[0]; if(!file) return window.showAlert('auth-alert', 'Pilih file backup json!');
+            const file = document.getElementById('input-import-backup')?.files[0]; if(!file) return alert('Pilih file backup (.json) terlebih dahulu!');
             window.showConfirmModal("Restore Data", "Yakin menimpa database dengan file ini?", () => {
                 const r = new FileReader(); r.onload = async (e) => {
                     if(window.isSavingData) return; window.isSavingData=true; window.showLoader('Merestore Data...');
@@ -1451,7 +2173,7 @@
                             const rc = async (col, arr, idF) => { if(!arr||!arr.length) return; for(let i=0; i<arr.length; i+=400){ const batch=window.db.batch(); arr.slice(i,i+400).forEach(x => { const id=x[idF]||window.db.collection(col).doc().id; x[idF]=id; batch.set(window.db.collection(col).doc(id), x); }); await batch.commit(); } };
                             await rc('schedules', imp.schedules, 'scheduleId'); await rc('calendarEvents', imp.calendarEvents, 'eventId'); await rc('teacherAttendance', imp.teacherAttendance, 'tAttId');
                         }
-                        window.dbStore = imp; window.populateClassPickers(); window.hideLoader(); window.showSuccessModal("Berhasil", "Data di-restore!"); window.renderDashboardView();
+                        window.dbStore = Object.assign(window.emptyDbStore(), imp); window.attLoadedRanges = []; window.populateClassPickers(); window.hideLoader(); window.showSuccessModal("Berhasil", "Data di-restore!"); window.renderDashboardView();
                     } catch(err) { window.hideLoader(); alert("Gagal restore: " + err.message); } finally { window.isSavingData=false; }
                 }; r.readAsText(file);
             });
@@ -1480,7 +2202,7 @@
         window.getPeriodText = function(startId, endId) { const s = document.getElementById(startId)?.value; const e = document.getElementById(endId)?.value; return (s&&e)?`Periode: ${window.formatDateId(s)} s/d ${window.formatDateId(e)}`:(s?`Sejak ${window.formatDateId(s)}`:e?`Hingga ${window.formatDateId(e)}`:`Semua Waktu`); };
 
         window.generatePrintLayout = function(reportTitle, tableInnerHtml, periodText = '') {
-            const set = window.dbStore.settings || {}; const td = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+            const set = {}; Object.entries(window.dbStore.settings || {}).forEach(([k, val]) => set[k] = esc(val)); const td = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
             return `<div style="font-family: 'Plus Jakarta Sans', sans-serif; padding: 10px; color: #000; width: 100%; box-sizing: border-box;"><div style="display: flex; align-items: center; justify-content: center; position: relative; margin-bottom: 8px;"><div style="position: absolute; left: 10px; top: 0; width: 60px; height: 60px;"><img src="${set.logoUrl||''}" style="width: 100%; height: 100%; object-fit: contain;" onerror="this.style.display='none'"></div><div style="text-align: center;"><h4 style="font-size: 11px; font-weight: 800; margin: 0; text-transform: uppercase; letter-spacing: 1px;">${set.provinsi||'PROVINSI'}</h4><h4 style="font-size: 11px; font-weight: 800; margin: 2px 0 0 0; text-transform: uppercase;">${set.dinas||'DINAS'}</h4><h3 style="font-size: 14px; font-weight: 900; margin: 2px 0 0 0; text-transform: uppercase;">${set.sekolah||'SEKOLAH'}</h3><p style="font-size: 9px; font-style: italic; margin: 2px 0 0 0; color: #333;">${set.alamat||''}</p></div></div><div style="border-bottom: 2.5px solid #000; margin-bottom: 12px;"></div><div style="text-align: center; margin-bottom: 14px;"><h4 style="font-size: 12px; font-weight: 900; text-decoration: underline; text-transform: uppercase; margin: 0;">${reportTitle}</h4>${periodText ? `<p style="font-size: 10px; font-weight: 600; margin: 4px 0 0 0; color: #333;">${periodText}</p>` : ''}</div><table class="print-table" style="width: 100%; border-collapse: collapse; border: 1.5px solid #000; font-size: 10px; margin-bottom: 20px;">${tableInnerHtml}</table><div style="display: flex; justify-content: flex-end; font-size: 10px; font-weight: 700; margin-top: 25px; page-break-inside: avoid;"><div style="text-align: center; width: 40%;"><p style="margin: 0;">Pinrang, ${td}</p><p style="margin: 2px 0 0 0;">Mengetahui,<br>Kepala Sekolah</p><div style="height: 55px;"></div><p style="margin: 0; font-weight: 800; text-decoration: underline;">${set.kepsekNama||'Nama'}</p><p style="margin: 2px 0 0 0; font-weight: 500; font-family: monospace;">NIP. ${set.kepsekNip||'-'}</p></div></div></div>`;
         };
 
