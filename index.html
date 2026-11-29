@@ -194,10 +194,10 @@
                             </div>
                         </div>
 
+                        <div id="dash-range-error" class="hidden p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold"></div>
+
                         <!-- Admin Stats -->
                         <div id="admin-dashboard-stats" class="hidden space-y-6">
-                            <div id="dash-range-error" class="hidden p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold"></div>
-
                             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
                                 <div class="clay-emboss-card p-5 text-slate-800 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl flex flex-col justify-between">
                                     <div class="flex justify-between items-start gap-2 mb-3">
@@ -318,33 +318,98 @@
                         <!-- Teacher Stats -->
                         <div id="teacher-dashboard-stats" class="hidden space-y-6">
                             <div class="bg-gradient-to-r from-teal-600 via-emerald-600 to-teal-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-                                <div class="space-y-2">
+                                <div class="space-y-2 min-w-0">
                                     <span class="inline-block px-3 py-1 bg-white/20 backdrop-blur-md text-white text-[11px] font-bold rounded-full uppercase tracking-wider">Dashboard Personal Guru</span>
                                     <h2 id="teacher-dash-name" class="text-2xl sm:text-3xl font-black tracking-tight text-white">-</h2>
                                     <p id="teacher-dash-nip" class="text-xs sm:text-sm font-mono text-emerald-100 font-medium">NIP: -</p>
                                 </div>
-                                <div class="w-full md:w-auto bg-white/10 backdrop-blur-md rounded-2xl p-4 text-center border border-white/20 shadow-inner min-w-[200px]">
-                                    <h3 id="teacher-dash-percent" class="text-3xl sm:text-4xl font-black text-white">0%</h3>
-                                    <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-100 mt-1">Keaktifan Mengajar Bulan Ini</p>
+                                <div class="grid grid-cols-2 gap-3 w-full md:w-auto">
+                                    <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 text-center border border-white/20 shadow-inner md:min-w-[150px]">
+                                        <h3 id="teacher-dash-percent" class="text-3xl sm:text-4xl font-black text-white">0%</h3>
+                                        <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-100 mt-1">Kehadiran</p>
+                                    </div>
+                                    <div class="bg-white/10 backdrop-blur-md rounded-2xl p-4 text-center border border-white/20 shadow-inner md:min-w-[150px]">
+                                        <h3 id="g-jurnal-pct" class="text-3xl sm:text-4xl font-black text-white">0%</h3>
+                                        <p class="text-[10px] font-bold uppercase tracking-widest text-emerald-100 mt-1">Jurnal Terisi</p>
+                                    </div>
                                 </div>
                             </div>
+
                             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
                                 <div class="glass-card rounded-2xl p-5 border-2 border-emerald-300/80 bg-emerald-50/30 text-center shadow-sm">
                                     <h3 id="teacher-stat-hadir" class="text-3xl font-black text-emerald-600">0</h3>
                                     <p class="text-xs font-black uppercase tracking-wider text-emerald-800 mt-1">HADIR (JP)</p>
+                                    <p id="teacher-pct-hadir" class="text-[10px] font-bold text-emerald-700/70 mt-0.5">0%</p>
                                 </div>
                                 <div class="glass-card rounded-2xl p-5 border-2 border-amber-300/80 bg-amber-50/30 text-center shadow-sm">
                                     <h3 id="teacher-stat-izin" class="text-3xl font-black text-amber-600">0</h3>
                                     <p class="text-xs font-black uppercase tracking-wider text-amber-800 mt-1">IZIN (JP)</p>
+                                    <p id="teacher-pct-izin" class="text-[10px] font-bold text-amber-700/70 mt-0.5">0%</p>
                                 </div>
                                 <div class="glass-card rounded-2xl p-5 border-2 border-sky-300/80 bg-sky-50/30 text-center shadow-sm">
                                     <h3 id="teacher-stat-sakit" class="text-3xl font-black text-sky-600">0</h3>
                                     <p class="text-xs font-black uppercase tracking-wider text-sky-800 mt-1">SAKIT (JP)</p>
+                                    <p id="teacher-pct-sakit" class="text-[10px] font-bold text-sky-700/70 mt-0.5">0%</p>
                                 </div>
                                 <div class="glass-card rounded-2xl p-5 border-2 border-rose-300/80 bg-rose-50/30 text-center shadow-sm">
                                     <h3 id="teacher-stat-alpa" class="text-3xl font-black text-rose-600">0</h3>
                                     <p class="text-xs font-black uppercase tracking-wider text-rose-800 mt-1">ALPA (JP)</p>
+                                    <p id="teacher-pct-alpa" class="text-[10px] font-bold text-rose-700/70 mt-0.5">0%</p>
                                 </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 xl:grid-cols-5 gap-5">
+                                <!-- Grafik per mapel & kelas -->
+                                <div class="xl:col-span-3 xl:self-start glass-card rounded-2xl p-5 border border-slate-200 bg-white space-y-4">
+                                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 pb-3 border-b border-slate-100">
+                                        <div>
+                                            <h3 class="text-sm font-bold text-slate-800 flex items-center"><i class="fa-solid fa-chart-bar text-emerald-600 mr-2"></i> Kehadiran per Mapel &amp; Kelas</h3>
+                                            <p class="text-xs text-slate-500">Komposisi JP terjadwal · panjang batang = jumlah JP</p>
+                                        </div>
+                                        <select id="g-chart-kelas-sort" onchange="renderKelasChart()" class="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold bg-white focus:outline-none">
+                                            <option value="rendah">% Hadir terendah dulu</option>
+                                            <option value="tinggi">% Hadir tertinggi dulu</option>
+                                            <option value="nama">Nama (A–Z)</option>
+                                        </select>
+                                    </div>
+                                    <div class="flex flex-wrap gap-x-4 gap-y-1.5 text-[11px] font-semibold text-slate-600">
+                                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-[4px] bg-emerald-500"></span>Hadir</span>
+                                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-[4px] bg-amber-500"></span>Izin</span>
+                                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-[4px] bg-sky-500"></span>Sakit</span>
+                                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-[4px] bg-rose-600"></span>Alpa</span>
+                                        <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-[4px] bg-slate-200 border border-dashed border-slate-400"></span>Belum diisi</span>
+                                    </div>
+                                    <div id="g-chart-kelas" class="space-y-2.5 max-h-[30rem] overflow-y-auto custom-scrollbar pr-1"></div>
+                                </div>
+
+                                <div class="xl:col-span-2 space-y-5">
+                                    <div class="glass-card rounded-2xl p-5 border border-slate-200 bg-white space-y-4">
+                                        <div class="pb-3 border-b border-slate-100">
+                                            <h3 class="text-sm font-bold text-slate-800 flex items-center"><i class="fa-solid fa-layer-group text-emerald-600 mr-2"></i> Komposisi JP Saya</h3>
+                                            <p class="text-xs text-slate-500">Seluruh JP terjadwal pada rentang ini</p>
+                                        </div>
+                                        <div id="g-chart-komposisi" class="space-y-4"></div>
+                                    </div>
+                                    <div class="glass-card rounded-2xl p-5 border border-slate-200 bg-white space-y-3">
+                                        <div class="pb-3 border-b border-slate-100">
+                                            <h3 class="text-sm font-bold text-slate-800 flex items-center"><i class="fa-solid fa-chart-column text-emerald-600 mr-2"></i> Tren Kehadiran Saya</h3>
+                                            <p class="text-xs text-slate-500">% JP hadir dari JP terjadwal per hari mengajar</p>
+                                        </div>
+                                        <div id="g-chart-tren"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Jurnal yang belum diisi -->
+                            <div class="glass-card rounded-2xl p-5 border border-slate-200 bg-white space-y-4">
+                                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center pb-3 border-b border-slate-100 gap-2">
+                                    <div>
+                                        <h3 class="text-sm font-bold text-slate-800 flex items-center"><i class="fa-solid fa-circle-exclamation text-rose-500 mr-2"></i> Jurnal yang Belum Diisi</h3>
+                                        <p class="text-xs text-slate-500">Klik salah satu untuk langsung mengisinya</p>
+                                    </div>
+                                    <span id="g-belum-count" class="px-3 py-1 rounded-full text-xs font-bold bg-rose-100 text-rose-700">0 sesi</span>
+                                </div>
+                                <div id="g-belum-list" class="grid grid-cols-1 md:grid-cols-2 gap-2 max-h-80 overflow-y-auto custom-scrollbar pr-1"></div>
                             </div>
                         </div>
                     </section>
@@ -1128,7 +1193,7 @@
                 document.getElementById('rekap-guru-header-subtitle').textContent = 'Seluruh Guru | Laporan Lengkap';
                 document.getElementById('rekap-catatan-view-title').textContent = 'Rekap Catatan Guru';
             }
-            window.dashPreset = 'hari'; ['teacher-date-picker', 'dashboard-date-picker', 'dashboard-date-end', 'rekap-guru-date-start', 'rekap-guru-date-end', 'rekap-catatan-date-start', 'rekap-catatan-date-end', 'keaktifan-date-start', 'keaktifan-date-end'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+            window.dashPreset = isGuru ? 'bulan' : 'hari'; ['teacher-date-picker', 'dashboard-date-picker', 'dashboard-date-end', 'rekap-guru-date-start', 'rekap-guru-date-end', 'rekap-catatan-date-start', 'rekap-catatan-date-end', 'keaktifan-date-start', 'keaktifan-date-end'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
 
             window.populateClassPickers();
             window.navigateTo('dashboard');
@@ -1213,26 +1278,36 @@
         window.computeDashboard = function(start, end) {
             const today = window.todayStr();
             const lastDay = end < today ? end : today;          // tanggal mendatang belum wajib diisi
-            const schedules = window.dbStore.schedules || [];
-            const att = (window.dbStore.teacherAttendance || []).filter(a => a.date >= start && a.date <= end);
+            // Guru: hanya jadwal & jurnal miliknya sendiri
+            const nipGuru = window.currentUser && window.currentUser.role === 'guru' ? window.currentUser.nip : null;
+            const schedules = (window.dbStore.schedules || []).filter(s => !nipGuru || s.nip === nipGuru);
+            const att = (window.dbStore.teacherAttendance || []).filter(a => a.date >= start && a.date <= end && (!nipGuru || a.nip === nipGuru));
             const recByKey = new Map();
             att.forEach(a => { recByKey.set(`${a.date}|${a.scheduleId}`, a); recByKey.set(`${a.date}|${a.nip}|${a.mapel}|${a.kelas}`, a); });
 
             const teachers = new Map();
             const guru = nip => teachers.get(nip);
             schedules.forEach(s => { if (s.nip && !teachers.has(s.nip)) teachers.set(s.nip, { nip: s.nip, nama: s.namaGuru || s.nip, h: 0, i: 0, s: 0, a: 0, belumJP: 0, sesiWajib: 0, sesiIsi: 0, belumTgl: [] }); });
+            // Kelompok per mapel + kelas (dipakai grafik di dashboard guru)
+            const schById = new Map(schedules.map(s => [s.scheduleId, s]));
+            const kelasMap = new Map();
+            const kelasKey = (nip, mapel, kelas) => `${nip}|${mapel}|${kelas}`;
+            schedules.forEach(s => { const k = kelasKey(s.nip, s.namaMapel, s.kelas); if (!kelasMap.has(k)) kelasMap.set(k, { nama: `${s.namaMapel} · ${s.kelas}`, h: 0, i: 0, s: 0, a: 0, belumJP: 0, sesiWajib: 0, sesiIsi: 0, belumTgl: [] }); });
+            const grupOf = rec => { const s = schById.get(rec.scheduleId); return kelasMap.get(s ? kelasKey(s.nip, s.namaMapel, s.kelas) : kelasKey(rec.nip, rec.mapel, rec.kelas)); };
+            const missing = [];   // daftar sesi yang jurnalnya belum diisi
 
             // JP tercatat (dari jurnal yang sudah diisi)
             const dayMap = new Map();
             const tot = { h: 0, i: 0, s: 0, a: 0, belumJP: 0, jadwalJP: 0, sesiWajib: 0, sesiIsi: 0 };
             att.forEach(rec => {
-                const t = guru(rec.nip);
+                const t = guru(rec.nip), g = grupOf(rec);
                 const d = dayMap.get(rec.date) || { date: rec.date, hadir: 0, jadwal: 0, tercatat: 0 }; dayMap.set(rec.date, d);
                 Object.values(rec.jpStatuses || {}).forEach(st => {
                     const k = st === 'Hadir' ? 'h' : st === 'Izin' ? 'i' : st === 'Sakit' ? 's' : st === 'Alpa' ? 'a' : null;
                     if (!k) return;
                     tot[k]++; d.tercatat++; if (k === 'h') d.hadir++;
                     if (t) t[k]++;
+                    if (g) g[k]++;
                 });
             });
 
@@ -1245,15 +1320,20 @@
                 d.efektif = true;
                 schedules.filter(s => s.hari === dayName).forEach(s => {
                     const jp = Math.max(0, Math.min(s.endPeriod || 0, maxJP) - (s.startPeriod || 1) + 1);
-                    const t = guru(s.nip);
-                    d.jadwal += jp; tot.jadwalJP += jp; tot.sesiWajib++; if (t) t.sesiWajib++;
+                    const t = guru(s.nip), g = kelasMap.get(kelasKey(s.nip, s.namaMapel, s.kelas));
+                    d.jadwal += jp; tot.jadwalJP += jp; tot.sesiWajib++; if (t) t.sesiWajib++; if (g) g.sesiWajib++;
                     const filled = recByKey.has(`${ds}|${s.scheduleId}`) || recByKey.has(`${ds}|${s.nip}|${s.namaMapel}|${s.kelas}`);
-                    if (filled) { tot.sesiIsi++; if (t) t.sesiIsi++; }
-                    else { tot.belumJP += jp; if (t) { t.belumJP += jp; if (!t.belumTgl.includes(ds)) t.belumTgl.push(ds); } }
+                    if (filled) { tot.sesiIsi++; if (t) t.sesiIsi++; if (g) g.sesiIsi++; }
+                    else {
+                        tot.belumJP += jp;
+                        if (t) { t.belumJP += jp; if (!t.belumTgl.includes(ds)) t.belumTgl.push(ds); }
+                        if (g) g.belumJP += jp;
+                        missing.push({ date: ds, hari: dayName, nip: s.nip, mapel: s.namaMapel, kelas: s.kelas, jam: s.jamKeDisplay || '' });
+                    }
                 });
             }
             const days = Array.from(dayMap.values()).filter(d => d.efektif || d.tercatat > 0).sort((x, y) => x.date < y.date ? -1 : 1);
-            return { teachers: Array.from(teachers.values()), days, tot, lastDay };
+            return { teachers: Array.from(teachers.values()), kelas: Array.from(kelasMap.values()), missing, days, tot, lastDay };
         };
 
         // ---------- Tooltip grafik (hover di laptop, sentuh di HP) ----------
@@ -1292,12 +1372,20 @@
         };
 
         window.renderGuruChart = function() {
-            const body = document.getElementById('chart-guru-body'); const data = window.lastDashData;
-            if (!body || !data) return;
-            const sort = document.getElementById('chart-guru-sort')?.value || 'rendah';
-            const rows = data.teachers.map(t => { const total = t.h + t.i + t.s + t.a + t.belumJP; return Object.assign({}, t, { total, pHadir: window.pct(t.h, total) }); });
+            if (window.lastDashData) window.renderBarRows('chart-guru-body', 'chart-guru-sort', window.lastDashData.teachers, 'Belum ada data jadwal guru.');
+        };
+        // Dashboard guru: batang per mapel & kelas
+        window.renderKelasChart = function() {
+            if (window.lastDashData) window.renderBarRows('g-chart-kelas', 'g-chart-kelas-sort', window.lastDashData.kelas, 'Belum ada jadwal mengajar.');
+        };
+        // Baris batang bertumpuk (dipakai grafik per guru & per kelas)
+        window.renderBarRows = function(bodyId, sortId, items, kosong) {
+            const body = document.getElementById(bodyId);
+            if (!body) return;
+            const sort = document.getElementById(sortId)?.value || 'rendah';
+            const rows = items.map(t => { const total = t.h + t.i + t.s + t.a + t.belumJP; return Object.assign({}, t, { total, pHadir: window.pct(t.h, total) }); });
             rows.sort((x, y) => sort === 'nama' ? x.nama.localeCompare(y.nama) : sort === 'tinggi' ? (y.pHadir - x.pHadir || x.nama.localeCompare(y.nama)) : (x.pHadir - y.pHadir || x.nama.localeCompare(y.nama)));
-            if (!rows.length) { body.innerHTML = `<p class="text-xs text-slate-400 italic py-6 text-center">Belum ada data jadwal guru.</p>`; return; }
+            if (!rows.length) { body.innerHTML = `<p class="text-xs text-slate-400 italic py-6 text-center">${kosong}</p>`; return; }
             const maxTotal = Math.max(1, ...rows.map(r => r.total));
             body.innerHTML = rows.map(r => {
                 const lebar = Math.max(6, Math.round(r.total / maxTotal * 100));   // panjang batang ~ beban JP guru
@@ -1309,15 +1397,15 @@
             }).join('');
         };
 
-        window.renderKomposisi = function(data) {
-            const el = document.getElementById('chart-komposisi'); if (!el) return;
+        window.renderKomposisi = function(data, elId, judul) {
+            const el = document.getElementById(elId || 'chart-komposisi'); if (!el) return;
             const t = data.tot, total = t.h + t.i + t.s + t.a + t.belumJP;
-            el.innerHTML = `<div data-tip="${window.esc(window.tipRincian('Semua guru', t))}">${window.stackedBar(t, 'h-7')}</div>
+            el.innerHTML = `<div data-tip="${window.esc(window.tipRincian(judul || 'Semua guru', t))}">${window.stackedBar(t, 'h-7')}</div>
                 <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-2 2xl:grid-cols-3 gap-2">${window.STATUS_SERIES.map(s => `<div class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 border border-slate-100"><span class="w-2.5 h-8 rounded-full ${s.cls}"></span><div><p class="text-sm font-black text-slate-800 leading-none">${t[s.k]} <span class="text-[10px] font-bold text-slate-400">JP</span></p><p class="text-[10px] font-semibold text-slate-500 mt-0.5">${s.label} · ${window.pct(t[s.k], total)}%</p></div></div>`).join('')}</div>`;
         };
 
-        window.renderTren = function(data) {
-            const el = document.getElementById('chart-tren'); if (!el) return;
+        window.renderTren = function(data, elId) {
+            const el = document.getElementById(elId || 'chart-tren'); if (!el) return;
             // Hanya hari efektif yang memang ada jadwal / jurnalnya
             let days = data.days.filter(d => d.efektif && (d.jadwal > 0 || d.tercatat > 0));
             // Rentang panjang (> 6 minggu): gabung per minggu (Senin–Minggu) agar tren mudah dibaca
@@ -1326,7 +1414,7 @@
                 const wk = new Map();
                 days.forEach(d => {
                     const p = window.parseDate(d.date), senin = window.fmtDate(new Date(p.getFullYear(), p.getMonth(), p.getDate() - ((p.getDay() + 6) % 7)));
-                    const w = wk.get(senin) || { date: senin, akhir: d.date, hadir: 0, jadwal: 0, tercatat: 0, hari: 0, efektif: true };
+                    const w = wk.get(senin) || { date: d.date, akhir: d.date, hadir: 0, jadwal: 0, tercatat: 0, hari: 0, efektif: true };   // date = hari pertama dalam rentang
                     w.hadir += d.hadir; w.jadwal += d.jadwal; w.tercatat += d.tercatat; w.hari++; w.akhir = d.date; wk.set(senin, w);
                 });
                 days = Array.from(wk.values());
@@ -1367,42 +1455,39 @@
             }).join('') : `<span class="text-xs text-slate-400 font-medium italic">${kosong || 'Semua guru telah mengisi jurnal.'}</span>`;
         };
 
+        // Dashboard guru: daftar sesi yang jurnalnya belum diisi
+        window.renderBelumGuru = function(data) {
+            const el = document.getElementById('g-belum-list'); if (!el) return;
+            const list = data.missing.slice().sort((x, y) => x.date < y.date ? 1 : x.date > y.date ? -1 : 0);   // terbaru dulu
+            document.getElementById('g-belum-count').textContent = `${list.length} sesi`;
+            if (!list.length) {
+                el.innerHTML = `<div class="md:col-span-2 p-6 text-center rounded-xl bg-emerald-50 border border-emerald-100"><i class="fa-solid fa-circle-check text-2xl text-emerald-500 mb-1"></i><p class="text-xs font-bold text-emerald-800">${data.tot.sesiWajib ? 'Semua jurnal pada rentang ini sudah diisi. Terima kasih!' : 'Tidak ada jadwal mengajar pada rentang ini.'}</p></div>`;
+                return;
+            }
+            el.innerHTML = list.map(m => `<button type="button" data-nip="${window.esc(m.nip)}" data-tgl="${m.date}" onclick="window.openJurnalGuru(this.dataset.nip, this.dataset.tgl)" class="w-full text-left p-3 bg-rose-50 hover:bg-rose-100 border border-rose-100 hover:border-rose-300 rounded-xl flex items-center gap-3 transition-colors active:scale-[0.99]">
+                    <div class="w-11 shrink-0 text-center rounded-lg bg-white border border-rose-200 py-1"><p class="text-[9px] font-bold uppercase text-rose-500 leading-none">${window.esc(m.hari.slice(0, 3))}</p><p class="text-base font-black text-rose-700 leading-tight">${window.parseDate(m.date).getDate()}</p></div>
+                    <div class="min-w-0 flex-1"><p class="text-xs font-bold text-slate-800 truncate">${window.esc(m.mapel)} · ${window.esc(m.kelas)}</p><p class="text-[10px] font-semibold text-slate-500">${window.esc(window.formatTglPanjang(m.date))}${m.jam ? ' · ' + window.esc(m.jam) : ''}</p></div>
+                    <span class="shrink-0 text-[10px] font-bold text-rose-600 flex items-center gap-1">Isi <i class="fa-solid fa-chevron-right"></i></span>
+                </button>`).join('');
+        };
+
         window.renderDashboardView = async function() {
             const startEl = document.getElementById('dashboard-date-picker'), endEl = document.getElementById('dashboard-date-end');
             if (!startEl) return;
             const role = window.currentUser ? window.currentUser.role : 'admin';
+            const isGuru = role === 'guru';
 
-            if (role === 'guru') {
-                document.getElementById('admin-dashboard-stats').classList.add('hidden');
-                document.getElementById('teacher-dashboard-stats').classList.remove('hidden');
-                document.getElementById('dashboard-date-controls').classList.add('hidden');
-                document.getElementById('current-date-display').classList.add('hidden');
-                const seq = window.nextSeq('dashboard');
-                await window.ensureAttendance(window.monthStartStr(), window.todayStr());
-                if (!window.isLatestSeq('dashboard', seq)) return;
-                const nip = window.currentUser.nip;
-                document.getElementById('teacher-dash-name').textContent = window.currentUser.name;
-                document.getElementById('teacher-dash-nip').textContent = `NIP: ${nip}`;
-                let h = 0, i = 0, s = 0, a = 0;
-                const bulanAwal = window.monthStartStr(), hariIni = window.todayStr();
-                (window.dbStore.teacherAttendance || []).filter(att => att.nip === nip && att.date >= bulanAwal && att.date <= hariIni).forEach(rec => {
-                    Object.values(rec.jpStatuses || {}).forEach(st => { if (st === 'Hadir') h++; else if (st === 'Izin') i++; else if (st === 'Sakit') s++; else if (st === 'Alpa') a++; });
-                });
-                const total = h + i + s + a;
-                document.getElementById('teacher-dash-percent').textContent = `${window.pct(h, total)}%`;
-                document.getElementById('teacher-stat-hadir').textContent = h;
-                document.getElementById('teacher-stat-izin').textContent = i;
-                document.getElementById('teacher-stat-sakit').textContent = s;
-                document.getElementById('teacher-stat-alpa').textContent = a;
-                return;
-            }
-
-            // ---- Admin: ringkasan untuk rentang tanggal ----
-            document.getElementById('admin-dashboard-stats').classList.remove('hidden');
-            document.getElementById('teacher-dashboard-stats').classList.add('hidden');
+            document.getElementById('admin-dashboard-stats').classList.toggle('hidden', isGuru);
+            document.getElementById('teacher-dashboard-stats').classList.toggle('hidden', !isGuru);
             document.getElementById('dashboard-date-controls').classList.remove('hidden');
             document.getElementById('current-date-display').classList.remove('hidden');
-            if (!startEl.value || !endEl.value) { const r = window.presetRange(window.dashPreset || 'hari'); startEl.value = startEl.value || r.start; endEl.value = endEl.value || r.end; }
+            if (isGuru) {
+                document.getElementById('teacher-dash-name').textContent = window.currentUser.name;
+                document.getElementById('teacher-dash-nip').textContent = `NIP: ${window.currentUser.nip}`;
+            }
+
+            // ---- Rentang tanggal (sama untuk admin & guru) ----
+            if (!startEl.value || !endEl.value) { const r = window.presetRange(window.dashPreset || (isGuru ? 'bulan' : 'hari')); startEl.value = startEl.value || r.start; endEl.value = endEl.value || r.end; }
             if (startEl.value > endEl.value) { const tmp = startEl.value; startEl.value = endEl.value; endEl.value = tmp; }
             window.highlightPreset();
             const start = startEl.value, end = endEl.value;
@@ -1417,6 +1502,7 @@
             }
             errBox.classList.add('hidden');
 
+            // Guru hanya mengambil jurnal miliknya (lihat ensureAttendance)
             const seq = window.nextSeq('dashboard');
             const loaded = await window.ensureAttendance(start, end);
             if (!window.isLatestSeq('dashboard', seq)) return;
@@ -1425,6 +1511,22 @@
             const data = window.computeDashboard(start, end);
             window.lastDashData = data;
             const t = data.tot, tercatat = t.h + t.i + t.s + t.a;
+
+            if (isGuru) {
+                document.getElementById('teacher-dash-percent').textContent = `${window.pct(t.h, tercatat)}%`;
+                document.getElementById('g-jurnal-pct').textContent = `${window.pct(t.sesiIsi, t.sesiWajib)}%`;
+                [['hadir', 'h'], ['izin', 'i'], ['sakit', 's'], ['alpa', 'a']].forEach(([id, k]) => {
+                    document.getElementById(`teacher-stat-${id}`).textContent = t[k];
+                    document.getElementById(`teacher-pct-${id}`).textContent = `${window.pct(t[k], tercatat)}% dari JP yang diisi`;
+                });
+                window.renderKelasChart();
+                window.renderKomposisi(data, 'g-chart-komposisi', 'JP saya');
+                window.renderTren(data, 'g-chart-tren');
+                window.renderBelumGuru(data);
+                return;
+            }
+
+            // ---- Admin ----
             document.getElementById('stat-total-guru').textContent = data.teachers.length;
             document.getElementById('stat-guru-hadir-pct').textContent = `${window.pct(t.h, tercatat)}%`;
             document.getElementById('stat-hadir-sub').textContent = `${t.h} hadir dari ${tercatat} JP yang diisi`;
