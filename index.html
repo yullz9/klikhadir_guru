@@ -965,7 +965,12 @@
             window.closeModal('modal-mobile-more'); 
 
             if (viewId === 'dashboard') window.renderDashboardView();
-            else if (viewId === 'absensi-guru') window.renderTeacherAttendanceTable();
+            else if (viewId === 'absensi-guru') {
+                // Dibuka dari menu: hapus filter NIP sisa klik di dashboard
+                if (!window.keepJurnalFilter) { const si = document.getElementById('teacher-search-input'); if (si) si.value = ''; }
+                window.keepJurnalFilter = false;
+                window.renderTeacherAttendanceTable();
+            }
             else if (viewId === 'master-jadwal') window.renderJadwalTable();
             else if (viewId === 'rekap-laporan') window.switchRekapTab('presensi');
             else if (viewId === 'input-jp') window.renderInputJPView();
@@ -1087,6 +1092,16 @@
             });
         };
 
+        // Dari kartu "Guru Belum Isi Jurnal": buka Jurnal Mengajar pada tanggal dashboard, khusus guru tsb
+        window.openJurnalGuru = function(nip) {
+            const tanggal = document.getElementById('dashboard-date-picker')?.value || window.todayStr();
+            document.getElementById('teacher-date-picker').value = tanggal;
+            document.getElementById('teacher-class-picker').value = '';
+            document.getElementById('teacher-search-input').value = nip;
+            window.keepJurnalFilter = true;
+            window.navigateTo('absensi-guru');
+        };
+
         window.setDashboardToday = function() {
             const datePicker = document.getElementById('dashboard-date-picker');
             if (datePicker) { datePicker.value = window.todayStr(); window.renderDashboardView(); }
@@ -1150,7 +1165,7 @@
                 document.getElementById('count-guru-unchecked').textContent = gBelum.length;
                 
                 document.getElementById('list-guru-checked').innerHTML = gSudah.length > 0 ? gSudah.map(g => `<div class="p-2.5 bg-emerald-50 border border-emerald-100 rounded-xl text-emerald-900 font-bold text-xs flex justify-between items-center shadow-sm"><span>${esc(g.nama)}</span><span class="font-mono text-[10px] text-emerald-700 bg-emerald-100/50 px-2 py-0.5 rounded-md">${esc(g.nip)}</span></div>`).join('') : `<span class="text-xs text-slate-400 font-medium italic">Belum ada guru yang mengisi.</span>`;
-                document.getElementById('list-guru-unchecked').innerHTML = gBelum.length > 0 ? gBelum.map(g => `<div class="p-2.5 bg-rose-50 border border-rose-100 rounded-xl text-rose-900 font-bold text-xs flex justify-between items-center shadow-sm"><span>${esc(g.nama)}</span><span class="font-mono text-[10px] text-rose-700 bg-rose-100/50 px-2 py-0.5 rounded-md">${esc(g.nip)}</span></div>`).join('') : `<span class="text-xs text-slate-400 font-medium italic">${isLibur ? 'Hari libur / tidak efektif.' : teacherMap.size === 0 ? 'Tidak ada jadwal mengajar pada hari ini.' : 'Semua guru telah mengisi jurnal.'}</span>`;
+                document.getElementById('list-guru-unchecked').innerHTML = gBelum.length > 0 ? gBelum.map(g => `<button type="button" data-nip="${esc(g.nip)}" onclick="window.openJurnalGuru(this.dataset.nip)" title="Buka jurnal mengajar ${esc(g.nama)}" class="w-full text-left p-2.5 bg-rose-50 hover:bg-rose-100 border border-rose-100 hover:border-rose-300 rounded-xl text-rose-900 font-bold text-xs flex justify-between items-center gap-2 shadow-sm transition-colors cursor-pointer active:scale-[0.99]"><span>${esc(g.nama)}</span><span class="flex items-center gap-2 shrink-0"><span class="font-mono text-[10px] text-rose-700 bg-rose-100/50 px-2 py-0.5 rounded-md">${esc(g.nip)}</span><i class="fa-solid fa-chevron-right text-[10px] text-rose-400"></i></span></button>`).join('') : `<span class="text-xs text-slate-400 font-medium italic">${isLibur ? 'Hari libur / tidak efektif.' : teacherMap.size === 0 ? 'Tidak ada jadwal mengajar pada hari ini.' : 'Semua guru telah mengisi jurnal.'}</span>`;
                 
             } else if (role === 'guru') {
                 document.getElementById('admin-dashboard-stats').classList.add('hidden');
@@ -1249,7 +1264,9 @@
             const existingTAttMap = new Map();
             (window.dbStore.teacherAttendance || []).forEach(t => { if (t.date === dateStr) existingTAttMap.set(`${t.nip}_${t.scheduleId || t.mapel}`, t); });
 
-            const bannerTitle = window.currentUser?.role === 'guru' ? "Jurnal Mengajar Anda" : (selectedClass ? `Kelas ${selectedClass}` : `Seluruh Kelas`);
+            // Kalau hasil pencarian hanya satu guru (mis. dibuka dari dashboard), tampilkan namanya
+            const satuGuru = searchVal && new Set(filteredSchedules.map(s => s.nip)).size === 1;
+            const bannerTitle = window.currentUser?.role === 'guru' ? "Jurnal Mengajar Anda" : satuGuru ? `Jurnal ${window.esc(filteredSchedules[0].namaGuru)}` : (selectedClass ? `Kelas ${window.esc(selectedClass)}` : `Seluruh Kelas`);
             
             let jpTableHeaders = '';
             for (let jp = 1; jp <= maxJP; jp++) jpTableHeaders += `<th class="p-3 text-center text-[10px] font-bold text-slate-500 uppercase tracking-wider">JP ${jp}</th>`;
