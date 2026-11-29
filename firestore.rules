@@ -15,9 +15,10 @@ service cloud.firestore {
       return signedIn() && request.auth.token.email.lower() in ['admin@klikhadir.com'];
     }
 
-    // Akun guru memakai email <NIP>@guru.klikhadirguru.firebaseapp.com
+    // Akun guru memakai email <NIP>@guru.klikhadirguru.firebaseapp.com,
+    // atau <NIP>+r1@..., <NIP>+r2@... setelah password di-reset Admin
     function myNip() {
-      return request.auth.token.email.lower().split('@')[0];
+      return request.auth.token.email.lower().split('@')[0].split('[+]')[0];
     }
 
     function akunGuru() {
@@ -27,7 +28,7 @@ service cloud.firestore {
     // Guru sah = akunnya dibuat Admin (ada dokumen guruAkun dengan uid yang sama)
     function isGuru() {
       return signedIn()
-        && request.auth.token.email.lower().matches('^[0-9a-z._-]+@guru[.]klikhadirguru[.]firebaseapp[.]com$')
+        && request.auth.token.email.lower().matches('^[0-9a-z._-]+([+]r[0-9]+)?@guru[.]klikhadirguru[.]firebaseapp[.]com$')
         && exists(akunGuru())
         && get(akunGuru()).data.uid == request.auth.uid;
     }
@@ -70,6 +71,13 @@ service cloud.firestore {
         || (signedIn() && nip == myNip() && resource.data.uid == request.auth.uid
             && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['sudahGanti', 'diganti'])
             && request.resource.data.sudahGanti == true);
+    }
+
+    // ---- Versi akun login per NIP (hanya berisi angka versi, dibaca sebelum guru login) ----
+    match /akunLogin/{nip} {
+      allow get: if true;
+      allow list: if false;
+      allow write: if isAdmin();
     }
 
     // Selain yang tertulis di atas: tertutup

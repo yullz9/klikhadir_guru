@@ -194,7 +194,8 @@
                             </div>
                         </div>
 
-                        <div id="dash-range-error" class="hidden p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold"></div>
+                        <div id="index-warning" class="hidden p-4 rounded-2xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-semibold"></div>
+                        <div id="dash-range-error"class="hidden p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold"></div>
 
                         <!-- Admin Stats -->
                         <div id="admin-dashboard-stats" class="hidden space-y-6">
@@ -689,7 +690,7 @@
     <div id="modal-ganti-password" class="fixed inset-0 z-[60] flex items-center justify-center bg-slate-900/60 backdrop-blur-sm hidden p-4"><div class="bg-white rounded-2xl p-6 max-w-sm w-full shadow-2xl space-y-4"><div class="flex justify-between items-center pb-3 border-b border-slate-100"><h3 class="text-sm font-extrabold text-slate-800"><i class="fa-solid fa-key text-blue-600 mr-1.5"></i> Ganti Password</h3><button id="btn-close-ganti-password" onclick="closeModal('modal-ganti-password')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button></div><p id="ganti-password-info" class="hidden text-[11px] font-semibold text-amber-800 bg-amber-50 border border-amber-200 p-3 rounded-xl leading-relaxed">Ini login pertama Anda. Demi keamanan, ganti dulu password awal dari Admin sebelum melanjutkan.</p><form onsubmit="submitGantiPassword(event)" class="space-y-3"><div><label class="block text-xs font-bold text-slate-700 mb-1">Password Lama</label><input type="password" id="gp-lama" required autocomplete="current-password" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></div><div><label class="block text-xs font-bold text-slate-700 mb-1">Password Baru (min. 8 karakter)</label><input type="password" id="gp-baru" required minlength="8" autocomplete="new-password" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></div><div><label class="block text-xs font-bold text-slate-700 mb-1">Ulangi Password Baru</label><input type="password" id="gp-ulang" required minlength="8" autocomplete="new-password" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white"></div><div id="ganti-password-alert" class="hidden p-2.5 rounded-xl bg-red-50 text-red-600 text-[11px] font-semibold border border-red-100"></div><div class="flex gap-2 pt-1 justify-end"><button type="button" id="btn-batal-ganti-password" onclick="closeModal('modal-ganti-password')" class="px-4 py-2 bg-slate-100 text-slate-600 font-bold rounded-xl text-xs">Batal</button><button type="submit" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-xl text-xs shadow-md">Simpan Password</button></div></form></div></div>
 
     <!-- MODAL 8: Buat Akun Login Guru (Admin) -->
-    <div id="modal-akun-guru" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm hidden p-4"><div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4"><div class="flex justify-between items-center pb-3 border-b border-slate-100"><h3 class="text-sm font-extrabold text-slate-800"><i class="fa-solid fa-user-lock text-amber-500 mr-1.5"></i> Buat Akun Login Guru</h3><button onclick="closeModal('modal-akun-guru')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button></div><p class="text-[11px] text-slate-500 leading-relaxed">Membuat akun untuk setiap NIP di <strong>Data Jadwal</strong> yang belum punya akun. Guru login dengan <strong>NIP + password awal</strong> di bawah, lalu <strong>wajib menggantinya</strong> saat login pertama. Aman diklik berulang kali; guru yang sudah punya akun dilewati.</p><div><label class="block text-xs font-bold text-slate-700 mb-1">Password Awal (min. 8 karakter)</label><input type="text" id="akun-guru-password" autocomplete="off" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white"></div><div id="akun-guru-progress" class="hidden text-[11px] font-mono bg-slate-50 border border-slate-200 p-3 rounded-xl max-h-48 overflow-y-auto leading-relaxed"></div><div class="flex gap-2 justify-end"><button type="button" onclick="closeModal('modal-akun-guru')" class="px-4 py-2 bg-slate-100 text-slate-600 font-bold rounded-xl text-xs">Tutup</button><button type="button" onclick="submitBuatAkunGuru()" class="px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl text-xs shadow-md">Buat Akun</button></div></div></div>
+    <div id="modal-akun-guru" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm hidden p-4"><div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4"><div class="flex justify-between items-center pb-3 border-b border-slate-100"><h3 class="text-sm font-extrabold text-slate-800"><i class="fa-solid fa-user-lock text-amber-500 mr-1.5"></i> Akun Login Guru</h3><button onclick="closeModal('modal-akun-guru')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button></div><p class="text-[11px] text-slate-500 leading-relaxed">Membuat akun untuk setiap NIP di <strong>Data Jadwal</strong> yang belum punya akun. Guru login dengan <strong>NIP + password awal</strong> di bawah, lalu <strong>wajib menggantinya</strong> saat login pertama. Aman diklik berulang kali; guru yang sudah punya akun dilewati.</p><div><label class="block text-xs font-bold text-slate-700 mb-1">Password Awal (min. 8 karakter)</label><div class="flex gap-2"><input type="text" id="akun-guru-password" autocomplete="off" placeholder="Password awal untuk guru baru" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white"><button type="button" onclick="submitBuatAkunGuru()" class="shrink-0 px-4 py-2 bg-amber-500 hover:bg-amber-600 text-white font-bold rounded-xl text-xs shadow-md">Buat Akun</button></div></div><div class="pt-3 mt-1 border-t border-slate-100 space-y-2"><h4 class="text-xs font-extrabold text-slate-800"><i class="fa-solid fa-key text-rose-500 mr-1"></i> Reset Password Guru yang Lupa</h4><p class="text-[11px] text-slate-500 leading-relaxed">Password lama langsung tidak berlaku. Guru login dengan NIP + password baru ini, lalu wajib menggantinya.</p><select id="reset-guru-nip" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-rose-400 bg-white"></select><div class="flex gap-2"><input type="text" id="reset-guru-password" autocomplete="off" placeholder="Password baru (min. 8 karakter)" class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-rose-400 bg-white"><button type="button" onclick="submitResetPasswordGuru()" class="shrink-0 px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl text-xs shadow-md">Reset</button></div></div><div id="akun-guru-progress" class="hidden text-[11px] font-mono bg-slate-50 border border-slate-200 p-3 rounded-xl max-h-48 overflow-y-auto leading-relaxed"></div><div class="flex gap-2 justify-end"><button type="button" onclick="closeModal('modal-akun-guru')" class="px-4 py-2 bg-slate-100 text-slate-600 font-bold rounded-xl text-xs">Tutup</button></div></div></div>
 
     <script>
         // =========================================================================
@@ -756,8 +757,14 @@
         // Akun guru memakai email buatan dari NIP, contoh: 198001012005011001@guru.klikhadirguru.firebaseapp.com
         window.GURU_EMAIL_DOMAIN = 'guru.klikhadirguru.firebaseapp.com';
         window.NIP_PATTERN = /^[0-9A-Za-z._-]+$/;
-        window.nipToEmail = function(nip) { return `${String(nip).trim().toLowerCase()}@${window.GURU_EMAIL_DOMAIN}`; };
-        window.emailToNip = function(email) { const e = String(email || '').toLowerCase(); return e.endsWith('@' + window.GURU_EMAIL_DOMAIN) ? e.split('@')[0] : null; };
+        // Setelah Admin me-reset password, guru mendapat akun versi baru: NIP+r1@..., NIP+r2@..., dst.
+        // Versi aktif tiap NIP disimpan di koleksi akunLogin/{NIP} (hanya berisi angka versi).
+        window.nipToEmail = function(nip, versi) { return `${String(nip).trim().toLowerCase()}${versi ? '+r' + versi : ''}@${window.GURU_EMAIL_DOMAIN}`; };
+        window.emailToNip = function(email) { const e = String(email || '').toLowerCase(); return e.endsWith('@' + window.GURU_EMAIL_DOMAIN) ? e.split('@')[0].split('+')[0] : null; };
+        window.getVersiLogin = async function(nip) {
+            try { const d = await window.db.collection('akunLogin').doc(String(nip).toLowerCase()).get(); return d.exists ? (parseInt(d.data().v) || 0) : 0; }
+            catch (err) { console.warn('akunLogin tidak bisa dibaca, memakai versi 0', err); return 0; }
+        };
         window.isAdminEmail = function(email) { return window.ADMIN_EMAILS.includes(String(email || '').toLowerCase()); };
         window.emptyDbStore = function() { return { schedules: [], calendarEvents: [], settings: {}, jpConfig: {}, teacherAttendance: [] }; };
 
@@ -799,6 +806,7 @@
                     if (!settingsDoc.exists) await window.runAutoSetupInjection();
                     await window.loadAllDataFromFirebase('admin');
                     window.enterApp({ role: 'admin', name: email, email: email });
+                    window.checkIndexAdmin();
                 } else if (nip) {
                     window.showLoader('Memuat data guru...');
                     const akunDoc = await window.db.collection('guruAkun').doc(nip).get();
@@ -878,21 +886,50 @@
             if (start > end) { const t = start; start = end; end = t; }
             if (window.attLoadedRanges.some(r => r.start <= start && r.end >= end)) return true;
             window.showLoader('Mengambil data jurnal...');
-            try {
-                let q = window.db.collection('teacherAttendance');
-                if (window.currentUser && window.currentUser.role === 'guru') q = q.where('nip', '==', window.currentUser.nip);
-                const snap = await q.where('date', '>=', start).where('date', '<=', end).get();
+            const isGuru = window.currentUser && window.currentUser.role === 'guru';
+            const merge = (snap) => {
                 const map = new Map((window.dbStore.teacherAttendance || []).map(t => [t.tAttId, t]));
                 snap.docs.forEach(d => { const x = d.data(); x.tAttId = x.tAttId || d.id; map.set(x.tAttId, x); });
                 window.dbStore.teacherAttendance = Array.from(map.values());
+            };
+            try {
+                let q = window.db.collection('teacherAttendance');
+                if (isGuru) q = q.where('nip', '==', window.currentUser.nip);
+                merge(await q.where('date', '>=', start).where('date', '<=', end).get());
                 window.attLoadedRanges.push({ start: start, end: end });
                 return true;
             } catch (err) {
+                // Index (nip + date) belum dibuat Admin: guru tetap bisa melihat datanya dengan
+                // cara cadangan, yaitu mengambil seluruh jurnal miliknya sekali saja di sesi ini.
+                if (err.code === 'failed-precondition' && isGuru) {
+                    console.warn('Index nip+date belum ada, memakai cara cadangan.', err.message);
+                    try {
+                        merge(await window.db.collection('teacherAttendance').where('nip', '==', window.currentUser.nip).get());
+                        window.attLoadedRanges.push({ start: '0000-00-00', end: '9999-99-99' });
+                        return true;
+                    } catch (err2) { console.error(err2); alert('Gagal mengambil data jurnal: ' + err2.message); return false; }
+                }
                 console.error(err);
-                if (err.code === 'failed-precondition') alert('Database perlu "index" tambahan agar data bisa diambil. Admin: ikuti langkah Index di PANDUAN_KEAMANAN.md.');
-                else alert('Gagal mengambil data jurnal: ' + err.message);
+                alert('Gagal mengambil data jurnal: ' + err.message);
                 return false;
             } finally { window.hideLoader(); }
+        };
+
+        // Admin: cek apakah index (nip + date) untuk jurnal guru sudah dibuat. Kalau belum,
+        // tampilkan pengingat berisi tautan langsung dari Firebase untuk membuatnya.
+        window.checkIndexAdmin = async function() {
+            const box = document.getElementById('index-warning');
+            if (!box || window.IS_PREVIEW || !window.db) return;
+            try {
+                await window.db.collection('teacherAttendance').where('nip', '==', '__cek_index__').where('date', '>=', '9999-12-31').limit(1).get();
+                box.classList.add('hidden');
+            } catch (err) {
+                if (err.code !== 'failed-precondition') return;
+                const m = String(err.message || '').match(/https:\/\/console\.firebase\.google\.com\/[^\s"'<>]+/);
+                const link = m ? m[0].replace(/[.,)]+$/, '') : 'https://console.firebase.google.com/project/' + window.firebaseConfig.projectId + '/firestore/indexes';
+                box.innerHTML = `<div class="flex flex-col sm:flex-row sm:items-center gap-3"><i class="fa-solid fa-triangle-exclamation text-xl text-amber-500"></i><div class="flex-1"><p class="font-extrabold text-sm">Index database untuk jurnal guru belum dibuat</p><p class="font-medium mt-0.5">Tanpa index ini, dashboard guru tetap jalan tetapi lebih lambat dan boros kuota. Klik tombol di samping (login Firebase Console), lalu tekan <strong>Create/Save</strong> dan tunggu ± 5 menit sampai statusnya <strong>Enabled</strong>.</p></div><a href="${window.esc(link)}" target="_blank" rel="noopener" class="shrink-0 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-xs text-center shadow-sm">Buat Index Sekarang</a></div>`;
+                box.classList.remove('hidden');
+            }
         };
 
         // Mencegah hasil lama menimpa hasil baru saat tanggal diganti cepat-cepat
@@ -951,7 +988,9 @@
             if (window.IS_PREVIEW) return window.previewLogin('guru', nip);
             if (!window.auth) return window.showAlert('auth-alert', 'Sistem belum terhubung. Muat ulang halaman.');
             window.showLoader('Memeriksa akun guru...');
-            window.auth.signInWithEmailAndPassword(window.nipToEmail(nip), pass).catch(err => { window.hideLoader(); window.showAlert('auth-alert', window.authErrorText(err)); });
+            window.getVersiLogin(nip)
+                .then(versi => window.auth.signInWithEmailAndPassword(window.nipToEmail(nip, versi), pass))
+                .catch(err => { window.hideLoader(); window.showAlert('auth-alert', window.authErrorText(err)); });
         };
 
         window.handleAdminLogin = function(e) {
@@ -1013,8 +1052,41 @@
         // ---------- Buat akun login guru (admin) ----------
         window.openModalAkunGuru = function() {
             document.getElementById('akun-guru-password').value = '';
+            document.getElementById('reset-guru-password').value = '';
             const log = document.getElementById('akun-guru-progress'); log.innerHTML = ''; log.classList.add('hidden');
+            // Isi pilihan guru untuk reset password
+            const sel = document.getElementById('reset-guru-nip');
+            const guruMap = new Map();
+            (window.dbStore.schedules || []).forEach(s => { if (s.nip && !guruMap.has(s.nip)) guruMap.set(s.nip, s.namaGuru || s.nip); });
+            sel.innerHTML = '<option value="">— Pilih guru —</option>' + Array.from(guruMap).sort((a, b) => a[1].localeCompare(b[1])).map(([nip, nama]) => `<option value="${window.esc(nip)}">${window.esc(nama)} (${window.esc(nip)})</option>`).join('');
             document.getElementById('modal-akun-guru').classList.remove('hidden');
+        };
+
+        // Akun dibuat lewat aplikasi Firebase kedua supaya login Admin tidak tergantikan
+        window.getHelperAuth = async function() {
+            const helper = firebase.apps.find(a => a.name === 'pembuat-akun') || firebase.initializeApp(window.firebaseConfig, 'pembuat-akun');
+            const helperAuth = helper.auth();
+            await helperAuth.setPersistence(firebase.auth.Auth.Persistence.NONE);
+            return helperAuth;
+        };
+
+        // Buat akun login guru mulai dari versi tertentu. Kalau email versi itu sudah terpakai
+        // (akun lama / sisa reset), otomatis mencoba versi berikutnya. Mengembalikan versi yang dipakai.
+        window.buatAkunVersiBaru = async function(helperAuth, nip, nama, pass, mulaiVersi) {
+            for (let v = mulaiVersi; v < mulaiVersi + 10; v++) {
+                try {
+                    const cred = await helperAuth.createUserWithEmailAndPassword(window.nipToEmail(nip, v), pass);
+                    const batch = window.db.batch();
+                    batch.set(window.db.collection('guruAkun').doc(nip), { nip: nip, nama: nama, uid: cred.user.uid, versi: v, sudahGanti: false, dibuat: new Date().toISOString() });
+                    batch.set(window.db.collection('akunLogin').doc(nip), { v: v });
+                    await batch.commit();
+                    await helperAuth.signOut();
+                    return v;
+                } catch (err) {
+                    if (err.code !== 'auth/email-already-in-use') throw err;
+                }
+            }
+            throw new Error('Terlalu banyak akun lama untuk NIP ini. Hapus beberapa di Firebase Console > Authentication.');
         };
 
         window.submitBuatAkunGuru = async function() {
@@ -1033,30 +1105,55 @@
                 const target = Array.from(guruMap).filter(([nip]) => !sudahAda.has(String(nip).toLowerCase()));
                 write(`${sudahAda.size} guru sudah punya akun, ${target.length} akan dibuat.`);
                 if (!target.length) return;
-                // Akun dibuat lewat aplikasi Firebase kedua supaya login Admin tidak tergantikan
-                const helper = firebase.apps.find(a => a.name === 'pembuat-akun') || firebase.initializeApp(window.firebaseConfig, 'pembuat-akun');
-                const helperAuth = helper.auth();
-                await helperAuth.setPersistence(firebase.auth.Auth.Persistence.NONE);
+                const helperAuth = await window.getHelperAuth();
                 let ok = 0, gagal = 0;
                 for (const [nipAsli, nama] of target) {
                     const nip = String(nipAsli).toLowerCase();
                     if (!window.NIP_PATTERN.test(nip)) { write(`✗ ${nipAsli}: NIP mengandung karakter tidak valid`); gagal++; continue; }
                     try {
-                        const cred = await helperAuth.createUserWithEmailAndPassword(window.nipToEmail(nip), pass);
-                        await window.db.collection('guruAkun').doc(nip).set({ nip: nip, nama: nama, uid: cred.user.uid, sudahGanti: false, dibuat: new Date().toISOString() });
-                        await helperAuth.signOut();
+                        await window.buatAkunVersiBaru(helperAuth, nip, nama, pass, 0);
                         write(`✓ ${nipAsli} ${nama}`); ok++;
                     } catch (err) {
                         gagal++;
-                        if (err.code === 'auth/email-already-in-use') write(`! ${nipAsli} ${nama}: akun login sudah ada tapi belum tercatat. Hapus pengguna ${window.nipToEmail(nip)} di Firebase Console > Authentication, lalu klik lagi.`);
-                        else if (err.code === 'auth/too-many-requests' || err.code === 'auth/quota-exceeded') { write('✗ Dibatasi Firebase karena terlalu banyak akun dibuat sekaligus. Tunggu ±1 jam, lalu klik lagi untuk melanjutkan sisanya.'); break; }
-                        else write(`✗ ${nipAsli} ${nama}: ${err.message}`);
+                        if (err.code === 'auth/too-many-requests' || err.code === 'auth/quota-exceeded') { write('✗ Dibatasi Firebase karena terlalu banyak akun dibuat sekaligus. Tunggu ±1 jam, lalu klik lagi untuk melanjutkan sisanya.'); break; }
+                        write(`✗ ${nipAsli} ${nama}: ${err.message}`);
                     }
                 }
                 write(`Selesai: ${ok} akun dibuat, ${gagal} gagal.`);
             } catch (err) {
                 write('Gagal: ' + err.message);
             } finally { window.isSavingData = false; }
+        };
+
+        // ---------- Reset password guru yang lupa (Admin) ----------
+        // Firebase gratis tidak mengizinkan Admin mengganti password akun orang lain secara langsung,
+        // jadi dibuatkan akun login versi baru untuk NIP tsb. Akun lama otomatis tidak bisa dipakai lagi
+        // (aturan database hanya menerima akun yang uid-nya tercatat di guruAkun).
+        window.submitResetPasswordGuru = async function() {
+            const nipAsli = document.getElementById('reset-guru-nip').value;
+            const pass = document.getElementById('reset-guru-password').value.trim();
+            const log = document.getElementById('akun-guru-progress');
+            const write = t => { log.classList.remove('hidden'); log.innerHTML += window.esc(t) + '<br>'; log.scrollTop = log.scrollHeight; };
+            if (!nipAsli) return alert('Pilih guru yang akan di-reset password-nya.');
+            if (pass.length < 8) return alert('Password baru minimal 8 karakter.');
+            if (window.IS_PREVIEW || !window.db) return alert('Fitur ini hanya berjalan saat terhubung ke Firebase.');
+            const nip = String(nipAsli).toLowerCase();
+            const sch = (window.dbStore.schedules || []).find(s => s.nip === nipAsli);
+            const nama = sch ? sch.namaGuru : nipAsli;
+            if (!confirm(`Reset password ${nama}?\n\nPassword lama tidak bisa dipakai lagi. Guru login dengan NIP + password baru, lalu wajib menggantinya.`)) return;
+            if (window.isSavingData) return; window.isSavingData = true;
+            log.innerHTML = '';
+            window.showLoader('Me-reset password guru...');
+            try {
+                const akunDoc = await window.db.collection('guruAkun').doc(nip).get();
+                const mulai = akunDoc.exists ? (parseInt(akunDoc.data().versi) || 0) + 1 : 0;
+                await window.buatAkunVersiBaru(await window.getHelperAuth(), nip, nama, pass, mulai);
+                write(`✓ Password ${nama} (${nipAsli}) berhasil di-reset.`);
+                write('Sampaikan ke guru: login dengan NIP dan password baru tadi, lalu ganti password saat diminta.');
+                document.getElementById('reset-guru-password').value = '';
+            } catch (err) {
+                write(err.code === 'auth/too-many-requests' ? '✗ Dibatasi Firebase. Tunggu beberapa saat lalu coba lagi.' : '✗ Gagal: ' + err.message);
+            } finally { window.hideLoader(); window.isSavingData = false; }
         };
 
         window.switchRekapTab = function(tab) {

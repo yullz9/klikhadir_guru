@@ -65,8 +65,12 @@ Aplikasi kini mengambil jurnal guru **per tanggal**. Untuk itu Firestore butuh s
    - **Query scope:** Collection
 3. Klik **Create**. Tunggu sampai status berubah dari *Building* menjadi *Enabled* (biasanya beberapa menit).
 
+> **Cara tercepat:** login sebagai Admin. Selama index belum ada, Dashboard menampilkan kotak kuning
+> **"Index database untuk jurnal guru belum dibuat"** dengan tombol **Buat Index Sekarang**.
+> Klik tombol itu (formulir index sudah terisi otomatis), tekan **Create/Save**, lalu tunggu sampai *Enabled*.
+>
 > Isi index ini juga tersimpan di file `firestore.indexes.json`.
-> Kalau langkah ini terlewat, guru akan melihat pesan *"Database perlu index tambahan"*.
+> Selama index belum ada, dashboard guru tetap jalan memakai cara cadangan, tapi lebih lambat dan lebih boros kuota.
 
 ## Langkah 6 — Bagikan ke guru
 Kirim pesan seperti ini:
@@ -85,11 +89,18 @@ bisa masuk dengan password awal. Minta semua guru segera login dan mengganti pas
 ---
 
 ## Kalau guru lupa password
-Aplikasi web tidak bisa mereset password orang lain, jadi lakukan lewat Console:
-1. **Authentication → Users** → cari `NIP@guru.klikhadirguru.firebaseapp.com` → ⋮ → **Delete account**.
-2. **Firestore Database → Data → koleksi `guruAkun`** → hapus dokumen bernama NIP guru tsb.
-3. Di aplikasi: **Data Jadwal → Akun Guru** → isi password awal → **Buat Akun**.
-   Guru login dengan password awal lalu menggantinya lagi.
+Cukup dari aplikasi, tanpa membuka Firebase Console:
+1. Login Admin → **Data Jadwal** → tombol kuning **Akun Guru**.
+2. Di bagian **Reset Password Guru yang Lupa**: pilih nama guru, ketik password baru (min. 8 karakter) → **Reset**.
+3. Sampaikan ke guru: login dengan **NIP + password baru**, lalu ganti password saat diminta.
+
+Cara kerjanya: Firebase versi gratis tidak mengizinkan Admin mengubah password akun orang lain,
+jadi aplikasi membuatkan **akun login versi baru** untuk NIP itu (`NIP+r1@...`, `NIP+r2@...`).
+Akun lama otomatis tidak bisa dipakai lagi, dan data jurnal guru tetap utuh (jurnal tercatat per NIP).
+Akun lama yang sudah tidak terpakai boleh dihapus di **Authentication → Users**, tapi tidak wajib.
+
+> Fitur ini butuh **aturan Firestore versi terbaru**. Kalau sebelumnya Rules sudah pernah di-publish,
+> salin ulang isi `firestore.rules` ke **Firestore Database → Rules** lalu **Publish** lagi.
 
 ## Menambah admin lain
 Email admin tertulis di **dua tempat** dan keduanya harus sama:
